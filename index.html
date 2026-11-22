@@ -889,6 +889,8 @@ const DEEP_DARK_WATER = 0.08;
 const RUNS = [
     {
         id: 1,
+        powers: ['trail', 'shield', 'drone'],
+        legendChance: 0, legendAt: 2, upgradeFirst: true,
         map: 'park',
         waves: [
             // From the design doc: bins + pigeons (+ mowers): 10+20, 13+49, 18+49+7, 22+50+10.
@@ -897,15 +899,13 @@ const RUNS = [
             { durationSec: 60, spawnIntervalMs: 1100, runnerChance: 0.73, tankChance: 0.1, maxAlive: 45, openingBurst: 4 },
             { durationSec: 60, spawnIntervalMs: 990, runnerChance: 0.69, tankChance: 0.13, maxAlive: 50, openingBurst: 5 },
         ],
-        choices: [
-            ['drone', 'shield'],
-            ['trail', 'shield'],
-            { owned: 2, shop: ['heal', 'mortar'] },
-        ],
+        choices: [{ shop: [] }, { shop: [] }, { shop: ['heal', 'mortar'] }],
     },
     {
         // Run 2, map 1: downtown. (Map 2, the subway, comes next.)
         id: 2,
+        powers: ['boomerang', 'drone', 'nova'],
+        legendChance: 0.2,
         map: 'city',
         waves: [
             // About 36 pigeons + 36 rats.
@@ -956,6 +956,8 @@ const RUNS = [
         // Run 3, map 1: the factory yard (map 2, the production hall, comes later). Pigeons and rats as usual; crates and
         // explosive barrels only come off the trucks. Placeholder amounts until the table is set.
         id: 3,
+        powers: ['boomerang', 'cat', 'swarm'],
+        legendChance: 0.2,
         map: 'yard',
         waves: [
             {
@@ -1026,6 +1028,8 @@ const RUNS = [
     {
         // Run 4: the secret lab (one map). Placeholder amounts until the table is set.
         id: 4,
+        powers: ['drone', 'nova', 'shield'],
+        legendChance: 0.2,
         map: 'lab',
         waves: [
             // Sterile: lab mice (packs of six) and slimes.
@@ -1072,6 +1076,8 @@ const RUNS = [
     },
     {
         id: 5,
+        powers: ['dragon', 'trail', 'swarm'],
+        legendChance: 0.25,
         map: 'cave1',
         waves: [
             // The tunnel: walk up to the passage; bats and glowing snails, first from ahead, then both ways, then from behind.
@@ -1137,6 +1143,8 @@ const RUNS = [
     },
     {
         id: 6,
+        powers: ['nova', 'swarm', 'boomerang'],
+        legendChance: 0.25,
         map: 'deep1',
         waves: [
             // The shallow cave under the water: narrow and dim, no air; bubbles fill it up, clams hold prizes.
@@ -1215,6 +1223,8 @@ const RUNS = [
         // Run 7, the ice. Map 1 (waves 1-3): a frozen lake, thin ice here and there that breaks; the snow globe after wave 3.
         // Map 2 (waves 4-6): a ruined village in the snow (everything in it breaks); the yeti and its owl after wave 6.
         id: 7,
+        powers: ['lightning', 'mirror', 'drone'],
+        legendChance: 0.25,
         map: 'ice1',
         waves: [
             { durationSec: 60, spawnIntervalMs: 1250, runnerChance: 0, mix: [['penguin', 0.55], ['fish', 0.3], ['mammoth', 0.15]], cap: { mammoth: 2 }, maxAlive: 24, openingBurst: 3, storm: 'calm' },
@@ -1300,6 +1310,8 @@ const RUNS = [
         // Run 8, the world war. Map 1 (waves 1-2): a battlefield with army camps (an ammo chest in each). Map 2 (waves 3-6): a huge
         // war zone (wrecks, ruins, fuel drums, fires; shells in waves 4-5). The tank after wave 6.
         id: 8,
+        powers: ['meteor', 'mark', 'lightning'],
+        legendChance: 0.25,
         map: 'war1',
         waves: [
             { durationSec: 60, spawnIntervalMs: 1300, runnerChance: 0, mix: [['wsoldier', 0.68], ['wgrenadier', 0.27], ['warmor', 0.05]], maxAlive: 24, openingBurst: 3 },
@@ -1366,6 +1378,8 @@ const RUNS = [
         // get out by the front door without the faceless man seeing you. Map 2 (waves 2-3): the library. Map 3 (waves 4-5):
         // the abandoned town. Then a flash, and the eye in its own arena.
         id: 9,
+        powers: ['trail', 'boomerang', 'cat'],
+        legendChance: 0.25,
         map: 'horror1',
         waves: [
             { durationSec: 600, spawnIntervalMs: 1e9, runnerChance: 0, mix: [['grunt', 1]], maxAlive: 0, openingBurst: 0, corridor: true, peaceful: true },
@@ -1418,6 +1432,8 @@ const RUNS = [
         // (waves 4-5): the royal palace; map 4 (wave 6, then the boss): the ballroom. (Its own enemies are still to come: for
         // now, the park's stand in for them; the chess wave comes later.)
         id: 10,
+        powers: ['cat', 'meteor', 'mirror', 'nova'],
+        legendChance: 0.3,
         map: 'legend1',
         waves: [
             // 1 (forest): gnomes, teddies, fairies; from 60 s crowned frogs (2 every 10 s, the others 40% less), a pony for the last 10 s.
@@ -1454,6 +1470,8 @@ const RUNS = [
         // come in through its gates. Map 2 (waves 3-4): the heavenly city on floating islands (wave 3: the relics, no clock). (The rest of the run, its own enemies, commandos and bosses are still to come: for now the
         // park's stand in.)
         id: 11,
+        powers: ['dragon', 'trail', 'meteor', 'lightning'],
+        legendChance: 0.3,
         map: 'heaven1',
         waves: [
             // 1 (heaven's gates): cupids (archers), guard angels, souls (cling to Donny).
@@ -1681,6 +1699,8 @@ const STRINGS_HE = {
     'wave.start': 'גל {n}',
     'wave.cleared': 'הגל הסתיים!',
     'boss.incoming': 'הבוס מגיע!',
+    'choice.legendTitle': 'בחירה אגדית!',
+    'choice.legendHint': 'בחר {n} כוחות',
     'choice.title': 'בחר שדרוג',
     'shop.title': 'קניות בנקודות · נשארו {n}',
     'shop.hint': 'סמן שדרוג אחד וכמה פריטים שתרצה (כל פריט פעם אחת)',
@@ -45457,7 +45477,8 @@ class UIScene extends Phaser.Scene {
      * With a shop: mark one card and any shop items (each once, within your points),
      * then "choose" buys the items and takes the card.
      */
-    showChoice(offers, onPick, shop) {
+    /** The power choice. picks 2 = a "legendary choice": the player takes two of the cards (the second and on come as `more`). */
+    showChoice(offers, onPick, shop, picks = 1) {
         this.closePanel();
         const c = this.add.container(0, 0).setDepth(500);
         this.panel = c;
@@ -45465,9 +45486,21 @@ class UIScene extends Phaser.Scene {
         this.tweens.add({ targets: c.list[0], fillAlpha: 0.78, duration: 160 });
         const withShop = !!shop?.length;
         const n = offers.length;
-        const title = txt(this, VIEW_W / 2, (withShop ? 96 : 128) + OY, t('choice.title'), 36, '#ffd36b', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 6 }).setAlpha(0);
+        const need = Math.max(1, Math.min(picks, n));
+        const legend = need > 1;
+        const title = txt(this, VIEW_W / 2, (withShop ? 96 : 128) + OY - (legend ? 14 : 0), t(legend ? 'choice.legendTitle' : 'choice.title'), 36, legend ? '#ffb43a' : '#ffd36b', { fontStyle: 'bold', stroke: legend ? '#3a1600' : '#000000', strokeThickness: 6 }).setAlpha(0);
         c.add(title);
         this.tweens.add({ targets: title, alpha: 1, duration: 200 });
+        if (legend) {
+            // "Legendary choice": a gold shimmer on the title and a line saying how many to take.
+            const sub = txt(this, VIEW_W / 2, title.y + 30, t('choice.legendHint', { n: need }), 18, '#ffe9a0', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }).setAlpha(0);
+            c.add(sub);
+            this.tweens.add({ targets: sub, alpha: 1, duration: 260, delay: 120 });
+            this.tweens.add({ targets: title, scale: { from: 1, to: 1.06 }, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+            const shine = this.add.image(VIEW_W / 2, title.y, 'softBlob').setBlendMode(Phaser.BlendModes.ADD).setTint(0xffb43a).setDisplaySize(320, 70).setAlpha(0.35);
+            c.addAt(shine, 1);
+            this.tweens.add({ targets: shine, alpha: { from: 0.2, to: 0.5 }, duration: 700, yoyo: true, repeat: -1 });
+        }
         // Card size and place: bigger when there is no shop under them.
         const cw = withShop ? (n >= 3 ? 112 : 150) : n >= 3 ? 138 : 196;
         const ch = Math.round(cw * 1.5);
@@ -45486,6 +45519,8 @@ class UIScene extends Phaser.Scene {
         let ready = false;
         let flipped = 0;
         let chosen = null;
+        /** Legendary choice: the cards taken so far (in order). */
+        const many = [];
         const cards = [];
         const descs = [];
         const marks = this.add.graphics();
@@ -45519,6 +45554,16 @@ class UIScene extends Phaser.Scene {
         const spent = () => [...items].reduce((m, id) => m + SHOP_ITEMS[id].cost, 0);
         const drawMarks = () => {
             marks.clear();
+            if (legend) {
+                cards.forEach((cd, k) => cd.setAlpha(!many.length || many.includes(k) ? 1 : 0.5));
+                for (const k of many) {
+                    const x = slotX(k);
+                    marks.lineStyle(4, 0xffb43a, 1).strokeRoundedRect(x - cw / 2 - 3, cy - ch / 2 - 3, cw + 6, ch + 6, 14);
+                    marks.fillStyle(0xffb43a, 1).fillCircle(x - cw / 2 + 16, cy - ch / 2 + 16, 12);
+                    marks.lineStyle(3, 0x1a1d27, 1).beginPath().moveTo(x - cw / 2 + 10, cy - ch / 2 + 16).lineTo(x - cw / 2 + 15, cy - ch / 2 + 21).lineTo(x - cw / 2 + 23, cy - ch / 2 + 11).strokePath();
+                }
+                return;
+            }
             cards.forEach((cd, k) => cd.setAlpha(chosen === null || chosen === k ? 1 : 0.5));
             if (chosen !== null) {
                 const sm = this.selectMark(slotX(chosen), cy, cw, ch);
@@ -45554,14 +45599,17 @@ class UIScene extends Phaser.Scene {
                 }));
             });
             // "Choose": needs a card when there are cards.
-            const ok = chosen !== null || !offers.length;
+            const ok = legend ? many.length === need : chosen !== null || !offers.length;
             makeButton(this, body, VIEW_W / 2, sy + 214, 220, 58, t('shop.choose'), ok ? 0x2e7d4f : 0x2a2d36, () => {
                 if (!ready || !ok)
                     return;
                 for (const id of items)
                     this.game_.buyShopItem(id);
                 this.closePanel();
-                onPick(chosen === null ? null : offers[chosen]);
+                if (legend)
+                    onPick(offers[many[0]], many.slice(1).map((k) => offers[k]));
+                else
+                    onPick(chosen === null ? null : offers[chosen]);
             }, 24);
         };
         if (withShop)
@@ -45583,7 +45631,35 @@ class UIScene extends Phaser.Scene {
             zone.on('pointerup', () => {
                 if (!ready)
                     return;
-                if (!withShop)
+                if (legend) {
+                    // Take / put back; a third tap swaps out the first one taken.
+                    const at = many.indexOf(i);
+                    if (at >= 0)
+                        many.splice(at, 1);
+                    else {
+                        if (many.length >= need)
+                            many.shift();
+                        many.push(i);
+                    }
+                    drawMarks();
+                    if (withShop)
+                        drawShop();
+                    else if (many.length === need) {
+                        ready = false;
+                        this.time.delayedCall(260, () => {
+                            if (!c.active)
+                                return;
+                            many.forEach((k) => this.flash(slotX(k), cy, cw, ch, 0xffe9a0, 1.12));
+                            this.tweens.add({ targets: glow, alpha: 0, duration: 260, onComplete: () => {
+                                    if (!c.active)
+                                        return;
+                                    this.closePanel();
+                                    onPick(offers[many[0]], many.slice(1).map((k) => offers[k]));
+                                } });
+                        });
+                    }
+                }
+                else if (!withShop)
                     pickIt(i);
                 else {
                     chosen = chosen === i ? null : i;
@@ -46919,6 +46995,7 @@ class GameScene extends Phaser.Scene {
         this.medkitTimer = 0;
         this.regenAcc = 0;
         this.choiceIndex = 0;
+        this.legendUsed = false;
         this.wavesBeaten = 0;
         /** While a scene is shown (the queen's entrance): no walking, no dashing. */
         this.frozenMove = false;
@@ -47071,6 +47148,7 @@ class GameScene extends Phaser.Scene {
         this.medkitTimer = rand(...BALANCE.medkit.intervalMs);
         this.regenAcc = 0;
         this.choiceIndex = 0;
+        this.legendUsed = false;
         this.wavesBeaten = 0;
     }
     create() {
@@ -47253,6 +47331,7 @@ class GameScene extends Phaser.Scene {
             this.slot1 = c.slot1;
             this.slot2 = this.slot2Open() ? c.slot2 : null;
             this.choiceIndex = c.choiceIndex;
+            this.legendUsed = !!c.legendUsed;
             this.wavesBeaten = c.wavesBeaten;
             if (c.boss) {
                 // Straight to the boss (its own map).
@@ -50097,26 +50176,42 @@ class GameScene extends Phaser.Scene {
             this.setFlowPaused(true);
             this.ui.banner(t('wave.cleared'), '#6ff7a8');
             this.time.delayedCall(900, () => {
-                if (options && !Array.isArray(options)) {
-                    let offers;
-                    if (options.pool) {
-                        // Random powers from the pool: new ones at level 1, ones you have at their next level (maxed ones left out).
-                        const can = options.pool.filter((id) => this.weaponLevel(id) < WEAPON_DEFS[id].maxLevel);
-                        offers = Phaser.Utils.Array.Shuffle([...can]).slice(0, options.count ?? 2).map((id) => ({ id, level: this.weaponLevel(id) + 1 }));
-                    }
-                    else {
-                        // Powers you already have (not yet level 2), one of them free, and a shop on the side.
-                        const owned = Phaser.Utils.Array.Shuffle(WEAPON_ORDER.filter((id) => this.weaponLevel(id) === 1)).slice(0, options.owned ?? 2);
-                        offers = owned.map((id) => ({ id, level: 2 }));
-                    }
-                    this.ui.showChoice(offers, (o) => (o ? this.pickUpgrade(o) : this.skipChoice()), options.shop);
+                if (!options) {
+                    this.resumeAndStartWave();
                     return;
                 }
-                const offers = options ? this.resolveChoices(options) : [];
-                if (offers.length)
-                    this.ui.showChoice(offers, (o) => (o ? this.pickUpgrade(o) : this.skipChoice()));
+                const shop = Array.isArray(options) ? undefined : options.shop;
+                // The run's powers (RunDef.powers): 2 cards, or 3 to take 2 of ("legendary choice": once a run, by chance or
+                // always at legendAt). New powers at level 1, owned ones at their next level, maxed ones left out.
+                const pool = this.runPowers();
+                const can = pool.filter((id) => this.weaponLevel(id) < WEAPON_DEFS[id].maxLevel);
+                const forced = this.run.legendAt === this.choiceIndex;
+                const legend = !this.legendUsed && can.length >= 3 && (forced || Math.random() < (this.run.legendChance ?? 0));
+                if (legend)
+                    this.legendUsed = true;
+                const n = legend ? 3 : 2;
+                let ids;
+                if (this.run.upgradeFirst) {
+                    // (Run 1: upgrades of powers already taken come first, then new ones.)
+                    const up = Phaser.Utils.Array.Shuffle(can.filter((id) => this.weaponLevel(id) > 0));
+                    const fresh = Phaser.Utils.Array.Shuffle(can.filter((id) => this.weaponLevel(id) === 0));
+                    ids = [...up, ...fresh].slice(0, n);
+                }
                 else
-                    this.resumeAndStartWave();
+                    ids = Phaser.Utils.Array.Shuffle([...can]).slice(0, n);
+                const offers = ids.map((id) => ({ id, level: this.weaponLevel(id) + 1 }));
+                if (!offers.length && !shop?.length) {
+                    this.skipChoice();
+                    return;
+                }
+                this.ui.showChoice(offers, (o, more) => {
+                    for (const m of more ?? [])
+                        this.addOrLevelWeapon(m.id);
+                    if (o)
+                        this.pickUpgrade(o);
+                    else
+                        this.skipChoice();
+                }, shop, legend ? 2 : 1);
             });
         }
     }
@@ -50197,6 +50292,8 @@ class GameScene extends Phaser.Scene {
     }
     /** Every power this run offers between its waves. */
     runPowers() {
+        if (this.run.powers)
+            return this.run.powers.filter((id) => WEAPON_ORDER.includes(id));
         const out = new Set();
         for (const c of this.run.choices)
             for (const id of Array.isArray(c) ? c : c.pool ?? [])
@@ -50230,6 +50327,7 @@ class GameScene extends Phaser.Scene {
             run: RUNS.indexOf(this.run),
             wave,
             choiceIndex: this.choiceIndex,
+            legendUsed: this.legendUsed,
             wavesBeaten: this.wavesBeaten,
             points: this.points,
             hp: this.player.hp,
