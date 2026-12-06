@@ -45,6 +45,8 @@ const BALANCE = {
     /** Every enemy and boss body part. Bosses are built from these parts by a controller (enemies.ts). */
     enemies: {
         grunt: { radius: 16, speed: 70, hp: 30, damage: 10, hitCooldownMs: 700, texture: 'grunt', points: 3 },
+        // (the bonus run's zombie: a slow walker that bites, a bit slower and tougher than the grunt)
+        zombie: { radius: 16, speed: 55, hp: 55, damage: 12, hitCooldownMs: 800, texture: 'grunt', points: 4 },
         runner: { radius: 12, speed: 125, hp: 14, damage: 5, hitCooldownMs: 700, texture: 'runner', points: 2 },
         /** Downtown: the runner on foot (a sewer rat). Same numbers, but it walks around props instead of flying over. */
         rat: { radius: 12, speed: 125, hp: 13, damage: 5, hitCooldownMs: 700, texture: 'runner', points: 2 },
@@ -1922,6 +1924,12 @@ const TUI_SEL = { "comic": { "above": true, "check": { "x": 20, "y": 20, "w": 20
 const TUI_BANNER = { "banner_cardboard": { "width_px": 351, "stretch_zones_px": [[90, 260]] }, "banner_comic": { "width_px": 356, "stretch_zones_px": [[84, 279]] }, "banner_fantasy": { "width_px": 349, "stretch_zones_px": [[70, 100], [248, 278]] }, "banner_graffiti": { "width_px": 341, "stretch_zones_px": [[90, 238]] }, "banner_luxury": { "width_px": 357, "stretch_zones_px": [[79, 276]] }, "banner_modern": { "width_px": 342, "stretch_zones_px": [[75, 125], [220, 265]] }, "banner_danger_cardboard": { "width_px": 351, "stretch_zones_px": [[125, 240]] }, "banner_danger_comic": { "width_px": 356, "stretch_zones_px": [[104, 252]] }, "banner_danger_fantasy": { "width_px": 349, "stretch_zones_px": [[70, 100], [248, 278]] }, "banner_danger_graffiti": { "width_px": 341, "stretch_zones_px": [[92, 243]] }, "banner_danger_luxury": { "width_px": 358, "stretch_zones_px": [[78, 276]] }, "banner_danger_modern": { "width_px": 342, "stretch_zones_px": [[75, 120], [222, 265]] }, "message_cardboard": { "width_px": 695, "height_px": 258, "stretch_zones_px": [[201, 511]], "vstretch_zones_px": [[118, 142]] }, "message_comic": { "width_px": 697, "height_px": 244, "stretch_zones_px": [[120, 582]], "vstretch_zones_px": [[86, 160]] }, "message_fantasy": { "width_px": 698, "height_px": 246, "stretch_zones_px": [[158, 561]], "vstretch_zones_px": [[83, 157]] }, "message_graffiti": { "width_px": 699, "height_px": 277, "stretch_zones_px": [[160, 544]], "vstretch_zones_px": [[128, 160]] }, "message_luxury": { "width_px": 692, "height_px": 247, "stretch_zones_px": [[156, 503]], "vstretch_zones_px": [[82, 162]] }, "message_modern": { "width_px": 691, "height_px": 244, "stretch_zones_px": [[149, 529]], "vstretch_zones_px": [[86, 159]] } };
 
 "use strict";
+/** The animated boss bars: 900 wide strips (fill, frame), a 220-px emblem strip; all numbers from bars.json. */
+const BB2 = { "fountain": { "h": 105, "ch": [54, 26, 785, 75], "fillN": 12, "frameN": 1, "em": { "cx": 849.1, "cy": 52.5, "size": 134.0, "cells": ["calm", "attack", "rage", "hurt"], "fps": 4, "idle": ["calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "attack", "attack"], "low": ["rage", "rage", "rage", "attack"], "hit": "hurt", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "loco": { "h": 94, "ch": [24, 28, 777, 52], "fillN": 12, "frameN": 12, "em": { "cx": 833.0, "cy": 47.0, "size": 122.0, "cells": ["idle", "open", "rage"], "fps": 6, "idle": ["idle"], "low": ["rage"], "hit": "open", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "colossus": { "h": 92, "ch": [50, 28, 757, 69], "fillN": 12, "frameN": 1, "em": { "cx": 806.0, "cy": 46.0, "size": 132.0, "cells": ["idle", "bright", "damaged"], "fps": 6, "idle": ["idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "bright", "bright"], "low": ["damaged", "damaged", "damaged", "bright"], "hit": "bright", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "reactor": { "h": 88, "ch": [51, 32, 757, 69], "fillN": 12, "frameN": 12, "em": { "cx": 835.5, "cy": 44.0, "size": 133.9, "cells": ["pull0", "pull1", "pull2", "pull3"], "fps": 10, "idle": ["pull0", "pull1", "pull2", "pull3"], "low": null, "hit": null, "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "slime": { "h": 94, "ch": [35, 28, 770, 65], "fillN": 12, "frameN": 12, "em": { "cx": 835.6, "cy": 47.0, "size": 140.0, "cells": ["calm", "attack", "rage", "hurt"], "fps": 4, "idle": ["calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "attack", "attack", "attack"], "low": ["rage", "rage", "attack"], "hit": "hurt", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "globe": { "h": 93, "ch": [41, 27, 777, 64], "fillN": 12, "frameN": 1, "em": { "cx": 823.1, "cy": 46.5, "size": 126.0, "cells": ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11"], "fps": 8, "idle": ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11"], "low": null, "hit": null, "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "yeti": { "h": 96, "ch": [37, 33, 764, 67], "fillN": 16, "frameN": 1, "em": { "cx": 797.0, "cy": 48.0, "size": 140.0, "cells": ["both", "yeti", "owl", "both_rage"], "fps": 1, "idle": ["both"], "low": ["both_rage"], "hit": null, "states": { "both": "both", "yeti_alone": "yeti", "owl_alone": "owl" }, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "tank": { "h": 111, "ch": [39, 23, 786, 70], "fillN": 1, "frameN": 12, "em": { "cx": 838.5, "cy": 55.5, "size": 128.0, "cells": ["calm", "attack", "rage", "hurt"], "fps": 4, "idle": ["calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "attack", "attack", "attack"], "low": ["rage", "rage", "attack", "attack"], "hit": "hurt", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "caveworm": { "h": 95, "ch": [33, 28, 782, 66], "fillN": 12, "frameN": 12, "em": { "cx": 819.4, "cy": 47.5, "size": 120.0, "cells": ["chew0", "chew1", "chew2", "chew3", "chew4", "chew5", "chew6", "chew7", "chew8", "chew9", "chew10", "chew11", "tight0", "tight1", "tight2"], "fps": 10, "idle": ["chew0", "chew1", "chew2", "chew3", "chew4", "chew5", "chew6", "chew7", "chew8", "chew9", "chew10", "chew11", "chew0", "chew1", "chew2", "chew3", "chew4", "chew5", "chew6", "chew7", "chew8", "chew9", "chew10", "chew11", "chew0", "chew1", "chew2", "chew3", "chew4", "chew5", "chew6", "chew7", "chew8", "chew9", "chew10", "chew11", "tight0", "tight1", "tight1", "tight2"], "low": null, "hit": "tight1", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "kraken": { "h": 101, "ch": [41, 34, 769, 72], "fillN": 12, "frameN": 12, "em": { "cx": 831.0, "cy": 50.5, "size": 140.0, "cells": ["open", "half", "closed", "glow"], "fps": 6, "idle": ["open", "open", "open", "open", "open", "open", "open", "open", "open", "open", "open", "open", "open", "open", "half", "closed", "half", "open", "open", "open", "open", "open", "open", "open", "open", "open", "half", "closed", "closed", "half"], "low": ["glow", "glow", "glow", "glow", "glow", "half", "closed", "half"], "hit": "closed", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "eye": { "h": 90, "ch": [35, 29, 769, 67], "fillN": 12, "frameN": 12, "em": { "cx": 835.0, "cy": 45.0, "size": 128.0, "cells": ["c", "l", "r", "u", "d", "ul", "dr", "half", "closed", "slit", "red", "redhalf"], "fps": 8, "idle": ["c", "c", "c", "c", "c", "l", "l", "l", "l", "ul", "ul", "ul", "c", "c", "half", "closed", "half", "c", "c", "c", "r", "r", "r", "r", "dr", "dr", "dr", "c", "c", "half", "closed", "closed", "half", "u", "u", "d", "d"], "low": ["red", "red", "red", "red", "red", "red", "redhalf", "closed", "redhalf", "slit", "slit", "slit"], "hit": "half", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "lqueen": { "h": 95, "ch": [39, 30, 765, 67], "fillN": 12, "frameN": 1, "em": { "cx": 834.5, "cy": 47.5, "size": 135.9, "cells": ["t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7"], "fps": 8, "idle": ["t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7"], "low": null, "hit": null, "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "michael": { "h": 97, "ch": [36, 37, 764, 72], "fillN": 12, "frameN": 12, "em": { "cx": 818.5, "cy": 48.5, "size": 150.0, "cells": ["calm", "attack", "rage", "hurt", "eye", "eye_half", "eye_closed", "eye_blaze", "eye_l", "eye_r", "flash0", "flash1"], "fps": 4, "idle": ["calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "attack", "attack"], "low": ["rage", "rage", "rage", "attack"], "hit": "hurt", "states": null, "chaos": null, "summon": ["rage", "flash0", "flash1", "flash1", "flash0", "eye_closed", "eye_half"], "eyeIdle": ["eye", "eye", "eye", "eye", "eye", "eye", "eye_l", "eye_l", "eye_l", "eye_l", "eye", "eye", "eye", "eye_half", "eye_closed", "eye_half", "eye", "eye", "eye", "eye", "eye_r", "eye_r", "eye_r", "eye_r", "eye", "eye", "eye", "eye_half", "eye_closed", "eye_closed", "eye_half"], "eyeLow": ["eye_blaze", "eye_blaze", "eye_blaze", "eye_blaze", "eye_blaze", "eye_blaze", "eye_half", "eye_closed", "eye_half"], "eyeHit": "eye_half" } }, "demon": { "h": 90, "ch": [42, 29, 768, 64], "fillN": 12, "frameN": 1, "em": { "cx": 832.4, "cy": 45.0, "size": 146.0, "cells": ["calm", "attack", "rage", "hurt"], "fps": 4, "idle": ["calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "attack", "attack"], "low": ["rage", "rage", "rage", "attack"], "hit": "hurt", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "lord": { "h": 108, "ch": [104, 38, 726, 74], "fillN": 12, "frameN": 12, "em": { "cx": 842.0, "cy": 54.0, "size": 136.0, "cells": ["calm", "roar", "blaze", "hurt"], "fps": 4, "idle": ["calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "blaze", "blaze"], "low": ["hurt", "hurt", "blaze"], "hit": "roar", "states": null, "chaos": null, "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } }, "abaddon": { "h": 136, "ch": [102, 50, 728, 84], "fillN": 12, "frameN": 12, "em": { "cx": 842.0, "cy": 68.0, "size": 150.0, "cells": ["calm", "smile", "white", "chaos"], "fps": 4, "idle": ["calm", "calm", "calm", "calm", "calm", "calm", "calm", "calm", "smile", "smile", "smile", "calm", "calm", "calm", "calm", "calm", "white"], "low": ["white", "smile"], "hit": "white", "states": null, "chaos": ["chaos", "chaos", "white", "chaos"], "summon": null, "eyeIdle": null, "eyeLow": null, "eyeHit": null } } };
+/** The bonus run's zombie sheet (zombie.json). */
+const ZOMBIE_SHEET = { "cellW": 95, "cellH": 97, "anchorY": 0.987, "death": { "cellW": 87, "cellH": 100, "anchorY": 0.98 } };
+
+"use strict";
 // Hebrew strings. The English file will have the same keys.
 const STRINGS_HE = {
     'game.title': 'פרוייקט 2',
@@ -2144,6 +2152,7 @@ const STRINGS_HE = {
     'up.tab.extra': 'אקסטרה',
     'up.max': 'מקס',
     'up.none': 'עוד לא נרכש',
+    'up.chooseOne': 'נא לבחור אחת מהאופציות',
     'up.owned': 'נרכש',
     'up.noPoints': 'אין מספיק נקודות',
     'up.maxed': 'מקסימום',
@@ -2320,6 +2329,7 @@ const STRINGS_HE = {
     'dev.close': 'סגור',
     'dev.tab.extra': 'אקסטרה',
     'dev.folder.base': 'בסיס',
+    'dev.folder.bonus': 'בונוס',
     'dev.folder.run': 'ריצה {n}',
     'dev.folderEmpty': 'אין כאן כלום',
     'dev.owned': 'פעיל',
@@ -2356,6 +2366,7 @@ const STRINGS_HE = {
     'dev.enemiesTitle': 'זימון אויב (מופיע בכיוון התנועה)',
     'dev.bossesTitle': 'זימון בוס (מחליף בוס קיים)',
     'enemy.grunt': 'פח מהלך',
+    'enemy.zombie': 'זומבי',
     'enemy.hghost': 'רוח רפאים',
     'enemy.hfaceless': 'האיש ללא פנים',
     'enemy.hdoll': 'בובה מרחפת',
@@ -2613,6 +2624,11 @@ const STRINGS_HE = {
     'settings.title': 'הגדרות',
     'settings.theme': 'ערכת נושא',
     'settings.close': 'סגור',
+    'settings.tab.sound': 'סאונד',
+    'settings.tab.theme': 'ערכות נושא',
+    'settings.tab.skin': 'סקינים',
+    'settings.tab.more': 'נוספות',
+    'settings.more': 'הגדרות נוספות',
     'settings.skin': 'דמות',
     'skin.none': 'דוני',
     'skin.jeans': 'דוני בג׳ינס',
@@ -3167,6 +3183,8 @@ const RISK_CARD = {
  * fills [x0, y0, x1, y1], `em` the emblem's box on the right.
  */
 const BOSS_BARS = {
+    lord: { h: 108, ch: [104, 38, 726, 74], em: [0, 0, 0, 0] },
+    abaddon: { h: 136, ch: [102, 50, 728, 84], em: [0, 0, 0, 0] },
     plain: { h: 96, ch: [21, 24, 800, 72], em: [800, 0, 900, 96] },
     tank: { h: 111, ch: [39, 23, 786, 70], em: [786, 0, 900, 111] },
     fountain: { h: 105, ch: [54, 26, 785, 75], em: [785, 0, 900, 105] },
@@ -3217,6 +3235,9 @@ const ASSET_GROUPS = {
             l.spritesheet('playerEnd', PLAYER_END_URI, { frameWidth: PLAYER_END_CELL, frameHeight: PLAYER_END_CELL });
         }
         l.image('menuDonny', ASSET_DIR + 'menu_donny.webp');
+        // The skins' pictures for the settings (frame 0 of each sheet).
+        for (const sk of ['none', ...SKINS])
+            l.image('skinpic_' + sk, ASSET_DIR + `skinpic_${sk}.webp`);
         // The risky choice screen (risky_pack): the background, the title plate, and the cursed card of the theme in use.
         l.image('risk_bg', ASSET_DIR + 'risk_bg.webp');
         l.image('risk_title', ASSET_DIR + 'risk_title.webp');
@@ -3236,9 +3257,30 @@ const ASSET_GROUPS = {
         for (const th of Object.keys(RISK_CARD))
             l.image('riskcard_' + th, ASSET_DIR + `riskcard_${th === 'comic' ? 'comic_v2' : th}.webp`);
         // The boss bars (bossbars_pack): frame, track and fill for each look.
-        for (const id of Object.keys(BOSS_BARS))
+        // (the still pictures of the first pack only for the plain look, which the animated pack leaves alone)
+        for (const id of ['plain'])
             for (const part of ['frame', 'track', 'fill'])
                 l.image(`bb_${id}_${part}`, ASSET_DIR + `bossbar_${id}_${part}.webp`);
+        // The animated boss bars (bossbars2_pack): track, fill strip, frame strip, emblem strip (+ the reactor's and Abaddon's extras).
+        for (const id of Object.keys(BB2)) {
+            const h = BB2[id].h;
+            const strip = (name) => l.spritesheet(name, ASSET_DIR + name + '.webp', { frameWidth: 900, frameHeight: h });
+            l.image(`bb_${id}_track`, ASSET_DIR + `bb_${id}_track.webp`);
+            strip(`bb_${id}_fill_anim`);
+            strip(`bb_${id}_frame_anim`);
+            l.spritesheet(`bb_${id}_emblem`, ASSET_DIR + `bb_${id}_emblem.webp`, { frameWidth: 220, frameHeight: 220 });
+            if (id === 'reactor')
+                for (const n of ['bb_reactor_fill_blue_anim', 'bb_reactor_switch'])
+                    strip(n);
+            if (id === 'abaddon')
+                for (const n of ['bb_abaddon_chaos_burst', 'bb_abaddon_chaos_fill_anim', 'bb_abaddon_chaos_frame_anim'])
+                    strip(n);
+        }
+        // The upgrade tabs' icons per theme, and the bonus run's zombie.
+        for (const th of ['comic', 'modern', 'fantasy', 'graffiti', 'luxury', 'cardboard'])
+            for (const tb of ['gun', 'body', 'abil', 'extra'])
+                l.image(`tab_${th}_${tb}`, ASSET_DIR + `tab_${th}_${tb}.webp`);
+        loadEnemySprites(l, ['zombie']);
         for (const t of THEMES) {
             const sfx = t === 'comic' ? '' : '_' + t;
             // (comic: the vintage-print redraw from comic_theme_v2, same layout as ui_kit.webp)
@@ -3296,8 +3338,7 @@ const ASSET_GROUPS = {
         loadCardTheme(l);
         // Pictures for the permanent upgrades' icons (tools/sprites/ui/build_perm.py); permIcon() falls back to the drawn pi_*.
         for (const id of PERM_ORDER)
-            if (id !== 'medBoom')
-                l.image('pic_pi_' + id, ASSET_DIR + `pic_pi_${id}.webp`);
+            l.image('pic_pi_' + id, ASSET_DIR + `pic_pi_${id}.webp`);
         // The powers' sprites (tools/power_art: art/pw_*.webp, src/powerart.ts).
         for (const [key, sh] of Object.entries(PW_SHEETS))
             l.spritesheet(key, ASSET_DIR + sh.file, { frameWidth: sh.fw, frameHeight: sh.fh });
@@ -6070,75 +6111,184 @@ function setScares(on) {
         // ignore
     }
 }
+let SETTINGS_TAB = 'theme';
 function openSettings(scene) {
     const cx = VIEW_W / 2;
     const cy = VIEW_H / 2;
     const c = scene.add.container(0, 0).setDepth(900);
     const shade = scene.add.rectangle(cx, cy, VIEW_W, VIEW_H, 0x000000, 0.72).setInteractive();
     c.add(shade);
-    const pw = 400;
-    const ph = 790;
+    const pw = 420;
+    const ph = 640;
+    const top = cy - ph / 2;
     if (hasUi(scene))
         c.add(uiPanel(scene, cx, cy, pw, ph));
     else
         c.add(scene.add.rectangle(cx, cy, pw, ph, COLORS.panel));
     if (hasUi(scene))
-        c.add(uiRibbon(scene, 'blue', cx, cy - ph / 2 + 6, 280, 62));
-    c.add(txt(scene, cx, cy - ph / 2 + 2, t('settings.title'), 26, '#ffffff', { fontStyle: 'bold', stroke: '#0a1a3a', strokeThickness: 6 }));
-    c.add(txt(scene, cx, cy - ph / 2 + 62, t('settings.theme'), 18, '#ffe28a', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }));
+        c.add(uiRibbon(scene, 'blue', cx, top + 6, 280, 62));
+    c.add(txt(scene, cx, top + 2, t('settings.title'), 26, '#ffffff', { fontStyle: 'bold', stroke: '#0a1a3a', strokeThickness: 6 }));
     const cur = currentTheme();
+    // Sliders: the scene follows the finger until it lifts.
+    let drag = null;
+    const onMove = (p) => drag && p.isDown && drag(p);
+    const onUp = () => (drag = null);
+    scene.input.on('pointermove', onMove);
+    scene.input.on('pointerup', onUp);
+    c.once('destroy', () => {
+        scene.input.off('pointermove', onMove);
+        scene.input.off('pointerup', onUp);
+    });
     const close = () => c.destroy();
-    THEMES.forEach((id, i) => {
-        // 3 on the first row, the rest centred on the second.
-        const row = i < 3 ? 0 : 1;
-        const inRow = row === 0 ? Math.min(3, THEMES.length) : THEMES.length - 3;
-        const x = cx + ((row === 0 ? i : i - 3) - (inRow - 1) / 2) * 124;
-        const y = cy - 198 + row * 206;
-        const key = CARD_LAYOUT[id].back;
-        const on = id === cur;
-        if (on) {
-            const g = scene.add.graphics();
-            g.lineStyle(5, 0xffd36b, 1).strokeRoundedRect(x - 55, y - 80, 110, 160, 14);
-            c.add(g);
-        }
-        if (scene.textures.exists(key))
-            c.add(scene.add.image(x, y, key).setDisplaySize(100, 150).setAlpha(on ? 1 : 0.85));
-        c.add(txt(scene, x, y + 100, t(THEME_NAME[id]), 17, on ? '#ffd36b' : '#ffffff', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }));
-        const z = scene.add.zone(x, y + 10, 116, 200).setInteractive({ useHandCursor: true });
-        z.on('pointerup', () => {
-            if (id === cur)
-                return;
-            setTheme(id);
-            // The kit, the backgrounds and the colours are chosen at start: begin again with the new theme.
-            window.location.reload();
+    const tabsC = scene.add.container(0, 0);
+    const body = scene.add.container(0, 0);
+    c.add([tabsC, body]);
+    const head = (label) => body.add(txt(scene, cx, top + 118, label, 18, '#ffe28a', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }));
+    const TABS = ['sound', 'theme', 'skin', 'more'];
+    const draw = () => {
+        tabsC.removeAll(true);
+        body.removeAll(true);
+        // The tabs, right to left.
+        const tw = 92;
+        TABS.forEach((id, i) => {
+            const x = cx + (1.5 - i) * (tw + 4);
+            const on = id === SETTINGS_TAB;
+            makeButton(scene, tabsC, x, top + 68, tw, 40, t('settings.tab.' + id), on ? 0xb8860b : 0x2a3350, () => {
+                if (on)
+                    return;
+                SETTINGS_TAB = id;
+                draw();
+            }, id === 'theme' ? 13 : 15);
         });
-        c.add(z);
-    });
-    // The player's skin (the page starts again with it, like the theme).
-    c.add(txt(scene, cx, cy + 150, t('settings.skin'), 18, '#ffe28a', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }));
-    ['', ...SKINS].forEach((s, i) => {
-        const on = s === PLAYER_SKIN;
-        makeButton(scene, c, cx + (1 - i) * 124, cy + 194, 116, 46, t('skin.' + (s || 'none')), on ? 0xb8860b : 0x2a3350, () => {
-            if (on)
-                return;
-            setPlayerSkin(s);
-            window.location.reload();
-        }, 16);
-    });
-    // The haunted mansion's jump scares, on or off.
-    const sc = scene.add.container(0, 0);
-    c.add(sc);
-    const drawScares = () => {
-        sc.removeAll(true);
-        const on = scaresOn();
-        sc.add(txt(scene, cx + 70, cy + 262, t('settings.scares'), 18, '#ffe28a', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }));
-        makeButton(scene, sc, cx - 96, cy + 262, 110, 44, t(on ? 'settings.on' : 'settings.off'), on ? 0x2e7d4f : 0x5a2a2a, () => {
-            setScares(!on);
-            drawScares();
-        }, 16);
+        if (SETTINGS_TAB === 'sound') {
+            // The same rows as the developer menu's sound window: a mute switch and a slider each.
+            head(t('snd.title'));
+            const keys = ['master', 'music', 'sfx', 'ui'];
+            const x0 = cx - pw / 2 + 26;
+            const w = pw - 52;
+            keys.forEach((k, i) => {
+                const ry = top + 170 + i * 92;
+                body.add(txt(scene, x0 + w, ry, t('snd.' + k), 17, '#ffffff', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 3 }).setOrigin(1, 0.5));
+                if (k !== 'master')
+                    body.add(txt(scene, x0 + w - txtW(scene, t('snd.' + k), 17) - 10, ry + 1, t('snd.' + k + 'Note'), 12, '#c8d0e0', { stroke: '#000000', strokeThickness: 2 }).setOrigin(1, 0.5));
+                const ty = ry + 36;
+                const tx0 = x0 + 130;
+                const tw2 = w - 130 - 14;
+                const sg = scene.add.graphics();
+                const pct = txt(scene, x0 + 100, ty, '', 13, '#ffffff', { stroke: '#000000', strokeThickness: 3 });
+                const mg = scene.add.graphics();
+                const mt = txt(scene, x0 + 36, ty, '', 13, '#ffffff', { fontStyle: 'bold' });
+                const drawRow = () => {
+                    const st = Sfx.vol[k];
+                    sg.clear();
+                    sg.fillStyle(0x10141f, 1).fillRoundedRect(tx0, ty - 6, tw2, 12, 6);
+                    sg.fillStyle(st.mute ? 0x5a5f70 : 0x3fd0ff, 1).fillRoundedRect(tx0, ty - 6, Math.max(12, tw2 * st.v), 12, 6);
+                    sg.fillStyle(st.mute ? 0x8a8f9a : 0xffffff, 1).fillCircle(tx0 + tw2 * st.v, ty, 12);
+                    sg.lineStyle(2, 0x10141f, 1).strokeCircle(tx0 + tw2 * st.v, ty, 12);
+                    pct.setText(Math.round(st.v * 100) + '%');
+                    mg.clear();
+                    mg.fillStyle(st.mute ? 0x9a1420 : 0x2e7d4f, 1).fillRoundedRect(x0, ty - 17, 72, 34, 10);
+                    mg.lineStyle(2, 0x000000, 0.5).strokeRoundedRect(x0, ty - 17, 72, 34, 10);
+                    mt.setText(st.mute ? t('snd.muted') : t('snd.on'));
+                };
+                const zone = scene.add.zone(tx0 + tw2 / 2, ty, tw2 + 30, 50).setInteractive({ useHandCursor: true });
+                const setFrom = (p) => {
+                    Sfx.setVol(k, { v: Phaser.Math.Clamp((p.worldX - tx0) / tw2, 0, 1), mute: false });
+                    drawRow();
+                };
+                zone.on('pointerdown', (p) => {
+                    drag = setFrom;
+                    setFrom(p);
+                });
+                const mz = scene.add.zone(x0 + 36, ty, 76, 40).setInteractive({ useHandCursor: true });
+                mz.on('pointerup', () => {
+                    Sfx.setVol(k, { mute: !Sfx.vol[k].mute });
+                    drawRow();
+                });
+                body.add([sg, pct, mg, mt, zone, mz]);
+                drawRow();
+            });
+        }
+        else if (SETTINGS_TAB === 'theme') {
+            head(t('settings.theme'));
+            THEMES.forEach((id, i) => {
+                // 3 on the first row, the rest centred on the second.
+                const row = i < 3 ? 0 : 1;
+                const inRow = row === 0 ? Math.min(3, THEMES.length) : THEMES.length - 3;
+                const x = cx + ((row === 0 ? i : i - 3) - (inRow - 1) / 2) * 124;
+                const y = top + 226 + row * 204;
+                const key = CARD_LAYOUT[id].back;
+                const on = id === cur;
+                if (on) {
+                    const g = scene.add.graphics();
+                    g.lineStyle(5, 0xffd36b, 1).strokeRoundedRect(x - 53, y - 78, 106, 156, 14);
+                    body.add(g);
+                }
+                if (scene.textures.exists(key))
+                    body.add(scene.add.image(x, y, key).setDisplaySize(96, 144).setAlpha(on ? 1 : 0.85));
+                body.add(txt(scene, x, y + 96, t(THEME_NAME[id]), 17, on ? '#ffd36b' : '#ffffff', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }));
+                const z = scene.add.zone(x, y + 10, 116, 196).setInteractive({ useHandCursor: true });
+                z.on('pointerup', () => {
+                    if (id === cur)
+                        return;
+                    setTheme(id);
+                    // The kit, the backgrounds and the colours are chosen at start: begin again with the new theme.
+                    window.location.reload();
+                });
+                body.add(z);
+            });
+        }
+        else if (SETTINGS_TAB === 'skin') {
+            // Each skin: its character standing over its button (the page starts again with it, like the theme).
+            head(t('settings.skin'));
+            ['', ...SKINS].forEach((s, i) => {
+                const on = s === PLAYER_SKIN;
+                const x = cx + (1 - i) * 126;
+                const y = top + 300;
+                const g = scene.add.graphics();
+                g.fillStyle(0x0c101a, 0.55).fillRoundedRect(x - 56, y - 96, 112, 150, 14);
+                g.lineStyle(on ? 5 : 2, on ? 0xffd36b : 0x4a5674, 1).strokeRoundedRect(x - 56, y - 96, 112, 150, 14);
+                body.add(g);
+                body.add(scene.add.ellipse(x, y + 36, 62, 16, 0x000000, 0.35));
+                const pk = 'skinpic_' + (s || 'none');
+                if (scene.textures.exists(pk)) {
+                    const im = scene.add.image(x, y - 24, pk).setDisplaySize(140, 140);
+                    body.add(im);
+                    if (on)
+                        scene.tweens.add({ targets: im, y: im.y - 4, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+                }
+                const pick = () => {
+                    if (on)
+                        return;
+                    setPlayerSkin(s);
+                    window.location.reload();
+                };
+                const z = scene.add.zone(x, y - 20, 112, 150).setInteractive({ useHandCursor: true });
+                z.on('pointerup', pick);
+                body.add(z);
+                makeButton(scene, body, x, y + 86, 116, 46, t('skin.' + (s || 'none')), on ? 0xb8860b : 0x2a3350, pick, 16);
+            });
+        }
+        else {
+            head(t('settings.more'));
+            // The haunted mansion's jump scares, on or off.
+            const on = scaresOn();
+            body.add(txt(scene, cx + pw / 2 - 34, top + 190, t('settings.scares'), 18, '#ffffff', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }).setOrigin(1, 0.5));
+            makeButton(scene, body, cx - pw / 2 + 92, top + 190, 110, 44, t(on ? 'settings.on' : 'settings.off'), on ? 0x2e7d4f : 0x5a2a2a, () => {
+                setScares(!on);
+                draw();
+            }, 16);
+        }
     };
-    drawScares();
+    draw();
     makeButton(scene, c, cx, cy + ph / 2 - 44, 170, 50, t('settings.close'), 0x1f56b8, close, 20);
+}
+/** How wide a line of text is at a size (for placing a note beside it). */
+function txtW(scene, s, size) {
+    const o = txt(scene, 0, 0, s, size, '#ffffff', { fontStyle: 'bold' });
+    const w = o.width;
+    o.destroy();
+    return w;
 }
 
 "use strict";
@@ -6221,6 +6371,37 @@ function tuiCapZones(W, capL, capR = capL, keep = 0) {
         return [[capL, m0], [m1, W - capR]];
     }
     return [[capL, W - capR]];
+}
+/**
+ * A copy of a picture whose edges fade out over `px` wherever the picture reaches its canvas' edge (art cut by the canvas):
+ * returns the copy's key (made once).
+ */
+function tuiFeather(scene, key, px) {
+    const fk = key + '_fth';
+    if (scene.textures.exists(fk))
+        return fk;
+    const src = scene.textures.get(key).getSourceImage();
+    const W = src.width, H = src.height;
+    const ct = scene.textures.createCanvas(fk, W, H);
+    if (!ct)
+        return key;
+    const x = ct.getContext();
+    x.drawImage(src, 0, 0);
+    x.globalCompositeOperation = 'destination-out';
+    const fade = (x0, y0, x1, y1, rx, ry, rw, rh) => {
+        const g = x.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, 'rgba(0,0,0,1)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = g;
+        x.fillRect(rx, ry, rw, rh);
+    };
+    fade(0, 0, 0, px, 0, 0, W, px);
+    fade(0, H, 0, H - px, 0, H - px, W, px);
+    fade(0, 0, px, 0, 0, 0, px, H);
+    fade(W, 0, W - px, 0, W - px, 0, px, H);
+    x.globalCompositeOperation = 'source-over';
+    ct.refresh();
+    return fk;
 }
 
 "use strict";
@@ -6421,9 +6602,9 @@ class LoadScreen {
                 }
                 // (all three a quarter smaller, standing on the track: the bar's top edge)
                 const track = B.y - 22;
-                const bin = s.add.sprite(0, track, 'load_modern_bin').setOrigin(0.5, 0.986).setScale(0.39).play('load_bin');
-                const pigeon = s.add.sprite(0, track - 66, 'load_modern_pigeon').setOrigin(0.5, 0.5).setScale(0.44).play('load_pigeon');
-                const donny = s.add.sprite(0, track, 'load_modern_run').setOrigin(0.5, 0.89).setScale(0.84).play('load_run');
+                const bin = s.add.sprite(0, track, 'load_modern_bin').setOrigin(0.5, 0.986).setScale(0.3).play('load_bin');
+                const pigeon = s.add.sprite(0, track - 50, 'load_modern_pigeon').setOrigin(0.5, 0.5).setScale(0.33).play('load_pigeon');
+                const donny = s.add.sprite(0, track, 'load_modern_run').setOrigin(0.5, 0.89).setScale(0.63).play('load_run');
                 // (the spinner picture in the pack is empty: a ring drawn here instead, next to the percentage)
                 const ring = s.add.graphics();
                 this.root.add([bin, pigeon, donny, ring]);
@@ -6431,9 +6612,9 @@ class LoadScreen {
                     const x = barLeft + 6 + barW * this.shown;
                     donny.x = x;
                     donny.y = track + Math.abs(Math.sin(this.time * 11)) * -2;
-                    pigeon.x = x - 58 + Math.sin(this.time * 2.3) * 6;
-                    pigeon.y = track - 70 + Math.sin(this.time * 5) * 5;
-                    bin.x = x - 100 + Math.sin(this.time * 1.7) * 5;
+                    pigeon.x = x - 44 + Math.sin(this.time * 2.3) * 5;
+                    pigeon.y = track - 52 + Math.sin(this.time * 5) * 4;
+                    bin.x = x - 76 + Math.sin(this.time * 1.7) * 4;
                     ring.clear();
                     ring.lineStyle(4, 0x2a6cff, 0.35).strokeCircle(VIEW_W / 2, B.y + 44, 11);
                     ring.lineStyle(4, 0x7fe6ff, 1).beginPath().arc(VIEW_W / 2, B.y + 44, 11, this.time * 6, this.time * 6 + 1.8).strokePath();
@@ -9993,6 +10174,12 @@ function runEnemyAI(g, e, dt, speed) {
     const ai = e.ai;
     ai.t += ms;
     switch (e.kind) {
+        case 'zombie': {
+            // Shambles at the player like a grunt; next to him: arms up, then the lunge and bite.
+            const near = Math.hypot(p.x - e.x, p.y - e.y) < e.r + 34;
+            e.frameCol = near ? 4 + (Math.floor(g.now / 260) % 2) : Math.floor(g.now / 150) % 4;
+            return false;
+        }
         case 'penguin':
         case 'snowman':
         case 'snowball':
@@ -10993,6 +11180,8 @@ class SerpentBoss extends BossCtl {
         this.last = '';
         this.targetX = WORLD_W / 2;
         this.spawned = false;
+        /** Enemies in the middle of their jump off the train. */
+        this.jumpers = [];
         this.smashed = new Set();
         this.raged = false;
         this.y = SUB_PIT.solidBottom - 6;
@@ -11089,6 +11278,21 @@ class SerpentBoss extends BossCtl {
                 g.time.delayedCall(600, () => g.ui?.smokeScreen(C.smokeMs));
             }
         }
+        // Jumping off the train: an arc from the door down to the platform, dust where they land.
+        for (const J of this.jumpers) {
+            J.t += dt * 1000;
+            const k = Math.min(1, J.t / 420);
+            J.e.x = J.fx + (J.tx - J.fx) * k;
+            J.e.y = J.fy + (J.ty - J.fy) * k;
+            J.e.lift = Math.sin(Math.PI * k) * 46;
+            if (k >= 1) {
+                J.e.lift = 0;
+                J.e.harmless = false;
+                g.burst(J.tx, J.ty + 6, 6, 34, 0xb8a890);
+                g.ring(J.tx, J.ty + 4, 26, 0xd8c8b0, 220);
+            }
+        }
+        this.jumpers = this.jumpers.filter((J) => J.t < 420 && !J.e.dead);
         if (this.state === 'intro') {
             // Races in; its roof tears through every bridge it passes.
             const goal = WORLD_W / 2;
@@ -11139,11 +11343,21 @@ class SerpentBoss extends BossCtl {
             this.mid.armor = -1;
             if (!this.spawned && this.t > 500) {
                 this.spawned = true;
+                // They get off the train: one after another each jumps out of a car's door and lands on the platform.
                 for (let i = 0; i < C.mouthEnemies; i++) {
-                    const e = g.spawnEnemy(Math.random() < 0.6 ? 'rat' : 'kamikaze', this.x + rand(-60, 60), SUB_PIT.solidBottom + 24 + rand(0, 20));
-                    g.knockback(e, e.x, e.y - 30, 70);
+                    const dx = (i - (C.mouthEnemies - 1) / 2) * 74 + rand(-12, 12);
+                    g.time.delayedCall(i * 300, () => {
+                        if (this.mid.dead)
+                            return;
+                        const fx = this.x + dx, fy = this.y - 26;
+                        // (the door lights up)
+                        const lit = g.add.image(fx, fy - 8, 'softBlob').setTint(0xffb060).setBlendMode(Phaser.BlendModes.ADD).setDepth(5.4).setDisplaySize(70, 90).setAlpha(0);
+                        g.tweens.add({ targets: lit, alpha: 0.85, duration: 120, yoyo: true, hold: 160, onComplete: () => lit.destroy() });
+                        const e = g.spawnEnemy(Math.random() < 0.6 ? 'rat' : 'kamikaze', fx, fy);
+                        e.harmless = true;
+                        this.jumpers.push({ e, fx, fy, tx: fx + rand(-26, 26), ty: SUB_PIT.solidBottom + 44 + rand(0, 46), t: 0 });
+                    });
                 }
-                g.burst(this.x, SUB_PIT.solidBottom + 10, 10, 70, 0xff6a3a);
             }
             if (this.t > C.mouthMs)
                 this.think();
@@ -18707,6 +18921,8 @@ const ENEMY_SPRITES = {
     launcher: warSprite('wlauncher', 'enemyWLauncher', 0.9, 7),
     planner: { ...warSprite('wplanner', 'enemyWPlanner', 0.95, 8), manual: true },
     hdoll: { ...horrorSprite('hdoll', 'enemyHDoll', 0.9, 7), tints: HORROR_TINTS },
+    // The bonus run's zombie (bossbars2_pack): cols 0-3 walk, 4 arms raised, 5 lunge and bite (manual frames).
+    zombie: { key: 'enemyZombie', file: 'enemy_zombie.webp', cellW: ZOMBIE_SHEET.cellW, cellH: ZOMBIE_SHEET.cellH, anchorY: ZOMBIE_SHEET.anchorY, ground: 1, fps: 7, manual: true, death: { file: 'enemy_zombie_death.webp', ...ZOMBIE_SHEET.death } },
     hgirl: { ...horrorSprite('hgirl', 'enemyHGirl', 0.95, 8), tints: HORROR_TINTS },
     hfaceless: horrorSprite('hfaceless', 'enemyHFaceless', 0.95, 6),
     hcrawler: { ...horrorSprite('hcrawler', 'enemyHCrawler', 0.7, 12), tints: HORROR_TINTS },
@@ -27590,6 +27806,8 @@ class YetiBoss extends BossCtl {
         }
         const bigAlone = o.dead && !b.dead;
         const owlAlone = b.dead && !o.dead;
+        // (the bar's emblem shows who is left)
+        g.ui?.setBossEmblemState(bigAlone ? 'yeti_alone' : owlAlone ? 'owl_alone' : 'both');
         const perched = this.perchT >= 0;
         if (!b.dead) {
             b.armor = perched ? C.perchArmor : bigAlone ? C.bigAloneArmor : 0;
@@ -32703,7 +32921,8 @@ class LegendRun {
             this.aimT = 400;
             this.aim.clear();
             for (const e of g.enemies) {
-                if (e.dead || e.bossPart || e.mini || this.hops.has(e) || ENEMY_SPRITES[e.kind]?.flying)
+                // (the crowned frog is a commando, but it takes the gates like the rest)
+                if (e.dead || ((e.bossPart || e.mini) && e.kind !== 'lfrog') || this.hops.has(e) || ENEMY_SPRITES[e.kind]?.flying)
                     continue;
                 const direct = this.walkCost(e.x, e.y, p.x, p.y);
                 if (direct < 420)
@@ -32719,7 +32938,7 @@ class LegendRun {
                                 best = a;
                             }
                         }
-                for (const q of this.pads) {
+                for (const q of e.kind === 'lfrog' ? [] : this.pads) {
                     const lx = q.x + Math.cos(q.dir) * SURF.jumppad.distance;
                     const ly = q.y + Math.sin(q.dir) * SURF.jumppad.distance;
                     const c = this.walkCost(e.x, e.y, q.x, q.y) + this.walkCost(lx, ly, p.x, p.y) + 40;
@@ -32739,7 +32958,7 @@ class LegendRun {
             const tg = this.aim.get(e);
             if (!tg)
                 continue;
-            if (Math.hypot(e.x - tg.x, e.y - tg.y) > 30)
+            if (e.kind === 'lfrog' ? (e.lift ?? 0) > 1 || Math.hypot(e.x - tg.x, e.y - tg.y) > 70 : Math.hypot(e.x - tg.x, e.y - tg.y) > 30)
                 continue;
             const gate = this.gates.find((q) => q.a === tg || q.b === tg);
             if (gate) {
@@ -32753,6 +32972,10 @@ class LegendRun {
                 continue;
             }
             const pad = this.pads.find((q) => q.x === tg.x && q.y === tg.y);
+            if (pad && e.kind === 'lfrog') {
+                this.aim.delete(e);
+                continue;
+            }
             if (pad) {
                 this.hops.set(e, { fx: e.x, fy: e.y, tx: pad.x + Math.cos(pad.dir) * SURF.jumppad.distance, ty: pad.y + Math.sin(pad.dir) * SURF.jumppad.distance, t: 0 });
                 this.aim.delete(e);
@@ -44019,7 +44242,7 @@ class DemonBoss extends BossCtl {
             spr.setFrame(String(f));
             if (f === 33) {
                 // Wings spread: now its bar.
-                g.ui?.showBossBar(t('boss.demonLord'), 'demon');
+                g.ui?.showBossBar(t('boss.demonLord'), 'lord');
             }
             if (f === 34) {
                 g.cameras.main.shake(450, 0.014);
@@ -44137,7 +44360,7 @@ class DemonBoss extends BossCtl {
         [1, 2, 3, 4, 5].forEach((f, i) => at(900 + i * 520, () => {
             spr.setFrame(String(F.ent + f));
             if (f === 3) {
-                g.ui?.showBossBar(t('boss.abaddon'), 'demon');
+                g.ui?.showBossBar(t('boss.abaddon'), 'abaddon');
                 g.cameras.main.shake(500, 0.012);
                 g.ring(x, y, 340, 0x8a40ff, 700, false, 7);
                 g.ring(x, y, 220, 0xffffff, 450, false, 4);
@@ -47426,6 +47649,7 @@ class AbaddonFight {
     chaos() {
         const g = this.g;
         this.chaosDone = true;
+        g.ui?.setBossChaos(true);
         this.busy = true;
         this.act = null;
         this.pose = null;
@@ -48613,7 +48837,7 @@ const RISK = {
     fromRun: 3,
     chance: 0.25,
     chanceDrop: 0.05,
-    cards: [2, 4],
+    cards: [2, 3],
     glass: { dealt: 1.5, taken: 1.5 },
     frog: { dashCd: 0.5, speed: 0.5 },
     vampire: { heal: 2 },
@@ -50028,6 +50252,27 @@ class UIScene extends Phaser.Scene {
         this.devFolder = { enemies: -1, minis: -1, bosses: -1 };
         /** Which upgrade of an either-or group the row shows when none of them has levels yet. */
         this.permPick = {};
+        /**
+         * The boss bar out of pictures (bossbars_pack): the dark track, the white chip that trails behind, the fill cut to the
+         * health left, and the frame with its emblem on top. A hit flashes the emblem and gives the bar a tiny jolt; low on
+         * health the emblem beats, faster and faster. False when the pictures aren't there (the code-drawn bars then).
+         */
+        // ----- The animated bars (bossbars2_pack) -----
+        this.bossPic2 = null;
+        /** Who is left of the yeti and the owl (the emblem shows it). */
+        this.bossEmState = 'both';
+        this.bossChaos = false;
+        /** Michael: the fight's stage last seen (0 alone, 1 with the Ophan, 2 fury), and the one-time summon list's clock. */
+        this.bossEmStage = 0;
+        this.bossSummonT = -1;
+        /** The one-shot effect over the bar (the reactor's switch, Abaddon's chaos burst): seconds since it began, -1 when none. */
+        this.bossFxT = -1;
+        this.bossFxKey = '';
+        this.bossFxN = 0;
+        this.bossFxFps = 12;
+        this.bossEmHit = 0;
+        this.bossShownPol = 1;
+        this.bossFlickT = 2;
         this.michaelBurst = {};
         this.demonBurst = {};
         this.bannerPlate = null;
@@ -50054,9 +50299,60 @@ class UIScene extends Phaser.Scene {
         this.upPopup = null;
         this.upTarget = 1;
     }
+    /** The park: soft sun rays slanting in from the screen's top corner, coming and fading now and then. */
+    sunRays() {
+        if (!this.textures.exists('sunRays')) {
+            const W = 512, H = 512;
+            const ct = this.textures.createCanvas('sunRays', W, H);
+            if (!ct)
+                return;
+            const x = ct.getContext();
+            // (beams fanning out of the top-left corner, each a soft wedge)
+            for (const [a, wd, al] of [[0.62, 0.05, 0.5], [0.8, 0.08, 0.8], [0.98, 0.045, 0.45], [1.14, 0.07, 0.65], [1.3, 0.04, 0.4]]) {
+                const L = 760;
+                const g = x.createLinearGradient(0, 0, Math.cos(a) * L, Math.sin(a) * L);
+                g.addColorStop(0, `rgba(255,244,200,${al})`);
+                g.addColorStop(0.55, `rgba(255,238,180,${al * 0.45})`);
+                g.addColorStop(1, 'rgba(255,238,180,0)');
+                x.fillStyle = g;
+                x.beginPath();
+                x.moveTo(-20, -20);
+                x.lineTo(Math.cos(a - wd) * L, Math.sin(a - wd) * L);
+                x.lineTo(Math.cos(a + wd) * L, Math.sin(a + wd) * L);
+                x.closePath();
+                x.filter = 'blur(6px)';
+                x.fill();
+            }
+            // Everything fades to nothing before the picture's edges (a round fall-off from the corner): no cut lines.
+            x.filter = 'none';
+            x.globalCompositeOperation = 'destination-in';
+            const fall = x.createRadialGradient(0, 0, 0, 0, 0, 500);
+            fall.addColorStop(0, 'rgba(0,0,0,1)');
+            fall.addColorStop(0.55, 'rgba(0,0,0,0.75)');
+            fall.addColorStop(1, 'rgba(0,0,0,0)');
+            x.fillStyle = fall;
+            x.fillRect(0, 0, W, H);
+            x.globalCompositeOperation = 'source-over';
+            ct.refresh();
+        }
+        const im = this.add.image(0, 0, 'sunRays').setOrigin(0, 0).setBlendMode(Phaser.BlendModes.ADD).setDepth(-5).setAlpha(0);
+        im.setDisplaySize(VIEW_H * 0.8, VIEW_H * 0.8);
+        const cycle = () => {
+            if (!im.scene)
+                return;
+            this.tweens.add({
+                targets: im, alpha: rand(0.28, 0.4), duration: rand(3000, 4500), ease: 'Sine.inOut', hold: rand(4000, 8000), yoyo: true,
+                onComplete: () => this.time.delayedCall(rand(5000, 12000), cycle),
+            });
+        };
+        this.time.delayedCall(rand(1500, 4000), cycle);
+        this.tweens.add({ targets: im, angle: { from: -1.5, to: 1.5 }, duration: 9000, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
     create() {
+        this.time.delayedCall(300, () => this.game_?.mapId === 'park' && !this.game_.plain && this.sunRays());
         // The scene is restarted on map changes: the old bar pictures are gone with it.
         this.bossPic = null;
+        this.bossPic2 = null;
         setupScreenCamera(this);
         this.game_ = this.scene.get('Game');
         this.panel = null;
@@ -50565,7 +50861,7 @@ class UIScene extends Phaser.Scene {
                     this.tierSparkles(b.spark, 62, 62, 7, 420, () => this.menuButtons.visible, tier >= 4 ? [0xffffff, 0xe6eeff] : undefined);
                     // (the dash at level 5: a glint crossing the button)
                     if (tier >= 4 || (b.kind === 'dash' && st.level >= 5))
-                        this.shineSweep(b.spark, 74, 46, 2600);
+                        this.shineSweep(b.spark, 74, 46, 2600, 36);
                 }
             }
             b.spark?.setVisible(show);
@@ -51187,6 +51483,9 @@ class UIScene extends Phaser.Scene {
             ok: id === 'kraken' ? !!g.deep : id !== 'caveworm' || g.devMapKey() === 'dev.cave3',
             go: () => g.devSummonBoss(id),
         });
+        // (the bonus folder: the zombie so far)
+        if (folder >= RUNS.length)
+            return tab === 'enemies' ? [enemy('zombie')] : [];
         if (folder < 0) {
             if (tab === 'enemies')
                 return DEV_ENEMIES.map(enemy);
@@ -51240,7 +51539,8 @@ class UIScene extends Phaser.Scene {
     devMonstersTab(c, y0, colX, bw, tab) {
         const g = this.game_;
         const cur = this.devFolder[tab];
-        const n = RUNS.length + 1;
+        // (base, one per run, and a "bonus" folder at the end: empty for now)
+        const n = RUNS.length + 2;
         // Two rows of folders.
         const perRow = Math.ceil(n / 2);
         const fw = Math.floor((VIEW_W - 16) / perRow) - 3;
@@ -51255,14 +51555,14 @@ class UIScene extends Phaser.Scene {
             fg.fillStyle(on ? 0x4a3a80 : 0x1d2130, 1).fillRoundedRect(x - fw / 2, y - 12, fw, 28, 6);
             fg.lineStyle(1.5, 0x9b7bff, on ? 1 : 0.3).strokeRoundedRect(x - fw / 2, y - 12, fw, 28, 6);
             c.add(fg);
-            c.add(txt(this, x, y + 2, folder < 0 ? t('dev.folder.base') : t('dev.folder.run', { n: folder + 1 }), 12, on ? '#ffffff' : '#9aa3b5', { fontStyle: 'bold' }));
+            c.add(txt(this, x, y + 2, folder < 0 ? t('dev.folder.base') : folder >= RUNS.length ? t('dev.folder.bonus') : t('dev.folder.run', { n: folder + 1 }), 12, on ? '#ffffff' : '#9aa3b5', { fontStyle: 'bold' }));
             const z = this.add.zone(x, y, fw, 34).setInteractive({ useHandCursor: true });
             z.on('pointerup', () => {
                 if (folder === this.devFolder[tab])
                     return;
                 this.devFolder[tab] = folder;
                 // A run's pictures load the first time its folder is opened.
-                const groups = folder < 0 ? [] : [...new Set([RUNS[folder].map, ...RUNS[folder].waves.map((w) => w.map ?? RUNS[folder].map)].flatMap((m) => mapGroups(m)))];
+                const groups = folder < 0 || folder >= RUNS.length ? [] : [...new Set([RUNS[folder].map, ...RUNS[folder].waves.map((w) => w.map ?? RUNS[folder].map)].flatMap((m) => mapGroups(m)))];
                 if (groups.every((gr) => LOADED_GROUPS.has(gr))) {
                     this.refreshDev();
                     return;
@@ -51789,8 +52089,6 @@ class UIScene extends Phaser.Scene {
                 this.xpFill.width = Math.max(fw, minW) / k;
                 this.xpFill.setScale(k * (fw < minW ? fw / minW : 1), k);
             }
-            if (fw > 1)
-                g.fillStyle(0xffffff, 0.8).fillCircle(x1 - fw + 3, y, B.h * 0.32);
             if (this.xpFlash > 0)
                 g.fillStyle(0xffffff, this.xpFlash * 0.8).fillRoundedRect(B.x0, y - B.h / 2, w, B.h, B.h / 2);
             if (this.xpNum.text !== String(pts))
@@ -51808,8 +52106,6 @@ class UIScene extends Phaser.Scene {
             const fx = x1 - fw;
             g.fillStyle(0x3fd0ff, 1).fillRoundedRect(fx, y - B.h / 2, fw, B.h, Math.min(B.h / 2, fw / 2));
             g.fillStyle(0xd8f8ff, 0.55).fillRoundedRect(fx + 2, y - B.h / 2 + 2, Math.max(0, fw - 4), B.h * 0.32, B.h * 0.16);
-            // A bright tip where it is filling.
-            g.fillStyle(0xffffff, 0.8).fillCircle(fx + 3, y, B.h * 0.38);
         }
         if (this.xpFlash > 0)
             g.fillStyle(0xffffff, this.xpFlash * 0.8).fillRoundedRect(B.x0, y - B.h / 2, w, B.h, B.h / 2);
@@ -52600,8 +52896,8 @@ class UIScene extends Phaser.Scene {
         this.bossVisible = true;
         this.bossStyle = style;
         const fancy = style !== 'plain';
-        const col = { plain: '#ffffff', fountain: '#ffd9a0', loco: '#ffe7a0', colossus: '#ffd23a', reactor: '#bfe8ff', slime: '#c8ff70', caveworm: '#f2c2c6', kraken: '#e8c8f4', globe: '#dff4ff', yeti: '#e8f4ff', tank: '#e8e2b8', eye: '#ffc8b8', lqueen: '#f4dcff', michael: '#fff1c0', demon: '#ffc898' }[style];
-        const stroke = { plain: '#000000', fountain: '#2a1408', loco: '#1a1410', colossus: '#1a1206', reactor: '#08121e', slime: '#0e2206', caveworm: '#1e0a0c', kraken: '#150a1e', globe: '#0a1a28', yeti: '#0a1622', tank: '#141408', eye: '#1a0608', lqueen: '#1a0828', michael: '#3a2406', demon: '#1a0604' }[style];
+        const col = { plain: '#ffffff', fountain: '#ffd9a0', loco: '#ffe7a0', colossus: '#ffd23a', reactor: '#bfe8ff', slime: '#c8ff70', caveworm: '#f2c2c6', kraken: '#e8c8f4', globe: '#dff4ff', yeti: '#e8f4ff', tank: '#e8e2b8', eye: '#ffc8b8', lqueen: '#f4dcff', michael: '#fff1c0', demon: '#ffc898', lord: '#ffd0a0', abaddon: '#ffe9a8' }[style];
+        const stroke = { plain: '#000000', fountain: '#2a1408', loco: '#1a1410', colossus: '#1a1206', reactor: '#08121e', slime: '#0e2206', caveworm: '#1e0a0c', kraken: '#150a1e', globe: '#0a1a28', yeti: '#0a1622', tank: '#141408', eye: '#1a0608', lqueen: '#1a0828', michael: '#3a2406', demon: '#1a0604', lord: '#2a0804', abaddon: '#120a04' }[style];
         this.bossLabel.setFontSize(fancy ? 21 : 18).setColor(col);
         this.bossLabel.setStroke(stroke, fancy ? 6 : 5);
         this.bossFrac = 1;
@@ -52611,14 +52907,180 @@ class UIScene extends Phaser.Scene {
         this.bossLabel.setText(bidi(label)).setVisible(true);
         this.bossLastFrac = 1;
         this.bossHitT = 0;
+        this.bossEmState = 'both';
+        this.bossEmStage = 0;
+        this.bossSummonT = -1;
+        this.bossChaos = false;
+        this.bossFxT = -1;
+        this.bossEmHit = 0;
         this.layoutHud();
     }
+    /** The yeti fight tells who is alive: 'both' | 'yeti_alone' | 'owl_alone'. */
+    setBossEmblemState(s) {
+        this.bossEmState = s;
+    }
+    /** Abaddon's chaos: the burst over the bar, then the glitching fill and frame; the bar shakes and flickers. */
+    setBossChaos(on) {
+        if (on && !this.bossChaos && this.textures.exists('bb_abaddon_chaos_burst'))
+            this.bossFx('bb_abaddon_chaos_burst', 8, 12);
+        this.bossChaos = on;
+    }
+    bossFx(key, n, fps) {
+        this.bossFxKey = key;
+        this.bossFxN = n;
+        this.bossFxFps = fps;
+        this.bossFxT = 0;
+    }
     /**
-     * The boss bar out of pictures (bossbars_pack): the dark track, the white chip that trails behind, the fill cut to the
-     * health left, and the frame with its emblem on top. A hit flashes the emblem and gives the bar a tiny jolt; low on
-     * health the emblem beats, faster and faster. False when the pictures aren't there (the code-drawn bars then).
+     * The animated bar: track, the fill strip cut to the health left (and the white chip trailing behind), the frame strip,
+     * a one-shot effect, and the emblem on top of everything, never cut. False when this look has no animated bar.
      */
+    drawBossAnim(dt) {
+        const style = this.bossStyle;
+        const B = BB2[style];
+        if (!B || !this.textures.exists(`bb_${style}_frame_anim`) || !this.textures.exists(`bb_${style}_emblem`)) {
+            this.bossPic2?.c.setVisible(false);
+            return false;
+        }
+        const X = UIScene.BAR.x;
+        const W = VIEW_W - X - 8;
+        const k = W / 900;
+        if (!this.bossPic2 || !this.bossPic2.c.scene) {
+            const mk = (key) => this.add.image(0, 0, key, 0).setOrigin(0, 0.5);
+            const track = mk(`bb_${style}_track`);
+            const chip = mk(`bb_${style}_fill_anim`).setTintFill(0xffffff).setAlpha(0.8);
+            const fill = mk(`bb_${style}_fill_anim`);
+            const frame = mk(`bb_${style}_frame_anim`);
+            const fx = mk(`bb_${style}_frame_anim`).setBlendMode(Phaser.BlendModes.ADD).setVisible(false);
+            const em = this.add.image(0, 0, `bb_${style}_emblem`, 0);
+            const c = this.add.container(X, UIScene.BAR.cy, [track, chip, fill, frame, fx, em]).setDepth(this.bossG.depth);
+            this.children.moveBelow(c, this.bossG);
+            this.bossPic2 = { c, track, chip, fill, frame, fx, em, style: '' };
+        }
+        const P = this.bossPic2;
+        this.bossPic?.c.setVisible(false);
+        if (P.style !== style) {
+            P.style = style;
+            P.track.setTexture(`bb_${style}_track`);
+            P.em.setTexture(`bb_${style}_emblem`, 0);
+            this.bossShownPol = this.bossPolarity;
+        }
+        this.bossT += dt;
+        const T = this.bossT;
+        // The reactor: at the moment the polarity changes the switch plays, and the fill changes colour on its first frame.
+        if (style === 'reactor' && this.bossPolarity !== this.bossShownPol) {
+            this.bossShownPol = this.bossPolarity;
+            this.bossFx('bb_reactor_switch', 8, 14);
+        }
+        const chaos = style === 'abaddon' && this.bossChaos;
+        const fillKey = chaos ? 'bb_abaddon_chaos_fill_anim' : style === 'reactor' && this.bossPolarity < 0 ? 'bb_reactor_fill_blue_anim' : `bb_${style}_fill_anim`;
+        const frameKey = chaos ? 'bb_abaddon_chaos_frame_anim' : `bb_${style}_frame_anim`;
+        const fN = chaos ? 12 : fillKey === 'bb_reactor_fill_blue_anim' ? 12 : B.fillN;
+        const frN = chaos ? 12 : B.frameN;
+        const f12 = Math.floor(T * 12);
+        P.fill.setTexture(fillKey, f12 % fN);
+        P.chip.setTexture(fillKey, 0);
+        P.frame.setTexture(frameKey, f12 % frN);
+        P.c.setVisible(true).setScale(1);
+        for (const im of [P.track, P.chip, P.fill, P.frame, P.fx])
+            im.setScale(k);
+        const [x0, y0, x1, y1] = B.ch;
+        // A hit: the health went down since the last frame.
+        const hit = this.bossFrac < this.bossLastFrac - 0.0005;
+        if (hit) {
+            this.bossHitT = 1;
+            this.bossEmHit = 0.18;
+        }
+        this.bossLastFrac = this.bossFrac;
+        this.bossHitT = Math.max(0, this.bossHitT - dt / 0.16);
+        this.bossEmHit = Math.max(0, this.bossEmHit - dt);
+        P.fill.setCrop(0, 0, x0 + (x1 - x0) * this.bossFrac, B.h);
+        P.chip.setCrop(0, 0, x0 + (x1 - x0) * Math.max(this.bossFrac, this.bossChip), B.h);
+        // The one-shot effect over the whole bar (above the frame, under the emblem).
+        if (this.bossFxT >= 0 && this.textures.exists(this.bossFxKey)) {
+            const i = Math.floor(this.bossFxT * this.bossFxFps);
+            this.bossFxT += dt;
+            if (i >= this.bossFxN) {
+                this.bossFxT = -1;
+                P.fx.setVisible(false);
+            }
+            else {
+                P.fx.setTexture(this.bossFxKey, i).setVisible(true);
+                // (its strip may be another height than the bar: centred on it)
+                P.fx.setOrigin(0, 0.5);
+            }
+        }
+        else
+            P.fx.setVisible(false);
+        // The emblem: its own layer on top, at the numbers of bars.json, never cut.
+        const E = B.em;
+        const low = this.bossFrac < 0.25;
+        let cell;
+        const alone = E.states && this.bossEmState !== 'both' ? E.states[this.bossEmState] : undefined;
+        // Michael: his face until he calls the Ophan; then the summon once, and the eye from there on (never back).
+        const stageOf = this.game_.bossCtl?.barStage;
+        if (E.eyeIdle && stageOf) {
+            const st = stageOf.call(this.game_.bossCtl);
+            if (st > this.bossEmStage) {
+                if (this.bossEmStage === 0 && E.summon)
+                    this.bossSummonT = 0;
+                this.bossEmStage = st;
+            }
+        }
+        if (alone)
+            cell = alone;
+        else if (E.eyeIdle && this.bossEmStage >= 1) {
+            const sn = E.summon ?? [];
+            if (this.bossSummonT >= 0 && Math.floor(this.bossSummonT * E.fps) < sn.length) {
+                cell = sn[Math.floor(this.bossSummonT * E.fps)];
+                this.bossSummonT += dt;
+            }
+            else {
+                this.bossSummonT = -1;
+                if (this.bossEmStage >= 2 && E.eyeLow)
+                    cell = E.eyeLow[Math.floor(T * E.fps) % E.eyeLow.length];
+                else if (this.bossEmHit > 0 && E.eyeHit)
+                    cell = E.eyeHit;
+                else
+                    cell = E.eyeIdle[Math.floor(T * E.fps) % E.eyeIdle.length];
+            }
+        }
+        else if (chaos && E.chaos)
+            cell = E.chaos[Math.floor(T * E.fps) % E.chaos.length];
+        else if (this.bossEmHit > 0 && E.hit)
+            cell = E.hit;
+        else {
+            const list = low && E.low ? E.low : E.idle;
+            cell = list[Math.floor(T * E.fps) % list.length];
+        }
+        const ci = Math.max(0, E.cells.indexOf(cell));
+        const beat = low ? 1 + 0.08 * Math.max(0, Math.sin(T * (7 + (0.25 - this.bossFrac) * 40))) : 1;
+        P.em.setFrame(ci).setPosition(E.cx * k, (E.cy - B.h / 2) * k).setDisplaySize(E.size * k * beat, E.size * k * beat);
+        // The tiny jolt on a hit; in the chaos the whole bar shakes and now and then flickers.
+        let jx = this.bossHitT > 0.5 ? (Math.random() - 0.5) * 3 : 0;
+        let jy = 0;
+        let al = 1;
+        if (chaos) {
+            jx += (Math.random() - 0.5) * 4;
+            jy = (Math.random() - 0.5) * 4;
+            this.bossFlickT -= dt;
+            if (this.bossFlickT < 0.06)
+                al = 0.4;
+            if (this.bossFlickT <= 0)
+                this.bossFlickT = 1.5 + Math.random() * 1.5;
+        }
+        P.c.setPosition(X + jx, UIScene.BAR.cy + jy).setAlpha(al);
+        // The marks along the bar.
+        const g = this.bossG;
+        for (const t of this.bossTicks)
+            g.fillStyle(0x08060a, 0.9).fillRect(X + (x0 + (x1 - x0) * t) * k - 1.5, UIScene.BAR.cy + (y0 - B.h / 2) * k, 3, (y1 - y0) * k);
+        this.bossLabel.setY(B.h > 100 ? 18 : 22);
+        return true;
+    }
     drawBossPics(dt) {
+        if (this.drawBossAnim(dt))
+            return true;
+        this.bossPic2?.c.setVisible(false);
         const style = this.bossStyle;
         const B = BOSS_BARS[style];
         if (!B || !this.textures.exists(`bb_${style}_frame`)) {
@@ -52704,7 +53166,7 @@ class UIScene extends Phaser.Scene {
         }
         else {
             this.waveText.setY(62 + dy);
-            this.pointsText.setY(this.bossVisible ? this.textures.exists('bb_' + this.bossStyle + '_frame') ? 100 : (this.bossStyle === 'loco' || this.bossStyle === 'colossus' || this.bossStyle === 'reactor' || this.bossStyle === 'kraken' || this.bossStyle === 'globe' || this.bossStyle === 'yeti' || this.bossStyle === 'tank' || this.bossStyle === 'eye' || this.bossStyle === 'lqueen' || this.bossStyle === 'michael' || this.bossStyle === 'demon' || this.bossStyle === 'slime' || this.bossStyle === 'caveworm' ? 94 : 76) : 86 + dy);
+            this.pointsText.setY(this.bossVisible ? BB2[this.bossStyle] && this.textures.exists('bb_' + this.bossStyle + '_frame_anim') ? Math.round(56 + (BB2[this.bossStyle].h * ((VIEW_W - 72) / 900)) / 2 + 22) : this.textures.exists('bb_' + this.bossStyle + '_frame') ? 100 : (this.bossStyle === 'loco' || this.bossStyle === 'colossus' || this.bossStyle === 'reactor' || this.bossStyle === 'kraken' || this.bossStyle === 'globe' || this.bossStyle === 'yeti' || this.bossStyle === 'tank' || this.bossStyle === 'eye' || this.bossStyle === 'lqueen' || this.bossStyle === 'michael' || this.bossStyle === 'demon' || this.bossStyle === 'slime' || this.bossStyle === 'caveworm' ? 94 : 76) : 86 + dy);
             this.miniTop = this.pointsText.y + 28;
         }
     }
@@ -53593,6 +54055,7 @@ class UIScene extends Phaser.Scene {
         g.clear();
         if (!this.bossVisible) {
             this.bossPic?.c.setVisible(false);
+            this.bossPic2?.c.setVisible(false);
             return;
         }
         // The white "chip" trails behind the red fill so hits read clearly.
@@ -54048,12 +54511,25 @@ class UIScene extends Phaser.Scene {
             this.tweens.add({ targets: shine, alpha: { from: 0.2, to: 0.5 }, duration: 700, yoyo: true, repeat: -1 });
         }
         // Card size and place: bigger when there is no shop under them.
-        const cw = withShop ? (n >= 3 ? 104 : 112) : n >= 3 ? 138 : 196;
+        // With the theme's selection frames (a 60/480 margin round the card): as big as fits with the frames of
+        // neighbouring cards clear of each other and of the screen's sides, the shop above and the button below.
+        const selOn = !!tui(this, 'sel_{t}_1') && !!TUI_SEL[currentTheme()];
+        const SM = 60 / 480;
+        const btnY = tuiShopL ? VIEW_H - 112 : 420 + OY + 344;
+        let cw = withShop ? (n >= 3 ? 104 : 112) : n >= 3 ? 138 : 196;
+        let gap = withShop ? 8 : n >= 3 ? 6 : 14;
+        let cyFit = 0;
+        if (selOn) {
+            const byW = (VIEW_W - 12 - 4 * (n - 1)) / (n + 2 * SM * (n - 1) + 2 * SM);
+            const top = tuiShopL ? shopTop + this.tuiShopHeight(tuiShopL) * shopK + 6 : (legend ? 196 : 172) + OY;
+            const bot = tuiShopL ? btnY - 25 - 8 - 46 : (withShop ? 420 + OY - 16 : 800 + OY - 150);
+            const byH = (bot - top) / (1.5 + 2 * SM);
+            cw = Math.floor(Math.min(byW, byH, withShop ? 132 : 170));
+            gap = Math.ceil(2 * SM * cw) + 4;
+            cyFit = top + SM * cw + (cw * 1.5) / 2 + (tuiShopL || withShop ? 0 : Math.max(0, (bot - top - cw * (1.5 + 2 * SM)) * 0.35));
+        }
         const ch = Math.round(cw * 1.5);
-        const gap = withShop ? 8 : n >= 3 ? 6 : 14;
-        const cy = tuiShopL ? shopTop + this.tuiShopHeight(tuiShopL) * shopK + 18 + ch / 2 : (withShop ? 150 + ch / 2 + 22 : n >= 3 ? 340 : 372) + OY;
-        // ("choose" under the cards and their lines; with the old shop, at the bottom of the shop)
-        const btnY = tuiShopL ? Math.min(VIEW_H - 36, cy + ch / 2 + 80) : 420 + OY + 344;
+        const cy = selOn ? cyFit : tuiShopL ? shopTop + this.tuiShopHeight(tuiShopL) * shopK + 18 + ch / 2 : (withShop ? 150 + ch / 2 + 22 : n >= 3 ? 340 : 372) + OY;
         const slotX = (i) => VIEW_W / 2 + (i - (n - 1) / 2) * (cw + gap);
         const s = cw / 480;
         const deckX = VIEW_W / 2;
@@ -54086,25 +54562,24 @@ class UIScene extends Phaser.Scene {
             const S = TUI_SEL[currentTheme()];
             const x = slotX(k);
             const th = currentTheme();
-            // (fantasy: the frame a little closer to the card; modern: its neon a little thinner and softer)
-            const fk = th === 'fantasy' ? 0.92 : th === 'modern' ? 0.965 : 1;
-            const fw = ((cw * 600) / 480) * fk, fh = ((ch * 840) / 720) * fk;
-            const lo = th === 'modern' ? 0.45 : 0.75, hi = th === 'modern' ? 0.68 : 1;
+            // As the pack says: 600x840 centred on the card at the card's scale. The pictures reach their canvas' edges
+            // (cut there), so those edges fade out softly instead of ending in a straight line.
+            const fkey = tuiFeather(this, key, 26);
+            const fw = (cw * 600) / 480, fh = (ch * 840) / 720;
             if (th === 'fantasy') {
-                // The fantasy frames are cut off at the bottom in the picture: the top half, and the same half flipped for the bottom.
-                const tex = this.textures.get(key);
+                // (fantasy's bottom ornament is cut in half in the picture: the top half, and the same half flipped below)
+                const tex = this.textures.get(fkey);
                 if (!tex.has('top'))
                     tex.add('top', 0, 0, 0, 600, 420);
-                const top = this.add.image(x, cy, key, 'top').setOrigin(0.5, 1).setDisplaySize(fw, fh / 2 + 0.5);
-                const bot = this.add.image(x, cy, key, 'top').setOrigin(0.5, 1).setDisplaySize(fw, fh / 2 + 0.5).setFlipY(true);
-                bot.setOrigin(0.5, 0);
+                const top = this.add.image(x, cy, fkey, 'top').setOrigin(0.5, 1).setDisplaySize(fw, fh / 2 + 0.5);
+                const bot = this.add.image(x, cy, fkey, 'top').setDisplaySize(fw, fh / 2 + 0.5).setFlipY(true).setOrigin(0.5, 0);
                 (S.above ? selFront : selBack).add([top, bot]);
-                this.tweens.add({ targets: [top, bot], alpha: { from: lo, to: hi }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+                this.tweens.add({ targets: [top, bot], alpha: { from: 0.75, to: 1 }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
             }
             else {
-                const fr = this.add.image(x, cy, key).setDisplaySize(fw, fh);
+                const fr = this.add.image(x, cy, fkey).setDisplaySize(fw, fh);
                 (S.above ? selFront : selBack).add(fr);
-                this.tweens.add({ targets: fr, alpha: { from: lo, to: hi }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+                this.tweens.add({ targets: fr, alpha: { from: 0.75, to: 1 }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
             }
             const ck = tui(this, 'selcheck_{t}');
             if (ck) {
@@ -54301,7 +54776,7 @@ class UIScene extends Phaser.Scene {
             card.add([shadow, back, face]);
             cardLayer.add(card);
             cards.push(card);
-            const desc = txt(this, slotX(i), cy + ch / 2 + 10, weaponDesc(o.id, o.level), descSize, COLORS.textDim, { align: 'center', wordWrap: { width: cw + gap - 2 } }).setOrigin(0.5, 0).setAlpha(0);
+            const desc = txt(this, slotX(i), cy + ch / 2 + (selOn ? SM * cw + 2 : 10), weaponDesc(o.id, o.level), descSize, COLORS.textDim, { align: 'center', wordWrap: { width: cw + gap - 2 } }).setOrigin(0.5, 0).setAlpha(0);
             c.add(desc);
             descs.push(desc);
             const zone = this.add.zone(slotX(i), cy, cw, ch).setInteractive({ useHandCursor: true });
@@ -54438,13 +54913,14 @@ class UIScene extends Phaser.Scene {
         const g = this.add.graphics().setPosition(x, y).setBlendMode(Phaser.BlendModes.ADD);
         const n = Math.max(2, Math.round((tier >= 3 ? 7 : 5) * Math.min(1, strength + 0.15)));
         const step = (tier >= 3 ? 7 : 5) * scale;
-        for (let i = n; i >= 1; i--) {
+        // (a box's glow starts a little inside its edge, under the card: no dark gap between the card and its glow)
+        for (let i = n; i >= (r < 0 ? 1 : -4); i--) {
             const e = i * step;
-            g.lineStyle(step * 1.6, col, (tier >= 3 ? 0.2 : 0.14) * strength * (1 - (i - 1) / n));
+            g.lineStyle(step * 1.6, col, (tier >= 3 ? 0.2 : 0.14) * strength * (1 - (Math.max(1, i) - 1) / n));
             if (r < 0)
                 g.strokeCircle(0, 0, w / 2 + e);
             else
-                g.strokeRoundedRect(-w / 2 - e, -h / 2 - e, w + e * 2, h + e * 2, r + e);
+                g.strokeRoundedRect(-w / 2 - e, -h / 2 - e, w + e * 2, h + e * 2, Math.max(4, r + e));
         }
         this.tweens.add({ targets: g, alpha: { from: 1, to: tier >= 3 ? 0.55 : 0.45 }, duration: tier >= 3 ? 700 : 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
         return g;
@@ -54487,15 +54963,20 @@ class UIScene extends Phaser.Scene {
      * A "shine": a slanted band of light crossing a card (or a round button) again and again. The band is built of a few
      * strips, bright in the middle; it fades in and out at the ends so it never shows past the edges.
      */
-    shineSweep(f, w, h, everyMs = 2200) {
+    shineSweep(f, w, h, everyMs = 2200, round = 0) {
+        // (round = a round button's radius: the band crosses the whole circle, as tall as the circle is where it stands)
+        if (round) {
+            w = round * 2 + round * 0.5;
+            h = round * 2;
+        }
         const band = this.add.container(0, 0);
         const bw = Math.max(10, w * 0.16);
         for (const [dx, k, a] of [[-0.9, 0.5, 0.1], [-0.45, 0.6, 0.2], [0, 1, 0.42], [0.5, 0.5, 0.18], [1.1, 0.25, 0.3]]) {
             band.add(this.add.rectangle(dx * bw, 0, bw * k, h, 0xffffff, a).setBlendMode(Phaser.BlendModes.ADD));
         }
-        band.setRotation(0.32).setAlpha(0);
+        band.setRotation(round ? 0.18 : 0.32).setAlpha(0);
         f.add(band);
-        const half = w / 2 - bw * 1.3 - Math.tan(0.32) * (h / 2) * 0.5;
+        const half = round ? round : w / 2 - bw * 1.3 - Math.tan(0.32) * (h / 2) * 0.5;
         const st = { k: 0 };
         this.tweens.add({
             targets: st,
@@ -54509,6 +54990,8 @@ class UIScene extends Phaser.Scene {
                 if (!band.scene)
                     return;
                 band.setX(-half + 2 * half * st.k).setAlpha(Math.min(1, Math.sin(Math.PI * st.k) * 1.6));
+                if (round)
+                    band.setScale(1, Math.sqrt(Math.max(0.02, 1 - Math.pow((band.x / round) * 1.04, 2))) * 0.96);
             },
             onRepeat: () => band.scene && band.setAlpha(0),
         });
@@ -54807,7 +55290,8 @@ class UIScene extends Phaser.Scene {
             const ph = pi.displayHeight;
             let ty;
             if (tag) {
-                pi.setOrigin(0.5, 0).setY(rT + L.rail.h * 0.5 + L.price.dy);
+                // (the string starts at the shelf's top edge)
+                pi.setOrigin(0.5, 0).setY(rT + 1);
                 ty = pi.y + ph * 0.66;
             }
             else {
@@ -55758,6 +56242,8 @@ class UIScene extends Phaser.Scene {
             const back = SaveSystem.resetUpgrades();
             if (back < 0)
                 return;
+            // (the either-or boxes are empty again)
+            this.permPick = {};
             this.game_.syncSlots();
             this.upBurst(x, y, 0xffd36b);
             this.upWallet(back);
@@ -55816,7 +56302,9 @@ class UIScene extends Phaser.Scene {
                 g.lineStyle(1.5, col, 0.3).strokeRoundedRect(x - tw / 2, y - th / 2 + 3, tw, th - 3, 11);
             }
             const label = txt(this, x - 12, y + (on ? 0 : 2), t('up.tab.' + tb.id), on ? 17 : 15, on ? '#ffffff' : '#8e97ab', { fontStyle: 'bold' });
-            const ic = fitImage(this, tb.icon, x - 12 + label.width / 2 + 15, y + (on ? 0 : 2), on ? 24 : 20).setAlpha(on ? 1 : 0.55);
+            // (the theme's own tab icon, bossbars2_pack; else the fixed one)
+            const tik = `tab_${currentTheme()}_${tb.id === 'char' ? 'body' : tb.id}`;
+            const ic = fitImage(this, this.textures.exists(tik) ? tik : tb.icon, x - 12 + label.width / 2 + 15, y + (on ? 0 : 2), on ? 24 : 20).setAlpha(on ? 1 : 0.55);
             const z = this.add.zone(x, y, tw, th + 6).setInteractive({ useHandCursor: true });
             z.on('pointerup', () => {
                 if (lockedTab)
@@ -55878,7 +56366,7 @@ class UIScene extends Phaser.Scene {
                     const c = Phaser.Display.Color.HexStringToColor(String(o.style.color).slice(0, 7));
                     const light = (c.red + c.green + c.blue) / 3;
                     if (light > 150)
-                        o.setColor(c.blue > c.red + 30 ? '#1d3a6a' : '#2a1a0a').setStroke('#00000000', 0);
+                        o.setColor(c.blue > c.red + 30 ? '#0c1830' : '#2a1a0a').setStroke('#00000000', 0).setFontStyle('bold');
                     else if (light > 90)
                         o.setColor('#5a4630');
                 }
@@ -55913,15 +56401,70 @@ class UIScene extends Phaser.Scene {
         const top = this.upTop();
         const avail = this.upBottom() - top;
         const gap = 8;
-        const rh = Math.min(86, Math.floor(avail / rows.length) - gap);
+        const IN = tui(this, 'up_{t}_row_a') ? UIScene.UP_IN[currentTheme()] : undefined;
+        const rh = Math.min(IN ? 100 : 86, Math.floor(avail / rows.length) - gap);
         const W = VIEW_W - 36;
-        // (the theme's row cards have thick borders: the name line and the pips sit a little further in)
-        const tIn = tui(this, 'up_{t}_row_a') ? 7 : 0;
+        // (the theme's row cards have thick borders: the name, the value and the pips all sit inside the inner panel)
+        const yT = IN ? -rh / 2 + IN[0] * rh : 0;
+        const yB = IN ? -rh / 2 + IN[1] * rh : 0;
+        const ih = yB - yT;
+        const nf = IN ? Phaser.Math.Clamp(ih * 0.36, 12, 17) : 17;
+        const ny = IN ? yT + nf * 0.5 + 1 : -rh / 2 + 17;
+        const chipH = IN ? Math.min(26, nf + 7) : 26;
         const totalH = rows.length * (rh + gap) - gap;
         const y0 = top + rh / 2 + Math.max(0, Math.min(10, (avail - totalH) / 2));
         rows.forEach((row, i) => {
             const gr = PERMS[row[0]].group;
             const id = row.find((r) => SaveSystem.permLevel(r) > 0) ?? (gr && this.permPick[gr] && row.includes(this.permPick[gr]) ? this.permPick[gr] : row[0]);
+            // Either-or with nothing chosen yet (the first time, and after every reset): an empty box and "choose one".
+            if (gr && row.length > 1 && !row.some((r) => SaveSystem.permLevel(r) > 0) && !(this.permPick[gr] && row.includes(this.permPick[gr]))) {
+                const y = y0 + i * (rh + gap);
+                const card = this.add.container(VIEW_W / 2, y).setData('card', true);
+                body.add(card);
+                const plate = this.upPlate('row_a', 0, 0, W, rh);
+                if (plate)
+                    card.add(plate);
+                else {
+                    const g = this.add.graphics();
+                    g.fillStyle(0x121726, 1).fillRoundedRect(-W / 2, -rh / 2, W, rh, 14);
+                    g.lineStyle(2, 0x2c344a, 1).strokeRoundedRect(-W / 2, -rh / 2, W, rh, 14);
+                    card.add(g);
+                }
+                const ib = Math.min(58, rh - 14);
+                const icx = W / 2 - 10 - ib / 2;
+                const ibox = this.upPic('ibox', icx, 0, ib + 4, ib + 4);
+                if (ibox)
+                    card.add(ibox);
+                else {
+                    const ig = this.add.graphics();
+                    ig.fillStyle(0x0c101a, 1).fillRoundedRect(icx - ib / 2, -ib / 2, ib, ib, 12);
+                    ig.lineStyle(2, col, 0.45).strokeRoundedRect(icx - ib / 2, -ib / 2, ib, ib, 12);
+                    card.add(ig);
+                }
+                card.add(txt(this, icx, 0, '?', 26, '#6b7489', { fontStyle: 'bold' }));
+                const xr = icx - ib / 2 - 10;
+                // The options, bigger, where the name would be; the line under them.
+                const cs = IN ? Math.min(30, ih * 0.52) : 32;
+                const cyp = IN ? yT + cs / 2 + 1 : -10;
+                let cxp = xr - cs / 2;
+                for (const r of row) {
+                    const chip = this.add.graphics();
+                    chip.fillStyle(0x0c101a, 1).fillRoundedRect(cxp - cs / 2, cyp - cs / 2, cs, cs, 7);
+                    chip.lineStyle(1.5, col, 0.9).strokeRoundedRect(cxp - cs / 2, cyp - cs / 2, cs, cs, 7);
+                    const ci = fitImage(this, permIcon(this, r), cxp, cyp, cs - 6);
+                    const z = this.add.zone(cxp, cyp, cs + 8, cs + 10).setInteractive({ useHandCursor: true });
+                    z.on('pointerup', () => {
+                        this.permPick[gr] = r;
+                        this.upShowTab(this.upTab);
+                    });
+                    card.add([chip, ci, z]);
+                    this.tweens.add({ targets: [chip, ci], alpha: { from: 1, to: 0.65 }, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+                    cxp -= cs + 8;
+                }
+                const ask = txt(this, xr, IN ? yB - 7 : rh / 2 - 16, t('up.chooseOne'), IN ? Phaser.Math.Clamp(ih * 0.27, 10, 13) : 13, '#ffe9a0').setOrigin(1, 0.5);
+                card.add(ask);
+                return;
+            }
             const def = PERMS[id];
             const level = SaveSystem.permLevel(id);
             const max = def.values.length;
@@ -55940,7 +56483,7 @@ class UIScene extends Phaser.Scene {
                 card.add(plate);
             else {
                 const g = this.add.graphics();
-                g.fillStyle(0x000000, 0.4).fillRoundedRect(-W / 2, -rh / 2 + 4 + tIn, W, rh, 14);
+                g.fillStyle(0x000000, 0.4).fillRoundedRect(-W / 2, -rh / 2 + 4, W, rh, 14);
                 g.fillStyle(level > 0 ? 0x16213a : 0x121726, 1).fillRoundedRect(-W / 2, -rh / 2, W, rh, 14);
                 g.fillStyle(0xffffff, 0.04).fillRoundedRect(-W / 2 + 4, -rh / 2 + 3, W - 8, rh * 0.35, 10);
                 g.lineStyle(2, full ? 0xffd36b : level > 0 ? col : 0x2c344a, full ? 1 : level > 0 ? 0.75 : 1).strokeRoundedRect(-W / 2, -rh / 2, W, rh, 14);
@@ -55964,7 +56507,7 @@ class UIScene extends Phaser.Scene {
             if (full)
                 this.tweens.add({ targets: icon, scale: icon.scale * 1.08, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
             const xr = icx - ib / 2 - 10;
-            const name = txt(this, xr, -rh / 2 + 17 + tIn, t(`perm.${id}.name`), 17, '#ffffff', { fontStyle: 'bold' }).setOrigin(1, 0.5);
+            const name = txt(this, xr, ny, t(`perm.${id}.name`), nf, '#ffffff', { fontStyle: 'bold' }).setOrigin(1, 0.5);
             card.add(name);
             // Either-or: the others as small chips next to the name (tap to switch; points come back).
             if (row.length > 1) {
@@ -55973,10 +56516,10 @@ class UIScene extends Phaser.Scene {
                     if (r === id)
                         continue;
                     const chip = this.add.graphics();
-                    chip.fillStyle(0x0c101a, 1).fillRoundedRect(cxp - 14, -rh / 2 + 4 + tIn, 28, 26, 7);
-                    chip.lineStyle(1.5, col, 0.5).strokeRoundedRect(cxp - 14, -rh / 2 + 4 + tIn, 28, 26, 7);
-                    const ci = fitImage(this, permIcon(this, r), cxp, -rh / 2 + 17 + tIn, 20).setAlpha(0.7);
-                    const z = this.add.zone(cxp, -rh / 2 + 18 + tIn, 34, 34).setInteractive({ useHandCursor: true });
+                    chip.fillStyle(0x0c101a, 1).fillRoundedRect(cxp - 14, ny - chipH / 2, 28, chipH, 7);
+                    chip.lineStyle(1.5, col, 0.5).strokeRoundedRect(cxp - 14, ny - chipH / 2, 28, chipH, 7);
+                    const ci = fitImage(this, permIcon(this, r), cxp, ny, chipH - 6).setAlpha(0.7);
+                    const z = this.add.zone(cxp, ny, 34, 34).setInteractive({ useHandCursor: true });
                     z.on('pointerup', () => this.upSwitch(row, id, r, card));
                     card.add([chip, ci, z]);
                     cxp -= 34;
@@ -55988,10 +56531,10 @@ class UIScene extends Phaser.Scene {
                 if (row.length > 1)
                     ix -= (row.length - 1) * 34;
                 const ig = this.add.graphics();
-                ig.fillStyle(0x1d2130, 1).fillCircle(ix, -rh / 2 + 17 + tIn, 12);
-                ig.lineStyle(2, 0xffd36b, 1).strokeCircle(ix, -rh / 2 + 17 + tIn, 12);
-                const it = txt(this, ix, -rh / 2 + 17 + tIn, '!', 17, '#ffd36b', { fontStyle: 'bold' });
-                const iz = this.add.zone(ix, -rh / 2 + 17 + tIn, 34, 34).setInteractive({ useHandCursor: true });
+                ig.fillStyle(0x1d2130, 1).fillCircle(ix, ny, chipH / 2 - 1);
+                ig.lineStyle(2, 0xffd36b, 1).strokeCircle(ix, ny, chipH / 2 - 1);
+                const it = txt(this, ix, ny, '!', Math.min(17, chipH - 8), '#ffd36b', { fontStyle: 'bold' });
+                const iz = this.add.zone(ix, ny, 34, 34).setInteractive({ useHandCursor: true });
                 iz.on('pointerup', () => this.panel && this.devInfo(this.panel, t('dev.ricochetInfo')));
                 card.add([ig, it, iz]);
             }
@@ -56015,17 +56558,25 @@ class UIScene extends Phaser.Scene {
                 line = fmtV(level);
             else
                 line = fmtV(level) + '  ←  ' + t(`perm.${id}.fmt`, { v: permValue(id, level + 1) });
-            const val = txt(this, xr, (tab === 'extra' ? 8 : 1) + tIn * 0.4, line, line.length > 30 ? 12 : 13, tab === 'extra' ? '#b8c2d8' : '#cfe3ff', { wordWrap: { width: W - ib - 170 } }).setOrigin(1, 0.5);
+            const vw = W - ib - (IN ? 146 : 170);
+            const val = IN
+                ? txt(this, xr, tab === 'extra' ? (ny + nf * 0.5 + yB) / 2 : yT + nf + 3 + (ih - nf - 3 - 9) / 2, line, Phaser.Math.Clamp(ih * 0.27, 10, 13), tab === 'extra' ? '#b8c2d8' : '#cfe3ff', tab === 'extra' ? { wordWrap: { width: vw }, lineSpacing: -2 } : {}).setOrigin(1, 0.5)
+                : txt(this, xr, tab === 'extra' ? 8 : 1, line, line.length > 30 ? 12 : 13, tab === 'extra' ? '#b8c2d8' : '#cfe3ff', { wordWrap: { width: vw } }).setOrigin(1, 0.5);
+            if (IN) {
+                // (one line that shrinks to fit; an extra's description may take two, shrunk to the room it has)
+                const room = tab === 'extra' ? yB - (ny + nf * 0.5) - 2 : 999;
+                val.setScale(Math.min(1, vw / Math.max(1, val.width), room / Math.max(1, val.height)));
+            }
             card.add(val);
             // Level pips (or "owned" for an extra).
             if (tab !== 'extra') {
                 const pw = Math.min(16, Math.floor((W - ib - 170) / max) - 3);
-                const py = rh / 2 - 14 - tIn;
+                const py = IN ? yB - 5 : rh / 2 - 14;
                 for (let k = 0; k < max; k++) {
                     const px = xr - pw / 2 - k * (pw + 3);
                     const lit = k < level;
                     // (the theme's pips: lit in the tab's colour, gold when maxed, a lock past the campaign's cap)
-                    const pp = this.upPic(k >= cap ? 'pip_cap' : !lit ? 'pip_off' : full ? 'pip_gold' : 'pip_lit', px, py, pw + 2, Math.max(8, ((pw + 2) * 80) / 236 * 1.5));
+                    const pp = this.upPic(k >= cap ? 'pip_cap' : !lit ? 'pip_off' : full ? 'pip_gold' : 'pip_lit', px, py, pw + 2, 8);
                     if (pp) {
                         if (lit && !full && k < cap)
                             pp.setTint(col);
@@ -56236,7 +56787,11 @@ class UIScene extends Phaser.Scene {
             this.upTarget = 1;
         // The two buttons.
         const sw = 196;
-        const sh = 62;
+        // (on the theme's row plates the three lines sit inside the inner panel, so the cards are taller)
+        const SIN = tui(this, 'up_{t}_row_a') ? UIScene.UP_IN[currentTheme()] : undefined;
+        const sh = SIN ? 84 : 62;
+        const sT = SIN ? -sh / 2 + SIN[0] * sh : 0;
+        const sB = SIN ? -sh / 2 + SIN[1] * sh : 0;
         const sy = top + sh / 2 + 2;
         [1, 2].forEach((n, i) => {
             const x = VIEW_W / 2 + (i === 0 ? 1 : -1) * (sw / 2 + 6);
@@ -56266,7 +56821,7 @@ class UIScene extends Phaser.Scene {
                 rg.lineStyle(2.5, locked ? 0x3a4152 : n === 1 ? 0xffb347 : 0x9b7bff, 1).strokeCircle(rx, 0, 23);
                 card.add(rg);
             }
-            card.add(txt(this, rx - 34, -sh / 2 + 15, t('up.button', { n }), 13, locked ? '#5f687c' : '#9aa6c0', { fontStyle: 'bold' }).setOrigin(1, 0.5));
+            card.add(txt(this, rx - 34, SIN ? sT + 8 : -sh / 2 + 15, t('up.button', { n }), SIN ? 11 : 13, locked ? '#5f687c' : '#9aa6c0', { fontStyle: 'bold' }).setOrigin(1, 0.5));
             if (locked) {
                 if (hasUi(this))
                     card.add(uiIcon(this, 'lock', rx, 0, 26).setAlpha(0.85));
@@ -56276,18 +56831,18 @@ class UIScene extends Phaser.Scene {
                     l.fillStyle(0x6b7489, 1).fillRoundedRect(rx - 8, -3, 16, 12, 3);
                     card.add(l);
                 }
-                card.add(txt(this, rx - 34, 8, t('up.locked'), 14, '#6b7489').setOrigin(1, 0.5));
+                card.add(txt(this, rx - 34, SIN ? (sT + 12 + sB) / 2 : 8, t('up.locked'), SIN ? 12 : 14, '#6b7489').setOrigin(1, 0.5));
             }
             else if (cur) {
                 const ic = fitImage(this, extraDef(cur.id).icon, rx, 0, 32);
                 card.add(ic);
                 if (cur.level >= 3)
                     ic.setTint(GOLD);
-                card.add(txt(this, rx - 34, 6, extraName(cur.id), 15, '#ffffff', { fontStyle: 'bold' }).setOrigin(1, 0.5));
-                card.add(txt(this, rx - 34, 24, t('up.level', { n: cur.level }), 12, cur.level >= 3 ? '#ffd36b' : '#9fe8b0').setOrigin(1, 0.5));
+                card.add(txt(this, rx - 34, SIN ? (sT + sB) / 2 + 2 : 6, extraName(cur.id), SIN ? 14 : 15, '#ffffff', { fontStyle: 'bold' }).setOrigin(1, 0.5));
+                card.add(txt(this, rx - 34, SIN ? sB - 5 : 24, t('up.level', { n: cur.level }), SIN ? 11 : 12, cur.level >= 3 ? '#ffd36b' : '#9fe8b0').setOrigin(1, 0.5));
             }
             else
-                card.add(txt(this, rx - 34, 8, t('up.empty'), 15, '#6b7489').setOrigin(1, 0.5));
+                card.add(txt(this, rx - 34, SIN ? (sT + 12 + sB) / 2 : 8, t('up.empty'), SIN ? 13 : 15, '#6b7489').setOrigin(1, 0.5));
             if (sel) {
                 const pulse = this.add.graphics();
                 pulse.lineStyle(2, n === 1 ? 0xffb347 : 0x9b7bff, 1).strokeRoundedRect(-sw / 2 - 3, -sh / 2 - 3, sw + 6, sh + 6, 16);
@@ -56336,8 +56891,13 @@ class UIScene extends Phaser.Scene {
                 cg.lineStyle(where ? 2.5 : 1.5, lvl >= 3 ? 0xffd36b : where === 1 ? 0xffb347 : where === 2 ? 0x9b7bff : lvl > 0 ? col : 0x262d40, lvl > 0 ? 1 : 1).strokeRoundedRect(-cw / 2, -ch / 2, cw, ch, 11);
                 card.add(cg);
             }
-            const isz = Math.min(36, ch - 22);
-            const ic = fitImage(this, extraDef(id).icon, cw / 2 - 8 - isz / 2, -4, isz).setAlpha(locked ? 0.25 : lvl > 0 ? 1 : 0.5);
+            // (on the theme's small cards everything sits inside the inner panel, clear of the borders)
+            const GIN = tui(this, 'up_{t}_card_ok') ? UIScene.UP_IN[currentTheme()] : undefined;
+            const gT = GIN ? -ch / 2 + (GIN[0] - 0.03) * ch : 0;
+            const gB = GIN ? -ch / 2 + (GIN[1] + 0.03) * ch : 0;
+            const gIn = GIN ? 6 : 0;
+            const isz = GIN ? Math.min(30, gB - gT - 8) : Math.min(36, ch - 22);
+            const ic = fitImage(this, extraDef(id).icon, cw / 2 - 8 - gIn - isz / 2, GIN ? (gT + gB) / 2 - 2 : -4, isz).setAlpha(locked ? 0.25 : lvl > 0 ? 1 : 0.5);
             if (lvl >= 3)
                 ic.setTint(GOLD);
             if (locked)
@@ -56345,16 +56905,19 @@ class UIScene extends Phaser.Scene {
             card.add(ic);
             if (locked) {
                 if (hasUi(this))
-                    card.add(uiIcon(this, 'lock', cw / 2 - 8 - isz / 2, -2, 24).setAlpha(0.95));
+                    card.add(uiIcon(this, 'lock', cw / 2 - 8 - gIn - isz / 2, GIN ? (gT + gB) / 2 - 2 : -2, GIN ? 20 : 24).setAlpha(0.95));
                 else
                     card.add(txt(this, cw / 2 - 8 - isz / 2, -2, '🔒', 18, '#c0c6d4'));
             }
-            const tx = cw / 2 - isz - 14;
-            card.add(txt(this, tx, -ch / 2 + 15, extraName(id), 12, lvl > 0 ? '#ffffff' : '#a3abbd', { fontStyle: 'bold', wordWrap: { width: cw - isz - 20 } }).setOrigin(1, 0.5));
+            const tx = cw / 2 - isz - 14 - gIn;
+            const gname = txt(this, tx, GIN ? gT + 7 : -ch / 2 + 15, extraName(id), GIN ? 11 : 12, lvl > 0 ? '#ffffff' : '#a3abbd', GIN ? { fontStyle: 'bold' } : { fontStyle: 'bold', wordWrap: { width: cw - isz - 20 } }).setOrigin(1, 0.5);
+            if (GIN)
+                gname.setScale(Math.min(1, (cw - isz - 26 - gIn * 2) / Math.max(1, gname.width)));
+            card.add(gname);
             // Pips.
             for (let k = 0; k < 3; k++) {
                 const px = tx - 6 - k * 14;
-                const pic = this.upPic(k < lvl ? (lvl >= 3 ? 'pip_gold' : 'pip_lit') : 'pip_off', px, ch / 2 - 12, 13, 7);
+                const pic = this.upPic(k < lvl ? (lvl >= 3 ? 'pip_gold' : 'pip_lit') : 'pip_off', px, GIN ? gB - 4 : ch / 2 - 12, 13, 6);
                 if (pic && k < lvl && lvl < 3)
                     pic.setTint(col);
                 const p = pic ?? this.add.graphics().setPosition(px, ch / 2 - 12);
@@ -56367,16 +56930,17 @@ class UIScene extends Phaser.Scene {
                 }
             }
             // Price under the name (when there is a next level).
+            const gm0 = GIN ? (gT + 13 + gB - 8) / 2 : 7;
             if (locked)
-                card.add(txt(this, tx, 7, t('up.locked2'), 12, '#6c7488', { fontStyle: 'bold' }).setOrigin(1, 0.5));
+                card.add(txt(this, tx, gm0, t('up.locked2'), GIN ? 11 : 12, '#6c7488', { fontStyle: 'bold' }).setOrigin(1, 0.5));
             else if (lvl < 3) {
-                const gm = this.upGem(tx - 8, 6, 7, !can);
-                const pt = txt(this, tx - 18, 7, '', 13, can ? '#bff3ff' : '#6c7488', { fontStyle: 'bold' }).setOrigin(1, 0.5).setText(String(cost));
+                const gm = this.upGem(tx - 8, gm0 - 1, GIN ? 6 : 7, !can);
+                const pt = txt(this, tx - 18, gm0, '', GIN ? 12 : 13, can ? '#bff3ff' : '#6c7488', { fontStyle: 'bold' }).setOrigin(1, 0.5).setText(String(cost));
                 card.add([gm, pt]);
             }
             if (where) {
-                const bx = -cw / 2 + 12;
-                const by = ch / 2 - 12;
+                const bx = -cw / 2 + 12 + gIn;
+                const by = GIN ? gB - 9 : ch / 2 - 12;
                 const b = this.add.graphics();
                 b.fillStyle(where === 1 ? 0xffb347 : 0x9b7bff, 1).fillCircle(bx, by, 9);
                 card.add([b, txt(this, bx, by, '', 12, '#1a1206', { fontStyle: 'bold' }).setText(String(where))]);
@@ -56594,6 +57158,10 @@ UIScene.BAR = { x: 64, cy: 56 };
 // ===== The performance screen (end of every run) =====
 UIScene.RUN_NAME_KEY = ['', 'dev.runPark', 'dev.runCity', 'dev.runFactory', 'dev.runLab', 'dev.runCave', 'dev.runDeep', 'dev.runIce', 'dev.runWar', 'dev.runHorror', 'dev.runLegend', 'dev.runHeaven'];
 UIScene.UP_COL = { gun: 0xff9a3c, char: 0x5fd98a, abil: 0x5fc8ff, extra: 0xc49bff };
+/** The inner panel of each theme's upgrade row / card pictures: [top, bottom] as shares of the height (inside the borders). */
+UIScene.UP_IN = {
+    comic: [0.21, 0.79], modern: [0.27, 0.74], fantasy: [0.29, 0.79], graffiti: [0.25, 0.76], luxury: [0.29, 0.73], cardboard: [0.29, 0.76],
+};
 /** Where the wallet sits (right of the reset points). */
 UIScene.UP_WALLET_X = VIEW_W / 2 + 34;
 /**
