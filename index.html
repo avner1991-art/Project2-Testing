@@ -3121,7 +3121,8 @@ const ABILITY_ICONS = ['mortar', 'rage', 'turret', 'medkit', 'ice', 'yoyo', 'mag
 const CARD_ART = ['drone', 'shield', 'trail', 'lightning', 'boomerang', 'nova', 'swarm', 'dragon', 'mirror', 'mark', 'cat', 'meteor'];
 const ARROW_ART = {
     modern: { boss: { size: [280, 264], hole: [140, 132, 75] }, nest: { size: [294, 260], hole: [147, 130, 70] }, key: { size: [292, 262], hole: [146, 131, 71] }, door: { size: [292, 260], hole: [146, 130, 71] }, elite: { size: [288, 262], hole: [144, 131, 72] } },
-    comic: { boss: { size: [276, 262], hole: [138, 131, 68] }, nest: { size: [288, 260], hole: [144, 130, 66] }, key: { size: [286, 262], hole: [143, 131, 67] }, door: { size: [284, 260], hole: [142, 130, 67] }, elite: { size: [284, 260], hole: [142, 130, 67] } },
+    // (comic: the vintage-print arrows of comic_theme_v2, arrows_comic_v2.json)
+    comic: { boss: { size: [274, 266], hole: [137, 133, 66] }, elite: { size: [282, 262], hole: [141, 131, 65] }, nest: { size: [284, 264], hole: [142, 132, 64] }, key: { size: [282, 262], hole: [141, 131, 64] }, door: { size: [282, 262], hole: [141, 131, 65] } },
     fantasy: { boss: { size: [270, 260], hole: [135, 130, 55] }, nest: { size: [290, 260], hole: [145, 130, 59] }, key: { size: [286, 260], hole: [143, 130, 61] }, door: { size: [294, 262], hole: [147, 131, 60] }, elite: { size: [290, 260], hole: [145, 130, 60] } },
     graffiti: { boss: { size: [270, 276], hole: [135, 138, 57] }, nest: { size: [292, 274], hole: [146, 137, 65] }, key: { size: [292, 276], hole: [146, 138, 66] }, door: { size: [292, 268], hole: [146, 134, 66] }, elite: { size: [292, 278], hole: [146, 139, 67] } },
     luxury: { boss: { size: [272, 260], hole: [136, 130, 60] }, nest: { size: [286, 264], hole: [143, 132, 63] }, key: { size: [284, 262], hole: [142, 131, 65] }, door: { size: [286, 266], hole: [143, 133, 65] }, elite: { size: [288, 266], hole: [144, 133, 64] } },
@@ -3130,7 +3131,7 @@ const ARROW_ART = {
 /** The risky screen's title plate per theme (risky_themes_pack): the picture's size and the empty panel for the text [x0, y0, x1, y1]. */
 const RISK_TITLES = {
     modern: { size: [900, 228], panel: [86, 89, 820, 186] },
-    comic: { size: [900, 230], panel: [60, 86, 840, 193] },
+    comic: { size: [900, 292], panel: [105, 109, 814, 230] },
     fantasy: { size: [900, 246], panel: [90, 94, 799, 191] },
     graffiti: { size: [900, 239], panel: [94, 97, 802, 202] },
     luxury: { size: [900, 245], panel: [88, 104, 789, 201] },
@@ -3142,7 +3143,7 @@ const SCARE_KIND = ['hgirl', 'hcrawler', 'hfaceless', 'hdoll', 'heyebrute', 'hst
 /** The cursed card of each theme (risky_pack, risk.json; a 480x720 card): the socket on top [x, y, r], the icons on the two pans, the name's box [cx, cy, w, h]. */
 const RISK_CARD = {
     modern: { med: [239, 66, 57], bad: [134, 344], good: [346, 344], name: [240, 600, 330, 60] },
-    comic: { med: [239, 67, 55], bad: [130, 356], good: [350, 356], name: [240, 603, 300, 60] },
+    comic: { med: [240, 70, 55], bad: [128, 352], good: [352, 352], name: [240, 592, 300, 60] },
     fantasy: { med: [240, 62, 55], bad: [134, 333], good: [346, 333], name: [240, 585, 330, 60] },
     graffiti: { med: [245, 153, 50], bad: [150, 383], good: [330, 383], name: [240, 615, 300, 60] },
     luxury: { med: [239, 133, 52], bad: [144, 379], good: [336, 379], name: [240, 628, 320, 50] },
@@ -3208,27 +3209,29 @@ const ASSET_GROUPS = {
         l.image('risk_title', ASSET_DIR + 'risk_title.webp');
         // (and each theme's own background and plate: risky_themes_pack)
         for (const th of Object.keys(RISK_TITLES)) {
-            l.image('risk_bg_' + th, ASSET_DIR + `risk_bg_${th}.webp`);
-            l.image('risk_title_' + th, ASSET_DIR + `risk_title_${th}.webp`);
+            const v = th === 'comic' ? 'comic_v2' : th;
+            l.image('risk_bg_' + th, ASSET_DIR + `risk_bg_${v}.webp`);
+            l.image('risk_title_' + th, ASSET_DIR + `risk_title_${v}.webp`);
         }
         // The off-screen arrows of every theme (arrows_pack): ring + icon.
         for (const th of Object.keys(ARROW_ART))
             for (const k of Object.keys(ARROW_ART[th])) {
-                l.image(`arrow_${th}_${k}`, ASSET_DIR + `arrow_${th}_${k}.webp`);
-                l.image(`arrowicon_${th}_${k}`, ASSET_DIR + `arrowicon_${th}_${k}.webp`);
+                const v = th === 'comic' ? 'comic_v2' : th;
+                l.image(`arrow_${th}_${k}`, ASSET_DIR + `arrow_${v}_${k}.webp`);
+                l.image(`arrowicon_${th}_${k}`, ASSET_DIR + `arrowicon_${v}_${k}.webp`);
             }
         for (const th of Object.keys(RISK_CARD))
-            l.image('riskcard_' + th, ASSET_DIR + `riskcard_${th}.webp`);
+            l.image('riskcard_' + th, ASSET_DIR + `riskcard_${th === 'comic' ? 'comic_v2' : th}.webp`);
         // The boss bars (bossbars_pack): frame, track and fill for each look.
         for (const id of Object.keys(BOSS_BARS))
             for (const part of ['frame', 'track', 'fill'])
                 l.image(`bb_${id}_${part}`, ASSET_DIR + `bossbar_${id}_${part}.webp`);
         for (const t of THEMES) {
             const sfx = t === 'comic' ? '' : '_' + t;
-            // (comic: the vintage-print redraw from comic_kit_v2, same layout as ui_kit.webp)
+            // (comic: the vintage-print redraw from comic_theme_v2, same layout as ui_kit.webp)
             l.atlas('ui_' + t, ASSET_DIR + (t === 'comic' ? 'ui_kit_comic_v2.webp' : `ui_kit${sfx}.webp`), UI_ATLAS);
-            l.image('uiBgMenu_' + t, ASSET_DIR + `ui_bg_menu${sfx}.webp`);
-            l.image('uiBgScreen_' + t, ASSET_DIR + `ui_bg_screen${sfx}.webp`);
+            l.image('uiBgMenu_' + t, ASSET_DIR + (t === 'comic' ? 'ui_bg_menu_comic_v2.webp' : `ui_bg_menu${sfx}.webp`));
+            l.image('uiBgScreen_' + t, ASSET_DIR + (t === 'comic' ? 'ui_bg_screen_comic_v2.webp' : `ui_bg_screen${sfx}.webp`));
         }
         for (const id of ABILITY_ICONS)
             l.image(`ic_${id}`, ASSET_DIR + `ic_${id}.webp`);
@@ -3975,7 +3978,8 @@ function uiBackdrop(scene, key, sparkles = 7) {
         const sp = scene.add.graphics().setPosition(rand(16, VIEW_W - 16), rand(OY + 20, VIEW_H * 0.55));
         const r = rand(5, 11);
         const pts = [0, 1, 2, 3, 4, 5, 6, 7].map((j) => new Phaser.Math.Vector2(Math.cos((j * Math.PI) / 4 - Math.PI / 2) * (j % 2 ? r * 0.28 : r), Math.sin((j * Math.PI) / 4 - Math.PI / 2) * (j % 2 ? r * 0.28 : r)));
-        sp.fillStyle(0xffffff, 1).fillPoints(pts, true);
+        // (cream on the vintage-print comic backgrounds)
+        sp.fillStyle(currentTheme() === 'comic' ? 0xf3e3c0 : 0xffffff, 1).fillPoints(pts, true);
         sp.setAlpha(0).setScale(0.4);
         scene.tweens.add({ targets: sp, alpha: 1, scale: 1, angle: 45, duration: 700, yoyo: true, repeat: -1, repeatDelay: rand(800, 3200), delay: rand(0, 3000), ease: 'Sine.inOut' });
         out.push(sp);
@@ -5838,14 +5842,16 @@ const CARD_LAYOUT = {
 function loadCardTheme(l) {
     for (const t of THEMES) {
         for (let lv = 1; lv <= 4; lv++) {
-            l.image(`cframe_${t}_${lv}`, ASSET_DIR + `cframe_${t}_${lv}.webp`);
-            l.image(`cbg_${t}_${lv}`, ASSET_DIR + `cbg_${t}_${lv}.webp`);
+            // (comic: the vintage-print files of comic_theme_v2 under the same keys)
+            const v = t === 'comic' ? 'comic_v2' : t;
+            l.image(`cframe_${t}_${lv}`, ASSET_DIR + `cframe_${v}_${lv}.webp`);
+            l.image(`cbg_${t}_${lv}`, ASSET_DIR + `cbg_${v}_${lv}.webp`);
         }
         // The themed joystick (base ring, knob, direction arrow pointing up).
         for (const part of ['base', 'knob', 'arrow'])
-            l.image(`joy_${t}_${part}`, ASSET_DIR + `joy_${t}_${part}.webp`);
+            l.image(`joy_${t}_${part}`, ASSET_DIR + `joy_${t === 'comic' ? 'comic_v2' : t}_${part}.webp`);
         // The dash button at level 5 (the level 4 cards' pastel diamond), the size of the theme's rnd_gold.
-        l.image(`rnd_diamond_${t}`, ASSET_DIR + `rnd_diamond_${t}.webp`);
+        l.image(`rnd_diamond_${t}`, ASSET_DIR + `rnd_diamond_${t === 'comic' ? 'comic_v2' : t}.webp`);
     }
     l.image('cback_fantasy', ASSET_DIR + 'cback_fantasy.webp');
     l.image('cback_modern', ASSET_DIR + 'cback_modern.webp');
@@ -6144,8 +6150,9 @@ function loadThemeOf() {
 // The groups (ASSET_GROUPS is assets.ts's; registered here, after the themes are known).
 for (const th of Object.keys(LOAD_FILES)) {
     ASSET_GROUPS['load_' + th] = (l) => {
+        // (comic: the vintage-print files of comic_theme_v2 under the same keys)
         for (const f of LOAD_FILES[th])
-            l.image(`load_${th}_${f}`, ASSET_DIR + `load_${th}_${f}.webp`);
+            l.image(`load_${th}_${f}`, ASSET_DIR + `load_${th === 'comic' ? 'comic_v2' : th}_${f}.webp`);
         if (th === 'modern') {
             // Donny's side run and two of the park's enemies, cut out of their sheets (the full sheets come with the core).
             l.spritesheet('load_modern_run', ASSET_DIR + 'load_modern_run.webp', { frameWidth: 128, frameHeight: 128 });
@@ -55138,8 +55145,10 @@ class UIScene extends Phaser.Scene {
         const w = this.upWalletBox;
         if (w) {
             this.tweens.killTweensOf(w);
-            const x0 = VIEW_W / 2;
+            // (back to its own place beside the reset points, not the middle: it used to slide over them)
+            const x0 = UIScene.UP_WALLET_X;
             w.x = x0;
+            w.setScale(1);
             this.tweens.add({ targets: w, x: x0 + 7, duration: 45, yoyo: true, repeat: 4, onComplete: () => (w.x = x0) });
             this.upWalletT?.setColor('#ff7a6a');
             this.time.delayedCall(450, () => this.upWalletT?.setColor('#ffffff'));
@@ -55251,7 +55260,7 @@ class UIScene extends Phaser.Scene {
         this.upWalletT = txt(this, 56, 1, '', 24, '#ffffff', { fontStyle: 'bold', stroke: '#06324a', strokeThickness: 4 }).setOrigin(1, 0.5);
         this.upWalletT.setText(String(this.upPoints()));
         const wl = txt(this, -92, 1, t('up.wallet'), 13, '#9fd8ff').setOrigin(0, 0.5);
-        this.upWalletBox = this.add.container(cx + 34, T + 108, [wg, gem, this.upWalletT, wl]).setScale(0);
+        this.upWalletBox = this.add.container(UIScene.UP_WALLET_X, T + 108, [wg, gem, this.upWalletT, wl]).setScale(0);
         c.add(this.upWalletBox);
         this.upResetChip(c, cx - 124, T + 108);
         this.tweens.add({ targets: this.upWalletBox, scale: 1, duration: 380, delay: 450, ease: 'Back.out' });
@@ -56096,6 +56105,8 @@ UIScene.BAR = { x: 64, cy: 56 };
 // ===== The performance screen (end of every run) =====
 UIScene.RUN_NAME_KEY = ['', 'dev.runPark', 'dev.runCity', 'dev.runFactory', 'dev.runLab', 'dev.runCave', 'dev.runDeep', 'dev.runIce', 'dev.runWar', 'dev.runHorror', 'dev.runLegend', 'dev.runHeaven'];
 UIScene.UP_COL = { gun: 0xff9a3c, char: 0x5fd98a, abil: 0x5fc8ff, extra: 0xc49bff };
+/** Where the wallet sits (right of the reset points). */
+UIScene.UP_WALLET_X = VIEW_W / 2 + 34;
 /**
  * A small "↺" on a card: the first tap asks (it turns red), a second tap within 2.5 s gives back `back` points and runs `undo`.
  */
