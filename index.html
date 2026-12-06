@@ -1909,6 +1909,19 @@ const CD_SHEETS = { "cdSummon": { "file": "cd_summon.webp", "fw": 186, "fh": 120
 const CDA = { "summon": { "anchor": [93, 60] }, "ring": { "anchor": [97, 60] }, "dust": { "anchor": [99, 58] }, "trail": { "anchor": [241, 40] } };
 
 "use strict";
+// Made by tools/theme_ui/make_ts.py from theme_ui_pack (do not edit by hand).
+/** Every picture of the themed UI pack, per theme (file name = texture key). */
+const TUI_FILES = { "comic": ["banner_comic", "banner_danger_comic", "medal_comic_deep", "medal_comic_edge", "medal_comic_firstTry", "medal_comic_hell", "medal_comic_horror", "medal_comic_hunter", "medal_comic_ice", "medal_comic_legend", "medal_comic_noAbility", "medal_comic_noDamage", "medal_comic_noDash", "medal_comic_noPickup", "medal_comic_noSpend", "medal_comic_power3", "medal_comic_vacuum", "medal_comic_war", "message_comic", "sel_comic_1", "sel_comic_2", "sel_comic_3", "sel_comic_4", "selcheck_comic", "shop_comic_awning", "shop_comic_item_ok", "shop_comic_item_on", "shop_comic_item_poor", "shop_comic_shelf", "shop_comic_stamp", "shop_comic_tag_ok", "shop_comic_tag_on", "shop_comic_tag_poor", "shop_comic_title", "ticket_lose_comic", "ticket_ticket_comic", "ticket_win_comic", "up_comic_card_lock", "up_comic_card_ok", "up_comic_card_sel", "up_comic_chip_arm", "up_comic_chip_off", "up_comic_chip_on", "up_comic_ibox", "up_comic_ibox_lit", "up_comic_pip_cap", "up_comic_pip_gold", "up_comic_pip_lit", "up_comic_pip_off", "up_comic_reset", "up_comic_row_a", "up_comic_row_b", "up_comic_row_max", "up_comic_socket", "up_comic_wallet", "xp_burst_comic", "xp_pill_comic", "xp_spark_comic"], "modern": ["banner_danger_modern", "banner_modern", "medal_modern_deep", "medal_modern_edge", "medal_modern_firstTry", "medal_modern_hell", "medal_modern_horror", "medal_modern_hunter", "medal_modern_ice", "medal_modern_legend", "medal_modern_noAbility", "medal_modern_noDamage", "medal_modern_noDash", "medal_modern_noPickup", "medal_modern_noSpend", "medal_modern_power3", "medal_modern_vacuum", "medal_modern_war", "message_modern", "sel_modern_1", "sel_modern_2", "sel_modern_3", "sel_modern_4", "selcheck_modern", "shop_modern_glass", "shop_modern_item_ok", "shop_modern_item_on", "shop_modern_item_poor", "shop_modern_price_ok", "shop_modern_price_on", "shop_modern_price_poor", "shop_modern_rail", "shop_modern_stamp", "shop_modern_title", "ticket_lose_modern", "ticket_ticket_modern", "ticket_win_modern", "up_modern_card_lock", "up_modern_card_ok", "up_modern_card_sel", "up_modern_chip_arm", "up_modern_chip_off", "up_modern_chip_on", "up_modern_ibox", "up_modern_ibox_lit", "up_modern_pip_cap", "up_modern_pip_gold", "up_modern_pip_lit", "up_modern_pip_off", "up_modern_reset", "up_modern_row_a", "up_modern_row_b", "up_modern_row_max", "up_modern_socket", "up_modern_wallet", "xp_burst_modern", "xp_pill_modern", "xp_spark_modern"], "fantasy": ["banner_danger_fantasy", "banner_fantasy", "medal_fantasy_deep", "medal_fantasy_edge", "medal_fantasy_firstTry", "medal_fantasy_hell", "medal_fantasy_horror", "medal_fantasy_hunter", "medal_fantasy_ice", "medal_fantasy_legend", "medal_fantasy_noAbility", "medal_fantasy_noDamage", "medal_fantasy_noDash", "medal_fantasy_noPickup", "medal_fantasy_noSpend", "medal_fantasy_power3", "medal_fantasy_vacuum", "medal_fantasy_war", "message_fantasy", "sel_fantasy_1", "sel_fantasy_2", "sel_fantasy_3", "sel_fantasy_4", "selcheck_fantasy", "shop_fantasy_item_ok", "shop_fantasy_item_on", "shop_fantasy_item_poor", "shop_fantasy_price_ok", "shop_fantasy_price_on", "shop_fantasy_price_poor", "shop_fantasy_rail", "shop_fantasy_stamp", "shop_fantasy_title", "ticket_lose_fantasy", "ticket_ticket_fantasy", "ticket_win_fantasy", "up_fantasy_card_lock", "up_fantasy_card_ok", "up_fantasy_card_sel", "up_fantasy_chip_arm", "up_fantasy_chip_off", "up_fantasy_chip_on", "up_fantasy_ibox", "up_fantasy_ibox_lit", "up_fantasy_pip_cap", "up_fantasy_pip_gold", "up_fantasy_pip_lit", "up_fantasy_pip_off", "up_fantasy_reset", "up_fantasy_row_a", "up_fantasy_row_b", "up_fantasy_row_max", "up_fantasy_socket", "up_fantasy_wallet", "xp_burst_fantasy", "xp_pill_fantasy", "xp_spark_fantasy"], "graffiti": ["banner_danger_graffiti", "banner_graffiti", "medal_graffiti_deep", "medal_graffiti_edge", "medal_graffiti_firstTry", "medal_graffiti_hell", "medal_graffiti_horror", "medal_graffiti_hunter", "medal_graffiti_ice", "medal_graffiti_legend", "medal_graffiti_noAbility", "medal_graffiti_noDamage", "medal_graffiti_noDash", "medal_graffiti_noPickup", "medal_graffiti_noSpend", "medal_graffiti_power3", "medal_graffiti_vacuum", "medal_graffiti_war", "message_graffiti", "sel_graffiti_1", "sel_graffiti_2", "sel_graffiti_3", "sel_graffiti_4", "selcheck_graffiti", "shop_graffiti_item_ok", "shop_graffiti_item_on", "shop_graffiti_item_poor", "shop_graffiti_price_ok", "shop_graffiti_price_on", "shop_graffiti_price_poor", "shop_graffiti_rail", "shop_graffiti_stamp", "shop_graffiti_title", "ticket_lose_graffiti", "ticket_ticket_graffiti", "ticket_win_graffiti", "up_graffiti_card_lock", "up_graffiti_card_ok", "up_graffiti_card_sel", "up_graffiti_chip_arm", "up_graffiti_chip_off", "up_graffiti_chip_on", "up_graffiti_ibox", "up_graffiti_ibox_lit", "up_graffiti_pip_cap", "up_graffiti_pip_gold", "up_graffiti_pip_lit", "up_graffiti_pip_off", "up_graffiti_reset", "up_graffiti_row_a", "up_graffiti_row_b", "up_graffiti_row_max", "up_graffiti_socket", "up_graffiti_wallet", "xp_burst_graffiti", "xp_pill_graffiti", "xp_spark_graffiti"], "luxury": ["banner_danger_luxury", "banner_luxury", "medal_luxury_deep", "medal_luxury_edge", "medal_luxury_firstTry", "medal_luxury_hell", "medal_luxury_horror", "medal_luxury_hunter", "medal_luxury_ice", "medal_luxury_legend", "medal_luxury_noAbility", "medal_luxury_noDamage", "medal_luxury_noDash", "medal_luxury_noPickup", "medal_luxury_noSpend", "medal_luxury_power3", "medal_luxury_vacuum", "medal_luxury_war", "message_luxury", "sel_luxury_1", "sel_luxury_2", "sel_luxury_3", "sel_luxury_4", "selcheck_luxury", "shop_luxury_glass", "shop_luxury_item_ok", "shop_luxury_item_on", "shop_luxury_item_poor", "shop_luxury_price_ok", "shop_luxury_price_on", "shop_luxury_price_poor", "shop_luxury_rail", "shop_luxury_stamp", "shop_luxury_title", "ticket_lose_luxury", "ticket_ticket_luxury", "ticket_win_luxury", "up_luxury_card_lock", "up_luxury_card_ok", "up_luxury_card_sel", "up_luxury_chip_arm", "up_luxury_chip_off", "up_luxury_chip_on", "up_luxury_ibox", "up_luxury_ibox_lit", "up_luxury_pip_cap", "up_luxury_pip_gold", "up_luxury_pip_lit", "up_luxury_pip_off", "up_luxury_reset", "up_luxury_row_a", "up_luxury_row_b", "up_luxury_row_max", "up_luxury_socket", "up_luxury_wallet", "xp_burst_luxury", "xp_pill_luxury", "xp_spark_luxury"], "cardboard": ["banner_cardboard", "banner_danger_cardboard", "medal_cardboard_deep", "medal_cardboard_edge", "medal_cardboard_firstTry", "medal_cardboard_hell", "medal_cardboard_horror", "medal_cardboard_hunter", "medal_cardboard_ice", "medal_cardboard_legend", "medal_cardboard_noAbility", "medal_cardboard_noDamage", "medal_cardboard_noDash", "medal_cardboard_noPickup", "medal_cardboard_noSpend", "medal_cardboard_power3", "medal_cardboard_vacuum", "medal_cardboard_war", "message_cardboard", "sel_cardboard_1", "sel_cardboard_2", "sel_cardboard_3", "sel_cardboard_4", "selcheck_cardboard", "shop_cardboard_item_ok", "shop_cardboard_item_on", "shop_cardboard_item_poor", "shop_cardboard_price_ok", "shop_cardboard_price_on", "shop_cardboard_price_poor", "shop_cardboard_rail", "shop_cardboard_stamp", "shop_cardboard_title", "ticket_lose_cardboard", "ticket_ticket_cardboard", "ticket_win_cardboard", "up_cardboard_card_lock", "up_cardboard_card_ok", "up_cardboard_card_sel", "up_cardboard_chip_arm", "up_cardboard_chip_off", "up_cardboard_chip_on", "up_cardboard_ibox", "up_cardboard_ibox_lit", "up_cardboard_pip_cap", "up_cardboard_pip_gold", "up_cardboard_pip_lit", "up_cardboard_pip_off", "up_cardboard_reset", "up_cardboard_row_a", "up_cardboard_row_b", "up_cardboard_row_max", "up_cardboard_socket", "up_cardboard_wallet", "xp_burst_cardboard", "xp_pill_cardboard", "xp_spark_cardboard"] };
+/** The shop layout per theme (shop.json). */
+const TUI_SHOP = { "comic": { "item": { "w": 100, "h": 153.1, "frame_margin": 22, "files": ["item_ok", "item_on", "item_poor"], "bought": "item_ok + stamp", "glass": null, "icon_y": 38, "icon_h": 52, "name_y": 82, "desc_y": 112, "stamp_y": 42, "stamp_w": 104 }, "header": { "title": "title", "h": 46, "capL": 340, "capR": 430, "awning": 46, "awning_dy": -36 }, "rail": { "img": "shelf", "h": 20, "cap": 120, "dy": -2 }, "price": { "kind": "tag", "w": 40, "dy": 2 } }, "modern": { "item": { "w": 100, "h": 191.1, "frame_margin": 22, "files": ["item_ok", "item_on", "item_poor"], "bought": "item_ok + stamp", "glass": "shop_modern_glass", "icon_y": 48, "icon_h": 46, "name_y": 94, "desc_y": 120, "stamp_y": 52, "stamp_w": 104 }, "header": { "title": "title", "h": 58, "capL": 160, "capR": 330 }, "rail": { "img": "rail", "h": 24, "cap": 130, "dy": 2 }, "price": { "kind": "led", "w": 70, "dy": 40 } }, "fantasy": { "item": { "w": 100, "h": 183.3, "frame_margin": 22, "files": ["item_ok", "item_on", "item_poor"], "bought": "item_ok + stamp", "glass": null, "icon_y": 52, "icon_h": 46, "name_y": 98, "desc_y": 126, "stamp_y": 56, "stamp_w": 104 }, "header": { "title": "title", "h": 72, "capL": 300, "capR": 300 }, "rail": { "img": "rail", "h": 34, "cap": 180, "dy": -2 }, "price": { "kind": "led", "w": 72, "dy": 51 } }, "graffiti": { "item": { "w": 100, "h": 165.1, "frame_margin": 22, "files": ["item_ok", "item_on", "item_poor"], "bought": "item_ok + stamp", "glass": null, "icon_y": 52, "icon_h": 46, "name_y": 98, "desc_y": 126, "stamp_y": 56, "stamp_w": 104 }, "header": { "title": "title", "h": 66, "capL": 420, "capR": 420 }, "rail": { "img": "rail", "h": 24, "cap": 150, "dy": -2 }, "price": { "kind": "led", "w": 80, "dy": 42 } }, "luxury": { "item": { "w": 100, "h": 196.6, "frame_margin": 22, "files": ["item_ok", "item_on", "item_poor"], "bought": "item_ok + stamp", "glass": "shop_luxury_glass", "icon_y": 62, "icon_h": 44, "name_y": 106, "desc_y": 132, "stamp_y": 66, "stamp_w": 104 }, "header": { "title": "title", "h": 70, "capL": 260, "capR": 260 }, "rail": { "img": "rail", "h": 22, "cap": 120, "dy": -2 }, "price": { "kind": "led", "w": 84, "dy": 38 } }, "cardboard": { "item": { "w": 100, "h": 171.4, "frame_margin": 22, "files": ["item_ok", "item_on", "item_poor"], "bought": "item_ok + stamp", "glass": null, "icon_y": 62, "icon_h": 44, "name_y": 106, "desc_y": 131, "stamp_y": 66, "stamp_w": 104 }, "header": { "title": "title", "h": 76, "capL": 380, "capR": 380 }, "rail": { "img": "rail", "h": 28, "cap": 130, "dy": -2 }, "price": { "kind": "led", "w": 62, "dy": 44 } } };
+/** The upgrade cards' caps per theme (upgrades.json). */
+const TUI_UP = { "comic": { "row_cap_px": 70, "chip_cap_px": 60, "keep_center_px": 0 }, "modern": { "row_cap_px": 60, "chip_cap_px": 60, "keep_center_px": 0 }, "fantasy": { "row_cap_px": 75, "chip_cap_px": 70, "keep_center_px": 200 }, "graffiti": { "row_cap_px": 110, "chip_cap_px": 80, "keep_center_px": 0 }, "luxury": { "row_cap_px": 90, "chip_cap_px": 70, "keep_center_px": 150 }, "cardboard": { "row_cap_px": 90, "chip_cap_px": 70, "keep_center_px": 0 } };
+/** Power-card selection per theme (select.json). */
+const TUI_SEL = { "comic": { "above": true, "check": { "x": 20, "y": 20, "w": 200 } }, "modern": { "above": false, "check": { "x": 20, "y": 20, "w": 200 } }, "fantasy": { "above": false, "check": { "x": 20, "y": 20, "w": 200 } }, "graffiti": { "above": false, "check": { "x": 20, "y": 20, "w": 200 } }, "luxury": { "above": false, "check": { "x": 20, "y": 20, "w": 200 } }, "cardboard": { "above": false, "check": { "x": 36, "y": 54, "w": 180 } } };
+/** Banner / message plates: which columns (and rows) may stretch (banner.json). */
+const TUI_BANNER = { "banner_cardboard": { "width_px": 351, "stretch_zones_px": [[90, 260]] }, "banner_comic": { "width_px": 356, "stretch_zones_px": [[84, 279]] }, "banner_fantasy": { "width_px": 349, "stretch_zones_px": [[70, 100], [248, 278]] }, "banner_graffiti": { "width_px": 341, "stretch_zones_px": [[90, 238]] }, "banner_luxury": { "width_px": 357, "stretch_zones_px": [[79, 276]] }, "banner_modern": { "width_px": 342, "stretch_zones_px": [[75, 125], [220, 265]] }, "banner_danger_cardboard": { "width_px": 351, "stretch_zones_px": [[125, 240]] }, "banner_danger_comic": { "width_px": 356, "stretch_zones_px": [[104, 252]] }, "banner_danger_fantasy": { "width_px": 349, "stretch_zones_px": [[70, 100], [248, 278]] }, "banner_danger_graffiti": { "width_px": 341, "stretch_zones_px": [[92, 243]] }, "banner_danger_luxury": { "width_px": 358, "stretch_zones_px": [[78, 276]] }, "banner_danger_modern": { "width_px": 342, "stretch_zones_px": [[75, 120], [222, 265]] }, "message_cardboard": { "width_px": 695, "height_px": 258, "stretch_zones_px": [[201, 511]], "vstretch_zones_px": [[118, 142]] }, "message_comic": { "width_px": 697, "height_px": 244, "stretch_zones_px": [[120, 582]], "vstretch_zones_px": [[86, 160]] }, "message_fantasy": { "width_px": 698, "height_px": 246, "stretch_zones_px": [[158, 561]], "vstretch_zones_px": [[83, 157]] }, "message_graffiti": { "width_px": 699, "height_px": 277, "stretch_zones_px": [[160, 544]], "vstretch_zones_px": [[128, 160]] }, "message_luxury": { "width_px": 692, "height_px": 247, "stretch_zones_px": [[156, 503]], "vstretch_zones_px": [[82, 162]] }, "message_modern": { "width_px": 691, "height_px": 244, "stretch_zones_px": [[149, 529]], "vstretch_zones_px": [[86, 159]] } };
+
+"use strict";
 // Hebrew strings. The English file will have the same keys.
 const STRINGS_HE = {
     'game.title': 'פרוייקט 2',
@@ -3612,6 +3625,17 @@ for (const s of SKINS) {
         l.spritesheet('playerClimb', ASSET_DIR + `player_${s}_climb.webp`, { frameWidth: 77, frameHeight: 83 });
     };
 }
+// The themed UI pack (theme_ui_pack): each theme's pictures are a group of their own, loaded with the core for the theme in use.
+for (const th of Object.keys(TUI_FILES)) {
+    ASSET_GROUPS['tui_' + th] = (l) => {
+        for (const f of TUI_FILES[th])
+            l.image(f, ASSET_DIR + f + '.webp');
+    };
+}
+/** The themed UI group of the theme in use (the theme changes only with a reload). */
+function tuiGroup() {
+    return 'tui_' + currentTheme();
+}
 /** The groups a run needs: its maps' (and its boss maps') groups, and the core. */
 function runGroups(run) {
     const maps = new Set([run.map]);
@@ -3633,6 +3657,7 @@ function unloadGroupsExcept(scene, keep) {
     keepSet.add('core');
     if (PLAYER_SKIN)
         keepSet.add('skin_' + PLAYER_SKIN);
+    keepSet.add(tuiGroup());
     // (the loading screen's pictures stay for the whole game)
     keepSet.add('load_' + loadThemeOf());
     const drop = [...LOADED_GROUPS].filter((g) => !keepSet.has(g));
@@ -3718,6 +3743,8 @@ function loadProgress(scene, v) {
 function loadGroups(scene, groups, done) {
     if (PLAYER_SKIN && groups.includes('core'))
         groups = [...groups, 'skin_' + PLAYER_SKIN];
+    if (groups.includes('core') && ASSET_GROUPS[tuiGroup()])
+        groups = [...groups, tuiGroup()];
     const need = groups.filter((g) => !LOADED_GROUPS.has(g));
     if (!need.length) {
         done();
@@ -6112,6 +6139,88 @@ function openSettings(scene) {
     };
     drawScares();
     makeButton(scene, c, cx, cy + ph / 2 - 44, 170, 50, t('settings.close'), 0x1f56b8, close, 20);
+}
+
+"use strict";
+// The themed UI pack's pictures (theme_ui_pack; numbers in themeuiart.ts): helpers to find a picture of the theme in use and
+// to stretch plates sideways without stretching their decorated ends.
+/** The key of a themed UI picture: the name with `{t}` standing for the theme in use, or null when it isn't loaded. */
+function tui(scene, name) {
+    const k = name.replace('{t}', currentTheme());
+    return scene.textures.exists(k) ? k : null;
+}
+/**
+ * A picture stretched to w x h where only some columns stretch: `zones` = [x0, x1] columns (source px) that take the extra
+ * width (split by their size); everything else keeps the height's scale. Narrower than the fixed parts: the whole picture
+ * just scales down. Returns a container with its middle at (x, y).
+ */
+function tuiStretch(scene, key, x, y, w, h, zones, vzones, hBase) {
+    const tex = scene.textures.get(key);
+    const src = tex.getSourceImage();
+    const W = src.width, H = src.height;
+    // (the scale both ways from the picture's base height; vzones let a taller plate grow only inside those rows)
+    const k = (hBase ?? h) / H;
+    const cols = tuiBands(W, zones);
+    const rows = vzones ? tuiBands(H, vzones) : [[0, H, 0]];
+    const fixedW = cols.filter((c) => !c[2]).reduce((a, c) => a + (c[1] - c[0]), 0) * k;
+    const zoneW = cols.filter((c) => c[2]).reduce((a, c) => a + (c[1] - c[0]), 0) * k;
+    const fixedH = rows.filter((r) => !r[2]).reduce((a, r) => a + (r[1] - r[0]), 0) * k;
+    const zoneH = rows.filter((r) => r[2]).reduce((a, r) => a + (r[1] - r[0]), 0) * k;
+    const sx = zoneW > 0 ? Math.max(0, (w - fixedW) / zoneW) : 1;
+    const sy = vzones && zoneH > 0 ? Math.max(0, (h - fixedH) / zoneH) : 1;
+    const parts = [];
+    let totW = 0;
+    for (const c of cols)
+        totW += (c[1] - c[0]) * k * (c[2] ? sx : 1);
+    let totH = 0;
+    for (const r of rows)
+        totH += (r[1] - r[0]) * k * (r[2] ? sy : 1);
+    let py = -totH / 2;
+    for (const r of rows) {
+        const rh = (r[1] - r[0]) * k * (r[2] ? sy : 1);
+        let px = -totW / 2;
+        for (const c of cols) {
+            const cw = (c[1] - c[0]) * k * (c[2] ? sx : 1);
+            if (cw > 0.01 && rh > 0.01) {
+                const fk = `${c[0]}_${r[0]}_${c[1] - c[0]}_${r[1] - r[0]}`;
+                if (!tex.has(fk))
+                    tex.add(fk, 0, c[0], r[0], c[1] - c[0], r[1] - r[0]);
+                // (a hair of overlap hides the seams)
+                parts.push(scene.add.image(px, py, key, fk).setOrigin(0, 0).setDisplaySize(cw + 0.6, rh + 0.6));
+            }
+            px += cw;
+        }
+        py += rh;
+    }
+    const out = scene.add.container(x, y, parts);
+    // Too narrow for the fixed parts: scale the whole thing down.
+    if (totW > w + 0.5 && fixedW > w)
+        out.setScale(w / totW);
+    out.setSize(Math.min(w, totW), totH);
+    return out;
+}
+/** Splits 0..L into bands: [x0, x1, 1 if it stretches]. */
+function tuiBands(L, zones) {
+    const z = [...zones].sort((a, b) => a[0] - b[0]);
+    const out = [];
+    let at = 0;
+    for (const [a, b] of z) {
+        if (a > at)
+            out.push([at, a, 0]);
+        out.push([Math.max(a, at), b, 1]);
+        at = b;
+    }
+    if (at < L)
+        out.push([at, L, 0]);
+    return out;
+}
+/** The stretch zones of a plate with fixed caps (and, with keep, a fixed middle): 3- or 5-slice. */
+function tuiCapZones(W, capL, capR = capL, keep = 0) {
+    if (keep > 0) {
+        const m0 = W / 2 - keep / 2, m1 = W / 2 + keep / 2;
+        return [[capL, m0], [m1, W - capR]];
+    }
+    return [[capL, W - capR]];
 }
 
 "use strict";
@@ -49919,6 +50028,7 @@ class UIScene extends Phaser.Scene {
         this.permPick = {};
         this.michaelBurst = {};
         this.demonBurst = {};
+        this.bannerPlate = null;
         /** A splash of spray paint stuck on the screen: covers part of the view for a while, then fades. */
         this.chemGlow = null;
         /** The cave's darkness: black over the screen except round the lights (screen points), some lights colored. */
@@ -51731,8 +51841,17 @@ class UIScene extends Phaser.Scene {
         badge.setScale(1);
         this.tweens.add({ targets: badge, scale: 1.65, duration: 170, ease: 'Quad.out', yoyo: true, onComplete: () => badge.setScale(1) });
         this.tweens.add({ targets: badge, angle: { from: -12, to: 0 }, duration: 420, ease: 'Back.out' });
-        // Rings out of the badge.
-        for (let k = 0; k < 2; k++) {
+        // The theme's burst behind the badge (theme_ui_pack) pops in and fades; without it, rings out of the badge.
+        const burst = tui(this, 'xp_burst_{t}');
+        if (burst) {
+            const bu = this.add.image(badge.x, badge.y, burst).setDepth(badge.depth - 0.01);
+            const bs = 92 / bu.width;
+            bu.setScale(bs * 0.4);
+            this.tweens.add({ targets: bu, scale: bs * 1.1, duration: 200, ease: 'Quad.out', onComplete: () => this.tweens.add({ targets: bu, scale: bs, duration: 120 }) });
+            this.tweens.add({ targets: bu, angle: 25, duration: 600 });
+            this.tweens.add({ targets: bu, alpha: 0, delay: 330, duration: 270, onComplete: () => bu.destroy() });
+        }
+        for (let k = 0; k < (burst ? 0 : 2); k++) {
             const ring = this.add.graphics().setDepth(this.xpG.depth + 0.2).setPosition(badge.x, badge.y);
             ring.lineStyle(4 - k * 1.5, k ? 0xffffff : 0x6fe0ff, 1).strokeCircle(0, 0, B.badge * 0.8);
             ring.setScale(0.6);
@@ -51742,9 +51861,10 @@ class UIScene extends Phaser.Scene {
         for (let i = 0; i < 26; i++) {
             const fromBadge = i < 8;
             const sx = fromBadge ? badge.x : rand(B.x0, x1);
-            const d = this.add.image(sx, y, 'softBlob').setDepth(this.xpG.depth + 0.2).setTint(i % 3 ? 0x7fe6ff : 0xffffff).setBlendMode(Phaser.BlendModes.ADD);
-            const sz = rand(5, 11);
-            d.setDisplaySize(sz, sz);
+            const spark = tui(this, 'xp_spark_{t}');
+            const d = spark ? this.add.image(sx, y, spark).setDepth(this.xpG.depth + 0.2).setAngle(rand(0, 360)) : this.add.image(sx, y, 'softBlob').setDepth(this.xpG.depth + 0.2).setTint(i % 3 ? 0x7fe6ff : 0xffffff).setBlendMode(Phaser.BlendModes.ADD);
+            const sz = spark ? rand(12, 22) : rand(5, 11);
+            d.setScale(sz / Math.max(d.width, d.height));
             const a = fromBadge ? rand(0, Math.PI * 2) : -Math.PI / 2 + rand(-0.5, 0.5);
             const len = fromBadge ? rand(36, 70) : rand(30, 90);
             this.tweens.add({ targets: d, x: sx + Math.cos(a) * len, y: y + Math.sin(a) * len, alpha: 0, scale: d.scale * 0.3, duration: rand(450, 850), ease: 'Quad.out', onComplete: () => d.destroy() });
@@ -51762,10 +51882,21 @@ class UIScene extends Phaser.Scene {
             return;
         }
         if (!this.boostPill?.scene) {
-            const g = this.add.graphics();
-            g.fillStyle(0x06324a, 0.92).fillRoundedRect(-52, -14, 104, 28, 14);
-            g.lineStyle(2, 0x7fe6ff, 1).strokeRoundedRect(-52, -14, 104, 28, 14);
-            this.boostTxt = txt(this, 0, 1, '', 16, '#bff3ff', { fontStyle: 'bold', stroke: '#03202f', strokeThickness: 3 });
+            // (the theme's pill picture, theme_ui_pack; else drawn)
+            const pk = tui(this, 'xp_pill_{t}');
+            let g;
+            if (pk) {
+                const im = this.add.image(0, 0, pk);
+                im.setScale(112 / im.width);
+                g = im;
+            }
+            else {
+                const gr = this.add.graphics();
+                gr.fillStyle(0x06324a, 0.92).fillRoundedRect(-52, -14, 104, 28, 14);
+                gr.lineStyle(2, 0x7fe6ff, 1).strokeRoundedRect(-52, -14, 104, 28, 14);
+                g = gr;
+            }
+            this.boostTxt = txt(this, 0, 1, '', 16, pk ? '#ffffff' : '#bff3ff', { fontStyle: 'bold', stroke: '#03202f', strokeThickness: pk ? 4 : 3 });
             this.boostPill = this.add.container(UIScene.XP_BAR.x0 + 58, this.xpBarY() - 32, [g, this.boostTxt]).setDepth(1.1);
             this.tweens.add({ targets: this.boostPill, scale: 1.06, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
         }
@@ -51778,7 +51909,11 @@ class UIScene extends Phaser.Scene {
     ticketReveal(prize, power) {
         const cx = VIEW_W / 2;
         const cy = VIEW_H * 0.42;
-        const back = this.add.image(0, 0, 'sh_ticket').setDisplaySize(130, 130);
+        // (the theme's ticket, theme_ui_pack; else the shop icon)
+        const tk = tui(this, 'ticket_ticket_{t}');
+        const back = tk ? this.add.image(0, 0, tk) : this.add.image(0, 0, 'sh_ticket').setDisplaySize(130, 130);
+        if (tk)
+            back.setScale(150 / back.width);
         const c = this.add.container(cx, cy, [back]).setDepth(560).setScale(0);
         this.tweens.add({ targets: c, scale: 1, duration: 320, ease: 'Back.out' });
         this.tweens.add({ targets: c, angle: { from: -8, to: 8 }, duration: 70, yoyo: true, repeat: 6, delay: 340 });
@@ -51793,11 +51928,19 @@ class UIScene extends Phaser.Scene {
                 duration: 150,
                 onComplete: () => {
                     c.removeAll(true);
-                    const g = this.add.graphics();
-                    g.fillStyle(0x000000, 0.45).fillRoundedRect(-92, -78, 184, 160, 18);
-                    g.fillStyle(prize === 'none' ? 0x2a2d36 : 0x1f3a2c, 1).fillRoundedRect(-92, -84, 184, 160, 18);
-                    g.lineStyle(3, prize === 'none' ? 0x6a7080 : 0xffd36b, 1).strokeRoundedRect(-92, -84, 184, 160, 18);
-                    c.add(g);
+                    const pk = tui(this, prize === 'none' ? 'ticket_lose_{t}' : 'ticket_win_{t}');
+                    if (pk) {
+                        const pl = this.add.image(0, -4, pk);
+                        pl.setScale(184 / pl.width);
+                        c.add(pl);
+                    }
+                    else {
+                        const g = this.add.graphics();
+                        g.fillStyle(0x000000, 0.45).fillRoundedRect(-92, -78, 184, 160, 18);
+                        g.fillStyle(prize === 'none' ? 0x2a2d36 : 0x1f3a2c, 1).fillRoundedRect(-92, -84, 184, 160, 18);
+                        g.lineStyle(3, prize === 'none' ? 0x6a7080 : 0xffd36b, 1).strokeRoundedRect(-92, -84, 184, 160, 18);
+                        c.add(g);
+                    }
                     if (prize === 'none')
                         c.add(txt(this, 0, -24, '✕', 46, '#8a90a0', { fontStyle: 'bold' }));
                     else if (prize === 'power' && power)
@@ -53527,7 +53670,24 @@ class UIScene extends Phaser.Scene {
         this.tweens.killTweensOf(b);
         b.setText(bidi(text)).setColor(color).setAlpha(0);
         // (A long line shrinks to fit the screen.)
-        const k = Math.min(1, (VIEW_W - 24) / Math.max(1, b.width));
+        let k = Math.min(1, (VIEW_W - 24) / Math.max(1, b.width));
+        // The theme's plate behind the words (theme_ui_pack): the danger one for a red line.
+        this.bannerPlate?.destroy();
+        this.bannerPlate = null;
+        const c = Phaser.Display.Color.HexStringToColor(color.length > 7 ? color.slice(0, 7) : color);
+        const danger = c.red > 190 && c.green < 140 && c.blue < 140;
+        const key = tui(this, danger ? 'banner_danger_{t}' : 'banner_{t}');
+        if (key) {
+            const z = TUI_BANNER[key];
+            // (the words fit inside the plate: 70 units more than the text, at most the screen)
+            k = Math.min(1, (VIEW_W - 90) / Math.max(1, b.width));
+            const pw = Math.min(VIEW_W - 8, b.width * k + 70);
+            const pl = tuiStretch(this, key, b.x, b.y + 2, pw, 58, z ? z.stretch_zones_px : []);
+            pl.setDepth(b.depth - 0.001).setAlpha(0).setScale(0.6);
+            this.bannerPlate = pl;
+            this.tweens.add({ targets: pl, alpha: 1, scale: 1, duration: 260, ease: 'Back.out' });
+            this.tweens.add({ targets: pl, alpha: 0, duration: 400, delay: 1200, onComplete: () => pl.destroy() });
+        }
         b.setScale(0.6 * k);
         this.tweens.add({ targets: b, alpha: 1, scale: k, duration: 260, ease: 'Back.out' });
         this.tweens.add({ targets: b, alpha: 0, duration: 400, delay: 1200 });
@@ -53858,7 +54018,11 @@ class UIScene extends Phaser.Scene {
         const n = offers.length;
         const need = Math.max(1, Math.min(picks, n));
         const legend = need > 1;
-        const title = txt(this, VIEW_W / 2, (withShop ? 96 : 128) + OY - (legend ? 14 : 0), t(legend ? 'choice.legendTitle' : 'choice.title'), 36, legend ? '#ffb43a' : '#ffd36b', { fontStyle: 'bold', stroke: legend ? '#3a1600' : '#000000', strokeThickness: 6 }).setAlpha(0);
+        // The theme's shop (theme_ui_pack): it stands at the top, the power cards under it.
+        const tuiShopL = withShop && TUI_SHOP[currentTheme()] && tui(this, 'shop_{t}_item_ok') ? TUI_SHOP[currentTheme()] : null;
+        const shopTop = 86 + OY + (legend ? 16 : 0);
+        const shopK = tuiShopL ? Math.min(1, 318 / this.tuiShopHeight(tuiShopL)) : 1;
+        const title = txt(this, VIEW_W / 2, (tuiShopL ? 38 : withShop ? 96 : 128) + OY - (legend && !tuiShopL ? 14 : 0), t(legend ? 'choice.legendTitle' : 'choice.title'), 36, legend ? '#ffb43a' : '#ffd36b', { fontStyle: 'bold', stroke: legend ? '#3a1600' : '#000000', strokeThickness: 6 }).setAlpha(0);
         if (hasUi(this)) {
             // A comic ribbon behind the title (gold for a legendary choice), dropping in with a bounce.
             const rb = uiRibbon(this, legend ? 'gold' : 'red', VIEW_W / 2, title.y + 3, Math.max(300, title.width + 150), 78);
@@ -53873,7 +54037,7 @@ class UIScene extends Phaser.Scene {
         this.tweens.add({ targets: title, alpha: 1, duration: 200 });
         if (legend) {
             // "Legendary choice": a gold shimmer on the title and a line saying how many to take.
-            const sub = txt(this, VIEW_W / 2, title.y + 30, t('choice.legendHint', { n: need }), 18, '#ffe9a0', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }).setAlpha(0);
+            const sub = txt(this, VIEW_W / 2, title.y + (tuiShopL ? 34 : 30), t('choice.legendHint', { n: need }), tuiShopL ? 15 : 18, '#ffe9a0', { fontStyle: 'bold', stroke: '#000000', strokeThickness: 4 }).setAlpha(0);
             c.add(sub);
             this.tweens.add({ targets: sub, alpha: 1, duration: 260, delay: 120 });
             this.tweens.add({ targets: title, scale: { from: 1, to: 1.06 }, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -53885,7 +54049,9 @@ class UIScene extends Phaser.Scene {
         const cw = withShop ? (n >= 3 ? 104 : 112) : n >= 3 ? 138 : 196;
         const ch = Math.round(cw * 1.5);
         const gap = withShop ? 8 : n >= 3 ? 6 : 14;
-        const cy = (withShop ? 150 + ch / 2 + 22 : n >= 3 ? 340 : 372) + OY;
+        const cy = tuiShopL ? shopTop + this.tuiShopHeight(tuiShopL) * shopK + 18 + ch / 2 : (withShop ? 150 + ch / 2 + 22 : n >= 3 ? 340 : 372) + OY;
+        // ("choose" under the cards and their lines; with the old shop, at the bottom of the shop)
+        const btnY = tuiShopL ? Math.min(VIEW_H - 36, cy + ch / 2 + 80) : 420 + OY + 344;
         const slotX = (i) => VIEW_W / 2 + (i - (n - 1) / 2) * (cw + gap);
         const s = cw / 480;
         const deckX = VIEW_W / 2;
@@ -53905,7 +54071,29 @@ class UIScene extends Phaser.Scene {
         const descs = [];
         const marks = this.add.graphics();
         const cardLayer = this.add.container(0, 0);
-        c.add([cardLayer, marks]);
+        // The theme's selection frames (theme_ui_pack): behind the cards, or over them where the theme says so.
+        const selBack = this.add.container(0, 0);
+        const selFront = this.add.container(0, 0);
+        c.add([selBack, cardLayer, marks, selFront]);
+        const selPics = !!tui(this, 'sel_{t}_1') && !!TUI_SEL[currentTheme()];
+        const selMark = (k) => {
+            const lvl = Math.max(1, Math.min(4, offers[k].level));
+            const key = tui(this, `sel_{t}_${lvl}`) ?? tui(this, 'sel_{t}_1');
+            const S = TUI_SEL[currentTheme()];
+            const x = slotX(k);
+            const fr = this.add.image(x, cy, key).setDisplaySize((cw * 600) / 480, (ch * 840) / 720);
+            (S.above ? selFront : selBack).add(fr);
+            this.tweens.add({ targets: fr, alpha: { from: 0.75, to: 1 }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+            const ck = tui(this, 'selcheck_{t}');
+            if (ck) {
+                const b = this.add.image(x - cw / 2 + S.check.x * s, cy - ch / 2 + S.check.y * s, ck);
+                b.setScale((S.check.w * s) / b.width);
+                selFront.add(b);
+                const bs = b.scale;
+                b.setScale(bs * 0.3);
+                this.tweens.add({ targets: b, scale: bs, duration: 220, ease: 'Back.out' });
+            }
+        };
         const descSize = withShop ? (n >= 3 ? 11 : 13) : n >= 3 ? 13 : 16;
         const pickIt = (i) => {
             ready = false;
@@ -53939,6 +54127,21 @@ class UIScene extends Phaser.Scene {
         const spent = () => [...items].reduce((m, i) => m + this.game_.shopCost(shopNow[i]), 0);
         const drawMarks = () => {
             marks.clear();
+            selBack.removeAll(true);
+            selFront.removeAll(true);
+            if (selPics) {
+                if (legend) {
+                    cards.forEach((cd, k) => cd.setAlpha(many.length < need || many.includes(k) ? 1 : 0.5));
+                    for (const k of many)
+                        selMark(k);
+                }
+                else {
+                    cards.forEach((cd, k) => cd.setAlpha(chosen === null || chosen === k ? 1 : 0.5));
+                    if (chosen !== null)
+                        selMark(chosen);
+                }
+                return;
+            }
             if (legend) {
                 // The others dim only once every pick is made (until then they can still be taken).
                 cards.forEach((cd, k) => cd.setAlpha(many.length < need || many.includes(k) ? 1 : 0.5));
@@ -53964,48 +54167,65 @@ class UIScene extends Phaser.Scene {
         const drawShop = () => {
             body.removeAll(true);
             const left = this.game_.points - spent();
-            // The market stall: the sign hangs from under the striped awning, the items stand on a shelf with their price tags under it.
-            const sign = this.add.image(VIEW_W / 2, sy + 70, 'shop_sign').setDisplaySize(214, 74);
-            const awning = this.add.image(VIEW_W / 2, sy + 22, 'shop_awning').setDisplaySize(VIEW_W + 10, 56);
-            body.add([sign, awning]);
-            body.add(txt(this, VIEW_W / 2, sy + 68, t('shop.sign'), 22, '#ffffff', { fontStyle: 'bold', stroke: '#4a2208', strokeThickness: 6 }));
-            const leftTx = txt(this, VIEW_W / 2 - 9, sy + 92, t('shop.left', { n: left.toLocaleString('en-US') }), 15, '#ffe9a0', { fontStyle: 'bold', stroke: '#4a2208', strokeThickness: 4 });
-            const gem = this.add.image(leftTx.x + leftTx.width / 2 + 11, sy + 92, 'ui', 'i_gem');
-            gem.setScale(17 / gem.height);
-            body.add([leftTx, gem]);
-            body.add(txt(this, VIEW_W / 2, sy + 120, t('shop.hint'), 12, COLORS.textDim));
-            // One row on the shelf: 2 items (wide) or 4 (narrow).
-            const nItems = shopNow.length;
-            const gapX = 8;
-            const w = nItems > 2 ? Math.floor((VIEW_W - 24 - gapX * (nItems - 1)) / nItems) : 168;
-            const ih = 118;
-            const iy = sy + 130 + ih / 2;
-            const shelfY = iy + ih / 2 + 14;
-            shopNow.forEach((id, i) => {
-                // (right to left, like the reading order)
-                const x = VIEW_W / 2 + ((nItems - 1) / 2 - i) * (w + gapX);
-                const on = items.has(i);
-                const state = bought.has(i) ? 'bought' : on ? 'on' : !this.game_.canBuy(id) ? 'full' : this.game_.shopCost(id) > left ? 'poor' : 'ok';
-                body.add(this.makeShopItem(id, x, iy, w, state, () => {
+            if (tuiShopL) {
+                // The theme's shop: header, the items on their frames, the rail, the prices.
+                const sc = this.add.container(VIEW_W / 2, shopTop).setScale(shopK);
+                body.add(sc);
+                const states = shopNow.map((id, i) => (bought.has(i) ? 'bought' : items.has(i) ? 'on' : !this.game_.canBuy(id) ? 'full' : this.game_.shopCost(id) > left ? 'poor' : 'ok'));
+                this.tuiShop(sc, tuiShopL, shopNow, states, left, (i) => {
                     if (!ready || bought.has(i))
                         return;
-                    if (on)
+                    if (items.has(i))
                         items.delete(i);
                     else
                         items.add(i);
                     drawShop();
-                }, ih));
-            });
-            body.add(this.add.image(VIEW_W / 2, shelfY, 'shop_shelf').setDisplaySize(VIEW_W - 6, 38));
-            shopNow.forEach((id, i) => {
-                const x = VIEW_W / 2 + ((nItems - 1) / 2 - i) * (w + gapX);
-                body.add(this.makePriceTag(x, shelfY + 26, id, bought.has(i) ? 'bought' : items.has(i) ? 'on' : this.game_.shopCost(id) > left && this.game_.canBuy(id) ? 'poor' : 'ok'));
-            });
+                });
+            }
+            else {
+                // The market stall: the sign hangs from under the striped awning, the items stand on a shelf with their price tags under it.
+                const sign = this.add.image(VIEW_W / 2, sy + 70, 'shop_sign').setDisplaySize(214, 74);
+                const awning = this.add.image(VIEW_W / 2, sy + 22, 'shop_awning').setDisplaySize(VIEW_W + 10, 56);
+                body.add([sign, awning]);
+                body.add(txt(this, VIEW_W / 2, sy + 68, t('shop.sign'), 22, '#ffffff', { fontStyle: 'bold', stroke: '#4a2208', strokeThickness: 6 }));
+                const leftTx = txt(this, VIEW_W / 2 - 9, sy + 92, t('shop.left', { n: left.toLocaleString('en-US') }), 15, '#ffe9a0', { fontStyle: 'bold', stroke: '#4a2208', strokeThickness: 4 });
+                const gem = this.add.image(leftTx.x + leftTx.width / 2 + 11, sy + 92, 'ui', 'i_gem');
+                gem.setScale(17 / gem.height);
+                body.add([leftTx, gem]);
+                body.add(txt(this, VIEW_W / 2, sy + 120, t('shop.hint'), 12, COLORS.textDim));
+                // One row on the shelf: 2 items (wide) or 4 (narrow).
+                const nItems = shopNow.length;
+                const gapX = 8;
+                const w = nItems > 2 ? Math.floor((VIEW_W - 24 - gapX * (nItems - 1)) / nItems) : 168;
+                const ih = 118;
+                const iy = sy + 130 + ih / 2;
+                const shelfY = iy + ih / 2 + 14;
+                shopNow.forEach((id, i) => {
+                    // (right to left, like the reading order)
+                    const x = VIEW_W / 2 + ((nItems - 1) / 2 - i) * (w + gapX);
+                    const on = items.has(i);
+                    const state = bought.has(i) ? 'bought' : on ? 'on' : !this.game_.canBuy(id) ? 'full' : this.game_.shopCost(id) > left ? 'poor' : 'ok';
+                    body.add(this.makeShopItem(id, x, iy, w, state, () => {
+                        if (!ready || bought.has(i))
+                            return;
+                        if (on)
+                            items.delete(i);
+                        else
+                            items.add(i);
+                        drawShop();
+                    }, ih));
+                });
+                body.add(this.add.image(VIEW_W / 2, shelfY, 'shop_shelf').setDisplaySize(VIEW_W - 6, 38));
+                shopNow.forEach((id, i) => {
+                    const x = VIEW_W / 2 + ((nItems - 1) / 2 - i) * (w + gapX);
+                    body.add(this.makePriceTag(x, shelfY + 26, id, bought.has(i) ? 'bought' : items.has(i) ? 'on' : this.game_.shopCost(id) > left && this.game_.canBuy(id) ? 'poor' : 'ok'));
+                });
+            }
             // "Choose": needs a card when there are cards - unless the refresh is marked: then it buys the marked items, the
             // rest of the slots (the refresh's too) get new items, and the screen stays for another "choose".
             const refreshing = [...items].some((i) => shopNow[i] === 'refresh');
             const ok = refreshing || (legend ? many.length === need : chosen !== null || !offers.length);
-            makeButton(this, body, VIEW_W / 2, sy + 344, 200, 50, t('shop.choose'), ok ? 0x2e7d4f : 0x2a2d36, () => {
+            makeButton(this, body, VIEW_W / 2, btnY, 200, 50, t('shop.choose'), ok ? 0x2e7d4f : 0x2a2d36, () => {
                 if (!ready || !ok)
                     return;
                 if (refreshing) {
@@ -54432,6 +54652,150 @@ class UIScene extends Phaser.Scene {
         }
         return box;
     }
+    /** How tall the theme's shop is (header + items + rail + prices), in game units, before fitting. */
+    tuiShopHeight(L) {
+        const t0 = L.header.awning ? -L.header.awning_dy : 0;
+        const iT = t0 + L.header.h + 14;
+        const rT = iT + L.item.h + L.rail.dy;
+        const pk = tui(this, L.price.kind === 'tag' ? 'shop_{t}_tag_ok' : 'shop_{t}_price_ok');
+        const src = pk ? this.textures.get(pk).getSourceImage() : null;
+        const ph = src ? (L.price.w * src.height) / src.width : 30;
+        const pb = L.price.kind === 'tag' ? rT + L.rail.h * 0.5 + L.price.dy + ph : rT + L.price.dy + ph / 2;
+        return Math.max(rT + L.rail.h, pb) + 4;
+    }
+    /** The theme's shop (theme_ui_pack, shop.json) into `sc` (x 0 = the screen's middle, y 0 = the shop's top). */
+    tuiShop(sc, L, ids, states, left, tap) {
+        const th = currentTheme();
+        const paper = th === 'fantasy' || th === 'cardboard';
+        const lightItem = th === 'luxury' || th === 'cardboard';
+        // Header: the title plate (ends kept, middle stretched); comic gets its striped awning over it.
+        const t0 = L.header.awning ? -L.header.awning_dy : 0;
+        const tk = tui(this, 'shop_{t}_title');
+        const tsrc = this.textures.get(tk).getSourceImage();
+        const hy = t0 + L.header.h / 2;
+        sc.add(tuiStretch(this, tk, 0, hy, 440, L.header.h, tuiCapZones(tsrc.width, L.header.capL, L.header.capR)));
+        const aw = L.header.awning ? tui(this, 'shop_{t}_awning') : null;
+        if (aw) {
+            const asrc = this.textures.get(aw).getSourceImage();
+            // (ends 0-278 and 1269-end, the stripe tile 278-527 repeated to fill the width)
+            const k = L.header.awning / asrc.height;
+            const endL = 278 * k, endR = (asrc.width - 1269) * k, tile = (527 - 278) * k;
+            const W = 446;
+            const tex = this.textures.get(aw);
+            const fr = (n, x0, w) => {
+                if (!tex.has(n))
+                    tex.add(n, 0, x0, 0, w, asrc.height);
+                return n;
+            };
+            const ay = 0;
+            const parts = [];
+            parts.push(this.add.image(-W / 2, ay, aw, fr('aL', 0, 278)).setOrigin(0, 0).setDisplaySize(endL + 0.5, L.header.awning));
+            parts.push(this.add.image(W / 2, ay, aw, fr('aR', 1269, asrc.width - 1269)).setOrigin(1, 0).setDisplaySize(endR, L.header.awning));
+            const mid = W - endL - endR;
+            const nt = Math.max(1, Math.round(mid / tile));
+            const tw = mid / nt;
+            for (let q = 0; q < nt; q++)
+                parts.push(this.add.image(-W / 2 + endL + q * tw, ay, aw, fr('aT', 278, 527 - 278)).setOrigin(0, 0).setDisplaySize(tw + 0.5, L.header.awning));
+            sc.add(parts);
+        }
+        const hcol = paper ? '#3a2410' : '#ffffff';
+        const hst = paper ? undefined : { stroke: '#10131c', strokeThickness: 5 };
+        sc.add(txt(this, 100, hy, t('shop.sign'), 22, hcol, { fontStyle: 'bold', ...(hst ?? {}) }));
+        const lt = txt(this, -92, hy, t('shop.left', { n: left.toLocaleString('en-US') }), 15, paper ? '#3a2410' : '#ffe9a0', { fontStyle: 'bold', ...(paper ? {} : { stroke: '#10131c', strokeThickness: 4 }) });
+        const gem = this.add.image(lt.x - lt.width / 2 - 11, hy, 'ui', 'i_gem');
+        gem.setScale(17 / gem.height);
+        sc.add([lt, gem]);
+        // Items: 100 wide, 8 apart, right to left.
+        const W = L.item.w, H = L.item.h, M = L.item.frame_margin;
+        const iT = t0 + L.header.h + 14;
+        const n = ids.length;
+        const xs = ids.map((_, i) => ((n - 1) / 2 - i) * (W + 8));
+        ids.forEach((id, i) => {
+            const st = states[i];
+            const x = xs[i];
+            const fk = tui(this, `shop_{t}_${st === 'on' ? 'item_on' : st === 'poor' || st === 'full' ? 'item_poor' : 'item_ok'}`);
+            const fr = this.add.image(x - W / 2 - M, iT - M, fk).setOrigin(0, 0);
+            fr.setScale(0.5);
+            sc.add(fr);
+            if (st === 'on')
+                this.tweens.add({ targets: fr, alpha: { from: 1, to: 0.8 }, duration: 500, yoyo: true, repeat: -1 });
+            const dim = st === 'poor' || st === 'full' || st === 'bought';
+            const pw = id === 'power' ? this.game_.shopPower : null;
+            const icy = iT + L.item.icon_y;
+            if (pw)
+                for (const im of weaponIcon(this, pw, x, icy, L.item.icon_h, Math.max(1, this.game_.weaponLevel(pw) + 1)))
+                    sc.add(im.setAlpha(dim ? 0.45 : 1));
+            else
+                sc.add(fitImage(this, SHOP_ITEMS[id].icon, x, icy, L.item.icon_h).setAlpha(dim ? 0.45 : 1));
+            const name = pw ? weaponName(pw, this.game_.weaponLevel(pw) + 1) : t(`shop.${id}`);
+            const ncol = lightItem ? '#1a1408' : '#ffffff';
+            const nm = txt(this, x, iT + L.item.name_y, name, name.length > 9 ? 12 : 14, ncol, { fontStyle: 'bold', align: 'center', ...(lightItem ? {} : { stroke: '#10131c', strokeThickness: 4 }) });
+            if (nm.width > 84)
+                nm.setScale(84 / nm.width);
+            sc.add(nm);
+            if (st !== 'bought') {
+                const rp = this.game_.shopReplaces(id);
+                const line = st === 'full' ? t(`shop.full.${id}`) : rp ? t('shop.replaces', { name: extraName(rp) }) : pw ? (this.game_.weaponLevel(pw) > 0 ? t('shop.desc.powerUp') : t('shop.desc.powerNew')) : t(`shop.desc.${id}`, { n: id === 'shield' ? SHOP2.shieldHits : SHOP2.boostSec });
+                const dcol = rp ? (lightItem ? '#a01818' : '#ffb0b0') : lightItem ? '#2a2418' : '#e8eefc';
+                sc.add(txt(this, x, iT + L.item.desc_y, line, 10.5, dcol, { align: 'center', wordWrap: { width: 76 }, ...(lightItem ? {} : { stroke: '#10131c', strokeThickness: 3 }) }));
+            }
+            const gl = L.item.glass ? tui(this, 'shop_{t}_glass') : null;
+            if (gl)
+                sc.add(this.add.image(x - W / 2 - M, iT - M, gl).setOrigin(0, 0).setScale(0.5));
+            if (st === 'bought') {
+                const sk = tui(this, 'shop_{t}_stamp');
+                if (sk) {
+                    const sp = this.add.image(x, iT + L.item.stamp_y, sk);
+                    sp.setScale(L.item.stamp_w / sp.width);
+                    const word = t('shop.bought').replace('✓', '').trim();
+                    const sw = txt(this, x, iT + L.item.stamp_y, word, 16, th === 'modern' ? '#ffffff' : '#7a1010', { fontStyle: 'bold', ...(th === 'modern' ? { stroke: '#062a2a', strokeThickness: 4 } : {}) });
+                    sw.setAngle(-8);
+                    sc.add([sp, sw]);
+                }
+            }
+            if (st === 'on' || st === 'ok') {
+                const z = this.add.zone(x, iT + H / 2, W, H).setInteractive({ useHandCursor: true });
+                z.on('pointerup', () => tap(i));
+                sc.add(z);
+            }
+        });
+        // The rail under them (comic: a shelf), ends kept.
+        const rT = iT + H + L.rail.dy;
+        const rk = tui(this, `shop_{t}_${L.rail.img}`);
+        if (rk) {
+            const rsrc = this.textures.get(rk).getSourceImage();
+            sc.add(tuiStretch(this, rk, 0, rT + L.rail.h / 2, 446, L.rail.h, tuiCapZones(rsrc.width, L.rail.cap)));
+        }
+        // The prices: comic hangs a tag from the shelf, the others a plate under each item.
+        ids.forEach((id, i) => {
+            const st = states[i];
+            if (st === 'bought')
+                return;
+            const ps = st === 'on' ? 'on' : st === 'poor' ? 'poor' : 'ok';
+            const tag = L.price.kind === 'tag';
+            const pk = tui(this, tag ? `shop_{t}_tag_${ps}` : `shop_{t}_price_${ps}`);
+            if (!pk)
+                return;
+            const pi = this.add.image(xs[i], 0, pk);
+            pi.setScale(L.price.w / pi.width);
+            const ph = pi.displayHeight;
+            let ty;
+            if (tag) {
+                pi.setOrigin(0.5, 0).setY(rT + L.rail.h * 0.5 + L.price.dy);
+                ty = pi.y + ph * 0.66;
+            }
+            else {
+                pi.setY(rT + L.price.dy);
+                ty = pi.y;
+            }
+            const darkPlate = th === 'modern' || th === 'luxury';
+            const col = st === 'poor' ? (darkPlate ? '#ff6a5a' : '#c0282a') : darkPlate ? '#ffffff' : '#3a2410';
+            const pt = txt(this, xs[i], ty, String(this.game_.shopCost(id)), tag ? 13 : 15, col, { fontStyle: 'bold' });
+            if (tag)
+                pt.setAngle(-6);
+            sc.add([pi, pt]);
+        });
+    }
     /** A paper price tag hanging from the shelf under a shop item: the price and the gem (a check once bought). */
     makePriceTag(x, y, id, state) {
         const c = this.add.container(x, y).setAngle(4);
@@ -54549,6 +54913,14 @@ class UIScene extends Phaser.Scene {
     }
     /** A medal drawn in code (placeholder art): ribbon, gold rim, coloured disc, icon; grey and locked when not earned. */
     makeMedal(id, got) {
+        // The theme's own medal picture (theme_ui_pack); locked = greyed and see-through.
+        const pic = tui(this, `medal_{t}_${id}`);
+        if (pic) {
+            const im = this.add.image(0, 6, pic).setDisplaySize(78, 78);
+            if (!got)
+                im.setTint(0x8a8a8a).setAlpha(0.55);
+            return this.add.container(0, 0, [im]);
+        }
         const col = got ? PERF.medalColor[id] : 0x5a6070;
         const rim = got ? 0xf2c14e : 0x8a8f9c;
         const g = this.add.graphics();
@@ -55140,6 +55512,21 @@ class UIScene extends Phaser.Scene {
             this.tweens.add({ targets: d, x: x + Math.cos(a) * len, y: y + Math.sin(a) * len, alpha: 0, duration: rand(380, 650), ease: 'Quad.out', onComplete: () => d.destroy() });
         }
     }
+    /** A themed upgrade card plate (theme_ui_pack up_<t>_<name>), stretched to w x h with its ends (and centre) kept; null without the pack. */
+    upPlate(name, x, y, w, h, chip = false) {
+        const key = tui(this, `up_{t}_${name}`);
+        const U = TUI_UP[currentTheme()];
+        if (!key || !U)
+            return null;
+        const W = this.textures.get(key).getSourceImage().width;
+        const cap = chip ? U.chip_cap_px : U.row_cap_px;
+        return tuiStretch(this, key, x, y, w, h, tuiCapZones(W, cap, cap, chip ? 0 : U.keep_center_px));
+    }
+    /** A themed upgrade picture (icon box, pip, socket...) at a size, or null. */
+    upPic(name, x, y, w, h) {
+        const key = tui(this, `up_{t}_${name}`);
+        return key ? this.add.image(x, y, key).setDisplaySize(w, h) : null;
+    }
     /** Not enough points: the wallet shakes red. */
     upNoMoney(x, y) {
         const w = this.upWalletBox;
@@ -55252,10 +55639,12 @@ class UIScene extends Phaser.Scene {
         c.add(head);
         this.tweens.add({ targets: head, y: T + 46, duration: 600, delay: 100, ease: 'Back.out' });
         // The wallet: a gem and the number of upgrade points.
-        const wg = this.add.graphics();
-        wg.fillStyle(0x000000, 0.45).fillRoundedRect(-104, -19 + 4, 208, 38, 19);
-        wg.fillStyle(0x0d1a30, 1).fillRoundedRect(-104, -19, 208, 38, 19);
-        wg.lineStyle(2, 0x3fd0ff, 0.9).strokeRoundedRect(-104, -19, 208, 38, 19);
+        const wg = this.upPlate('wallet', 0, 0, 208, 42, true) ?? this.add.graphics();
+        if (wg instanceof Phaser.GameObjects.Graphics) {
+            wg.fillStyle(0x000000, 0.45).fillRoundedRect(-104, -19 + 4, 208, 38, 19);
+            wg.fillStyle(0x0d1a30, 1).fillRoundedRect(-104, -19, 208, 38, 19);
+            wg.lineStyle(2, 0x3fd0ff, 0.9).strokeRoundedRect(-104, -19, 208, 38, 19);
+        }
         const gem = this.upGem(78, 0, 15);
         this.upWalletT = txt(this, 56, 1, '', 24, '#ffffff', { fontStyle: 'bold', stroke: '#06324a', strokeThickness: 4 }).setOrigin(1, 0.5);
         this.upWalletT.setText(String(this.upPoints()));
@@ -55301,14 +55690,25 @@ class UIScene extends Phaser.Scene {
         const box = this.add.container(x, y);
         const g = this.add.graphics();
         let armed = false;
+        let chipPic = null;
         const draw = () => {
             g.clear();
+            const ck = tui(this, `up_{t}_${armed ? 'chip_arm' : n > 0 ? 'chip_on' : 'chip_off'}`);
+            if (ck) {
+                // (the theme's chip picture, as tall as the wallet)
+                if (!chipPic)
+                    chipPic = this.add.image(0, 0, ck);
+                chipPic.setTexture(ck);
+                chipPic.setScale(42 / chipPic.height);
+                return;
+            }
             g.fillStyle(0x000000, 0.45).fillRoundedRect(-40, -19 + 4, 80, 38, 19);
             g.fillStyle(armed ? 0x5a1a1a : 0x0d1a30, 1).fillRoundedRect(-40, -19, 80, 38, 19);
             g.lineStyle(2, armed ? 0xff7a6a : n > 0 ? 0xffd36b : 0x3a4152, 0.95).strokeRoundedRect(-40, -19, 80, 38, 19);
         };
         draw();
-        const icon = txt(this, 18, 0, '↺', 24, n > 0 ? '#ffd36b' : '#5f687c', { fontStyle: 'bold' });
+        const rk = tui(this, 'up_{t}_reset');
+        const icon = rk ? this.add.image(20, 0, rk).setDisplaySize(26, 26).setAlpha(n > 0 ? 1 : 0.45) : txt(this, 18, 0, '↺', 24, n > 0 ? '#ffd36b' : '#5f687c', { fontStyle: 'bold' });
         const num = txt(this, -14, 1, String(n), 22, n > 0 ? '#ffffff' : '#5f687c', { fontStyle: 'bold', stroke: '#06324a', strokeThickness: 4 });
         const z = this.add.zone(0, 0, 88, 46).setInteractive({ useHandCursor: true });
         let timer = null;
@@ -55342,7 +55742,7 @@ class UIScene extends Phaser.Scene {
             this.upShowTab(this.upTab === 'extra' && !SaveSystem.extrasOpen() ? 'gun' : this.upTab);
             this.upDrawTabs();
         });
-        box.add([g, icon, num, z]);
+        box.add([...(chipPic ? [chipPic] : []), g, icon, num, z]);
         c.add(box);
         box.setScale(0);
         this.tweens.add({ targets: box, scale: 1, duration: 380, delay: 520, ease: 'Back.out' });
@@ -55443,6 +55843,22 @@ class UIScene extends Phaser.Scene {
             this.upAbilTab(body, flash);
         else
             this.upPermTab(body, tab, flash);
+        // Light (cardboard) cards: the light words turn to dark ink so they read on the paper.
+        if (currentTheme() === 'cardboard' && tui(this, 'up_{t}_row_a')) {
+            const ink = (o) => {
+                if (o instanceof Phaser.GameObjects.Container)
+                    o.list.forEach(ink);
+                else if (o instanceof Phaser.GameObjects.Text) {
+                    const c = Phaser.Display.Color.HexStringToColor(String(o.style.color).slice(0, 7));
+                    const light = (c.red + c.green + c.blue) / 3;
+                    if (light > 150)
+                        o.setColor(c.blue > c.red + 30 ? '#1d3a6a' : '#2a1a0a').setStroke('#00000000', 0);
+                    else if (light > 90)
+                        o.setColor('#5a4630');
+                }
+            };
+            body.list.forEach((o) => o.getData?.('card') && ink(o));
+        }
         if (changed || intro) {
             this.upDrawTabs(intro);
             // Cards slide in one after the other.
@@ -55490,20 +55906,31 @@ class UIScene extends Phaser.Scene {
             const y = y0 + i * (rh + gap);
             const card = this.add.container(VIEW_W / 2, y).setData('card', true);
             body.add(card);
-            const g = this.add.graphics();
-            g.fillStyle(0x000000, 0.4).fillRoundedRect(-W / 2, -rh / 2 + 4, W, rh, 14);
-            g.fillStyle(level > 0 ? 0x16213a : 0x121726, 1).fillRoundedRect(-W / 2, -rh / 2, W, rh, 14);
-            g.fillStyle(0xffffff, 0.04).fillRoundedRect(-W / 2 + 4, -rh / 2 + 3, W - 8, rh * 0.35, 10);
-            g.lineStyle(2, full ? 0xffd36b : level > 0 ? col : 0x2c344a, full ? 1 : level > 0 ? 0.75 : 1).strokeRoundedRect(-W / 2, -rh / 2, W, rh, 14);
-            card.add(g);
+            // (the theme's row card, theme_ui_pack; else drawn)
+            const plate = this.upPlate(full ? 'row_max' : level > 0 ? 'row_b' : 'row_a', 0, 0, W, rh);
+            if (plate)
+                card.add(plate);
+            else {
+                const g = this.add.graphics();
+                g.fillStyle(0x000000, 0.4).fillRoundedRect(-W / 2, -rh / 2 + 4, W, rh, 14);
+                g.fillStyle(level > 0 ? 0x16213a : 0x121726, 1).fillRoundedRect(-W / 2, -rh / 2, W, rh, 14);
+                g.fillStyle(0xffffff, 0.04).fillRoundedRect(-W / 2 + 4, -rh / 2 + 3, W - 8, rh * 0.35, 10);
+                g.lineStyle(2, full ? 0xffd36b : level > 0 ? col : 0x2c344a, full ? 1 : level > 0 ? 0.75 : 1).strokeRoundedRect(-W / 2, -rh / 2, W, rh, 14);
+                card.add(g);
+            }
             // The icon in a coloured box on the right.
             const R = W / 2;
             const ib = Math.min(58, rh - 14);
             const icx = R - 10 - ib / 2;
-            const ig = this.add.graphics();
-            ig.fillStyle(Phaser.Display.Color.IntegerToColor(col).darken(55).color, 1).fillRoundedRect(icx - ib / 2, -ib / 2, ib, ib, 12);
-            ig.lineStyle(2, col, level > 0 ? 1 : 0.45).strokeRoundedRect(icx - ib / 2, -ib / 2, ib, ib, 12);
-            card.add(ig);
+            const ibox = this.upPic(level > 0 ? 'ibox_lit' : 'ibox', icx, 0, ib + 4, ib + 4);
+            if (ibox)
+                card.add(ibox);
+            else {
+                const ig = this.add.graphics();
+                ig.fillStyle(Phaser.Display.Color.IntegerToColor(col).darken(55).color, 1).fillRoundedRect(icx - ib / 2, -ib / 2, ib, ib, 12);
+                ig.lineStyle(2, col, level > 0 ? 1 : 0.45).strokeRoundedRect(icx - ib / 2, -ib / 2, ib, ib, 12);
+                card.add(ig);
+            }
             const icon = fitImage(this, permIcon(this, id), icx, 0, ib - 6);
             card.add(icon);
             if (full)
@@ -55568,8 +55995,22 @@ class UIScene extends Phaser.Scene {
                 const py = rh / 2 - 14;
                 for (let k = 0; k < max; k++) {
                     const px = xr - pw / 2 - k * (pw + 3);
-                    const p = this.add.graphics().setPosition(px, py);
                     const lit = k < level;
+                    // (the theme's pips: lit in the tab's colour, gold when maxed, a lock past the campaign's cap)
+                    const pp = this.upPic(k >= cap ? 'pip_cap' : !lit ? 'pip_off' : full ? 'pip_gold' : 'pip_lit', px, py, pw + 2, Math.max(8, ((pw + 2) * 80) / 236 * 1.5));
+                    if (pp) {
+                        if (lit && !full && k < cap)
+                            pp.setTint(col);
+                        card.add(pp);
+                        if (flash === id && k === level - 1) {
+                            const ps = pp.scaleX, pq = pp.scaleY;
+                            pp.setScale(0);
+                            this.tweens.add({ targets: pp, scaleX: ps, scaleY: pq, duration: 360, delay: 80, ease: 'Back.out' });
+                            this.time.delayedCall(120, () => this.upBurst(card.x + px, card.y + py, full ? 0xffd36b : col));
+                        }
+                        continue;
+                    }
+                    const p = this.add.graphics().setPosition(px, py);
                     if (k >= cap) {
                         // Locked in this mode: a dim outline only.
                         p.lineStyle(1.5, 0x2a3142, 1).strokeRoundedRect(-pw / 2, -5, pw, 10, 4);
@@ -55776,17 +56217,27 @@ class UIScene extends Phaser.Scene {
             const sel = !locked && open2 && this.upTarget === n;
             const card = this.add.container(x, sy).setData('card', true);
             body.add(card);
-            const sg = this.add.graphics();
-            sg.fillStyle(0x000000, 0.4).fillRoundedRect(-sw / 2, -sh / 2 + 4, sw, sh, 14);
-            sg.fillStyle(locked ? 0x0f121b : sel ? 0x17304a : 0x121a2a, 1).fillRoundedRect(-sw / 2, -sh / 2, sw, sh, 14);
-            sg.lineStyle(sel ? 3 : 2, locked ? 0x2a3040 : n === 1 ? 0xffb347 : 0x9b7bff, locked ? 1 : sel ? 1 : 0.6).strokeRoundedRect(-sw / 2, -sh / 2, sw, sh, 14);
-            card.add(sg);
-            // A round button like the one in the game.
+            const splate = this.upPlate(locked ? 'row_a' : sel ? 'row_max' : 'row_b', 0, 0, sw, sh);
+            if (splate)
+                card.add(splate);
+            else {
+                const sg = this.add.graphics();
+                sg.fillStyle(0x000000, 0.4).fillRoundedRect(-sw / 2, -sh / 2 + 4, sw, sh, 14);
+                sg.fillStyle(locked ? 0x0f121b : sel ? 0x17304a : 0x121a2a, 1).fillRoundedRect(-sw / 2, -sh / 2, sw, sh, 14);
+                sg.lineStyle(sel ? 3 : 2, locked ? 0x2a3040 : n === 1 ? 0xffb347 : 0x9b7bff, locked ? 1 : sel ? 1 : 0.6).strokeRoundedRect(-sw / 2, -sh / 2, sw, sh, 14);
+                card.add(sg);
+            }
+            // A round button like the one in the game (the theme's socket ring).
             const rx = sw / 2 - 34;
-            const rg = this.add.graphics();
-            rg.fillStyle(0x0a0d16, 1).fillCircle(rx, 0, 23);
-            rg.lineStyle(2.5, locked ? 0x3a4152 : n === 1 ? 0xffb347 : 0x9b7bff, 1).strokeCircle(rx, 0, 23);
-            card.add(rg);
+            const sock = this.upPic('socket', rx, 0, 54, 54);
+            if (sock)
+                card.add(sock.setAlpha(locked ? 0.55 : 1));
+            else {
+                const rg = this.add.graphics();
+                rg.fillStyle(0x0a0d16, 1).fillCircle(rx, 0, 23);
+                rg.lineStyle(2.5, locked ? 0x3a4152 : n === 1 ? 0xffb347 : 0x9b7bff, 1).strokeCircle(rx, 0, 23);
+                card.add(rg);
+            }
             card.add(txt(this, rx - 34, -sh / 2 + 15, t('up.button', { n }), 13, locked ? '#5f687c' : '#9aa6c0', { fontStyle: 'bold' }).setOrigin(1, 0.5));
             if (locked) {
                 if (hasUi(this))
@@ -55846,11 +56297,17 @@ class UIScene extends Phaser.Scene {
             const can = !locked && lvl < 3 && cost <= this.upPoints();
             const card = this.add.container(x, y).setData('card', true);
             body.add(card);
-            const cg = this.add.graphics();
-            cg.fillStyle(0x000000, 0.35).fillRoundedRect(-cw / 2, -ch / 2 + 3, cw, ch, 11);
-            cg.fillStyle(lvl > 0 ? 0x15243a : 0x10141f, 1).fillRoundedRect(-cw / 2, -ch / 2, cw, ch, 11);
-            cg.lineStyle(where ? 2.5 : 1.5, lvl >= 3 ? 0xffd36b : where === 1 ? 0xffb347 : where === 2 ? 0x9b7bff : lvl > 0 ? col : 0x262d40, lvl > 0 ? 1 : 1).strokeRoundedRect(-cw / 2, -ch / 2, cw, ch, 11);
-            card.add(cg);
+            // (the theme's small card: locked / on a button / the rest)
+            const cpic = this.upPic(locked ? 'card_lock' : where ? 'card_sel' : 'card_ok', 0, 0, cw, ch);
+            if (cpic)
+                card.add(cpic.setAlpha(!locked && lvl === 0 ? 0.8 : 1));
+            else {
+                const cg = this.add.graphics();
+                cg.fillStyle(0x000000, 0.35).fillRoundedRect(-cw / 2, -ch / 2 + 3, cw, ch, 11);
+                cg.fillStyle(lvl > 0 ? 0x15243a : 0x10141f, 1).fillRoundedRect(-cw / 2, -ch / 2, cw, ch, 11);
+                cg.lineStyle(where ? 2.5 : 1.5, lvl >= 3 ? 0xffd36b : where === 1 ? 0xffb347 : where === 2 ? 0x9b7bff : lvl > 0 ? col : 0x262d40, lvl > 0 ? 1 : 1).strokeRoundedRect(-cw / 2, -ch / 2, cw, ch, 11);
+                card.add(cg);
+            }
             const isz = Math.min(36, ch - 22);
             const ic = fitImage(this, extraDef(id).icon, cw / 2 - 8 - isz / 2, -4, isz).setAlpha(locked ? 0.25 : lvl > 0 ? 1 : 0.5);
             if (lvl >= 3)
@@ -55869,8 +56326,12 @@ class UIScene extends Phaser.Scene {
             // Pips.
             for (let k = 0; k < 3; k++) {
                 const px = tx - 6 - k * 14;
-                const p = this.add.graphics().setPosition(px, ch / 2 - 12);
-                p.fillStyle(k < lvl ? (lvl >= 3 ? 0xffd36b : col) : 0x252c3e, 1).fillCircle(0, 0, 5);
+                const pic = this.upPic(k < lvl ? (lvl >= 3 ? 'pip_gold' : 'pip_lit') : 'pip_off', px, ch / 2 - 12, 13, 7);
+                if (pic && k < lvl && lvl < 3)
+                    pic.setTint(col);
+                const p = pic ?? this.add.graphics().setPosition(px, ch / 2 - 12);
+                if (p instanceof Phaser.GameObjects.Graphics)
+                    p.fillStyle(k < lvl ? (lvl >= 3 ? 0xffd36b : col) : 0x252c3e, 1).fillCircle(0, 0, 5);
                 card.add(p);
                 if (flash === id && k === lvl - 1) {
                     p.setScale(0);
