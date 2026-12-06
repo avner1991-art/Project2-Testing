@@ -6251,7 +6251,8 @@ const LOAD_FILES = {
 /** How many tips there are (i18n 'tip.0' ... ), one picked at random for each screen; a long load shows the next after a while. */
 const LOAD_TIPS = 22;
 const LOAD_TIP_MS = 4500;
-const LOAD_HEARTS = [[126, 95], [283, 109], [459, 82], [48, 169], [185, 199], [397, 171], [507, 199], [85, 272], [432, 288], [558, 317], [11, 329], [199, 327], [349, 358]];
+// (measured on the comic_theme_v2 boxers: each heart's red laid over its grey heart)
+const LOAD_HEARTS = [[129, 91], [280, 110], [448, 81], [52, 164], [186, 194], [390, 168], [498, 196], [90, 266], [425, 284], [553, 314], [11, 329], [197, 327], [346, 358]];
 function loadThemeOf() {
     const th = currentTheme();
     return (th in LOAD_CFG ? th : 'modern');
@@ -6418,20 +6419,21 @@ class LoadScreen {
                     s.anims.create({ key: 'load_pigeon', frames: s.anims.generateFrameNumbers('load_modern_pigeon', { start: 0, end: 5 }), frameRate: 12, repeat: -1 });
                     s.anims.create({ key: 'load_bin', frames: s.anims.generateFrameNumbers('load_modern_bin', { start: 0, end: 5 }), frameRate: 8, repeat: -1 });
                 }
-                const feet = B.y - 48;
-                const bin = s.add.sprite(0, feet + 26, 'load_modern_bin').setOrigin(0.5, 0.986).setScale(0.52).play('load_bin');
-                const pigeon = s.add.sprite(0, feet - 58, 'load_modern_pigeon').setOrigin(0.5, 0.5).setScale(0.58).play('load_pigeon');
-                const donny = s.add.sprite(0, feet, 'load_modern_run').setOrigin(0.5, 0.71).setScale(1.12).play('load_run');
+                // (all three a quarter smaller, standing on the track: the bar's top edge)
+                const track = B.y - 22;
+                const bin = s.add.sprite(0, track, 'load_modern_bin').setOrigin(0.5, 0.986).setScale(0.39).play('load_bin');
+                const pigeon = s.add.sprite(0, track - 66, 'load_modern_pigeon').setOrigin(0.5, 0.5).setScale(0.44).play('load_pigeon');
+                const donny = s.add.sprite(0, track, 'load_modern_run').setOrigin(0.5, 0.89).setScale(0.84).play('load_run');
                 // (the spinner picture in the pack is empty: a ring drawn here instead, next to the percentage)
                 const ring = s.add.graphics();
                 this.root.add([bin, pigeon, donny, ring]);
                 this.step = () => {
                     const x = barLeft + 6 + barW * this.shown;
                     donny.x = x;
-                    donny.y = feet + Math.abs(Math.sin(this.time * 11)) * -2;
-                    pigeon.x = x - 74 + Math.sin(this.time * 2.3) * 8;
-                    pigeon.y = feet - 62 + Math.sin(this.time * 5) * 6;
-                    bin.x = x - 128 + Math.sin(this.time * 1.7) * 6;
+                    donny.y = track + Math.abs(Math.sin(this.time * 11)) * -2;
+                    pigeon.x = x - 58 + Math.sin(this.time * 2.3) * 6;
+                    pigeon.y = track - 70 + Math.sin(this.time * 5) * 5;
+                    bin.x = x - 100 + Math.sin(this.time * 1.7) * 5;
                     ring.clear();
                     ring.lineStyle(4, 0x2a6cff, 0.35).strokeCircle(VIEW_W / 2, B.y + 44, 11);
                     ring.lineStyle(4, 0x7fe6ff, 1).beginPath().arc(VIEW_W / 2, B.y + 44, 11, this.time * 6, this.time * 6 + 1.8).strokePath();
@@ -50243,9 +50245,9 @@ class UIScene extends Phaser.Scene {
                 const base = ar.hint ? 0.6 : over ? 0.45 : 1;
                 const pulse = ar.hint ? 0.8 + 0.2 * Math.sin(now / 260) : 0.75 + 0.25 * Math.sin(now / 150);
                 const al = base * pulse;
-                const sc = (ar.size * 2.5 * (ar.hint ? 1 : pop)) / A.size[0];
+                const sc = (ar.size * 3.1 * (ar.hint ? 1 : pop)) / A.size[0];
                 p.ring.setTexture(`arrow_${th}_${kind}`).setOrigin(A.hole[0] / A.size[0], A.hole[1] / A.size[1]).setPosition(ar.x, ar.y).setRotation(ar.a).setScale(sc).setAlpha(al).setVisible(true);
-                const is = A.hole[2] * 1.5 * ((ar.size * 2.5) / A.size[0]) * (ar.hint ? 1 : ipop);
+                const is = A.hole[2] * 1.5 * ((ar.size * 3.1) / A.size[0]) * (ar.hint ? 1 : ipop);
                 p.icon.setTexture(`arrowicon_${th}_${kind}`).setPosition(ar.x, ar.y).setDisplaySize(is, is).setAlpha(al).setVisible(true);
                 if (kind === 'boss') {
                     const gs = A.size[0] * sc * (1.25 + 0.15 * Math.sin(now / 200));
@@ -54074,21 +54076,41 @@ class UIScene extends Phaser.Scene {
         // The theme's selection frames (theme_ui_pack): behind the cards, or over them where the theme says so.
         const selBack = this.add.container(0, 0);
         const selFront = this.add.container(0, 0);
-        c.add([selBack, cardLayer, marks, selFront]);
+        // (the ticks always on top of every frame)
+        const selChecks = this.add.container(0, 0);
+        c.add([selBack, cardLayer, marks, selFront, selChecks]);
         const selPics = !!tui(this, 'sel_{t}_1') && !!TUI_SEL[currentTheme()];
         const selMark = (k) => {
             const lvl = Math.max(1, Math.min(4, offers[k].level));
             const key = tui(this, `sel_{t}_${lvl}`) ?? tui(this, 'sel_{t}_1');
             const S = TUI_SEL[currentTheme()];
             const x = slotX(k);
-            const fr = this.add.image(x, cy, key).setDisplaySize((cw * 600) / 480, (ch * 840) / 720);
-            (S.above ? selFront : selBack).add(fr);
-            this.tweens.add({ targets: fr, alpha: { from: 0.75, to: 1 }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+            const th = currentTheme();
+            // (fantasy: the frame a little closer to the card; modern: its neon a little thinner and softer)
+            const fk = th === 'fantasy' ? 0.92 : th === 'modern' ? 0.965 : 1;
+            const fw = ((cw * 600) / 480) * fk, fh = ((ch * 840) / 720) * fk;
+            const lo = th === 'modern' ? 0.45 : 0.75, hi = th === 'modern' ? 0.68 : 1;
+            if (th === 'fantasy') {
+                // The fantasy frames are cut off at the bottom in the picture: the top half, and the same half flipped for the bottom.
+                const tex = this.textures.get(key);
+                if (!tex.has('top'))
+                    tex.add('top', 0, 0, 0, 600, 420);
+                const top = this.add.image(x, cy, key, 'top').setOrigin(0.5, 1).setDisplaySize(fw, fh / 2 + 0.5);
+                const bot = this.add.image(x, cy, key, 'top').setOrigin(0.5, 1).setDisplaySize(fw, fh / 2 + 0.5).setFlipY(true);
+                bot.setOrigin(0.5, 0);
+                (S.above ? selFront : selBack).add([top, bot]);
+                this.tweens.add({ targets: [top, bot], alpha: { from: lo, to: hi }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+            }
+            else {
+                const fr = this.add.image(x, cy, key).setDisplaySize(fw, fh);
+                (S.above ? selFront : selBack).add(fr);
+                this.tweens.add({ targets: fr, alpha: { from: lo, to: hi }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+            }
             const ck = tui(this, 'selcheck_{t}');
             if (ck) {
                 const b = this.add.image(x - cw / 2 + S.check.x * s, cy - ch / 2 + S.check.y * s, ck);
                 b.setScale((S.check.w * s) / b.width);
-                selFront.add(b);
+                selChecks.add(b);
                 const bs = b.scale;
                 b.setScale(bs * 0.3);
                 this.tweens.add({ targets: b, scale: bs, duration: 220, ease: 'Back.out' });
@@ -54129,6 +54151,7 @@ class UIScene extends Phaser.Scene {
             marks.clear();
             selBack.removeAll(true);
             selFront.removeAll(true);
+            selChecks.removeAll(true);
             if (selPics) {
                 if (legend) {
                     cards.forEach((cd, k) => cd.setAlpha(many.length < need || many.includes(k) ? 1 : 0.5));
@@ -54700,8 +54723,11 @@ class UIScene extends Phaser.Scene {
         }
         const hcol = paper ? '#3a2410' : '#ffffff';
         const hst = paper ? undefined : { stroke: '#10131c', strokeThickness: 5 };
-        sc.add(txt(this, 100, hy, t('shop.sign'), 22, hcol, { fontStyle: 'bold', ...(hst ?? {}) }));
-        const lt = txt(this, -92, hy, t('shop.left', { n: left.toLocaleString('en-US') }), 15, paper ? '#3a2410' : '#ffe9a0', { fontStyle: 'bold', ...(paper ? {} : { stroke: '#10131c', strokeThickness: 4 }) });
+        // (both inside the plate's middle panel, clear of its ornaments)
+        const sign = txt(this, 0, hy, t('shop.sign'), 20, hcol, { fontStyle: 'bold', ...(hst ?? {}) });
+        sign.setX(108 - sign.width / 2);
+        sc.add(sign);
+        const lt = txt(this, -48, hy, t('shop.left', { n: left.toLocaleString('en-US') }), 14, paper ? '#3a2410' : '#ffe9a0', { fontStyle: 'bold', ...(paper ? {} : { stroke: '#10131c', strokeThickness: 4 }) });
         const gem = this.add.image(lt.x - lt.width / 2 - 11, hy, 'ui', 'i_gem');
         gem.setScale(17 / gem.height);
         sc.add([lt, gem]);
@@ -55889,6 +55915,8 @@ class UIScene extends Phaser.Scene {
         const gap = 8;
         const rh = Math.min(86, Math.floor(avail / rows.length) - gap);
         const W = VIEW_W - 36;
+        // (the theme's row cards have thick borders: the name line and the pips sit a little further in)
+        const tIn = tui(this, 'up_{t}_row_a') ? 7 : 0;
         const totalH = rows.length * (rh + gap) - gap;
         const y0 = top + rh / 2 + Math.max(0, Math.min(10, (avail - totalH) / 2));
         rows.forEach((row, i) => {
@@ -55912,7 +55940,7 @@ class UIScene extends Phaser.Scene {
                 card.add(plate);
             else {
                 const g = this.add.graphics();
-                g.fillStyle(0x000000, 0.4).fillRoundedRect(-W / 2, -rh / 2 + 4, W, rh, 14);
+                g.fillStyle(0x000000, 0.4).fillRoundedRect(-W / 2, -rh / 2 + 4 + tIn, W, rh, 14);
                 g.fillStyle(level > 0 ? 0x16213a : 0x121726, 1).fillRoundedRect(-W / 2, -rh / 2, W, rh, 14);
                 g.fillStyle(0xffffff, 0.04).fillRoundedRect(-W / 2 + 4, -rh / 2 + 3, W - 8, rh * 0.35, 10);
                 g.lineStyle(2, full ? 0xffd36b : level > 0 ? col : 0x2c344a, full ? 1 : level > 0 ? 0.75 : 1).strokeRoundedRect(-W / 2, -rh / 2, W, rh, 14);
@@ -55936,7 +55964,7 @@ class UIScene extends Phaser.Scene {
             if (full)
                 this.tweens.add({ targets: icon, scale: icon.scale * 1.08, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
             const xr = icx - ib / 2 - 10;
-            const name = txt(this, xr, -rh / 2 + 17, t(`perm.${id}.name`), 17, '#ffffff', { fontStyle: 'bold' }).setOrigin(1, 0.5);
+            const name = txt(this, xr, -rh / 2 + 17 + tIn, t(`perm.${id}.name`), 17, '#ffffff', { fontStyle: 'bold' }).setOrigin(1, 0.5);
             card.add(name);
             // Either-or: the others as small chips next to the name (tap to switch; points come back).
             if (row.length > 1) {
@@ -55945,10 +55973,10 @@ class UIScene extends Phaser.Scene {
                     if (r === id)
                         continue;
                     const chip = this.add.graphics();
-                    chip.fillStyle(0x0c101a, 1).fillRoundedRect(cxp - 14, -rh / 2 + 4, 28, 26, 7);
-                    chip.lineStyle(1.5, col, 0.5).strokeRoundedRect(cxp - 14, -rh / 2 + 4, 28, 26, 7);
-                    const ci = fitImage(this, permIcon(this, r), cxp, -rh / 2 + 17, 20).setAlpha(0.7);
-                    const z = this.add.zone(cxp, -rh / 2 + 18, 34, 34).setInteractive({ useHandCursor: true });
+                    chip.fillStyle(0x0c101a, 1).fillRoundedRect(cxp - 14, -rh / 2 + 4 + tIn, 28, 26, 7);
+                    chip.lineStyle(1.5, col, 0.5).strokeRoundedRect(cxp - 14, -rh / 2 + 4 + tIn, 28, 26, 7);
+                    const ci = fitImage(this, permIcon(this, r), cxp, -rh / 2 + 17 + tIn, 20).setAlpha(0.7);
+                    const z = this.add.zone(cxp, -rh / 2 + 18 + tIn, 34, 34).setInteractive({ useHandCursor: true });
                     z.on('pointerup', () => this.upSwitch(row, id, r, card));
                     card.add([chip, ci, z]);
                     cxp -= 34;
@@ -55960,10 +55988,10 @@ class UIScene extends Phaser.Scene {
                 if (row.length > 1)
                     ix -= (row.length - 1) * 34;
                 const ig = this.add.graphics();
-                ig.fillStyle(0x1d2130, 1).fillCircle(ix, -rh / 2 + 17, 12);
-                ig.lineStyle(2, 0xffd36b, 1).strokeCircle(ix, -rh / 2 + 17, 12);
-                const it = txt(this, ix, -rh / 2 + 17, '!', 17, '#ffd36b', { fontStyle: 'bold' });
-                const iz = this.add.zone(ix, -rh / 2 + 17, 34, 34).setInteractive({ useHandCursor: true });
+                ig.fillStyle(0x1d2130, 1).fillCircle(ix, -rh / 2 + 17 + tIn, 12);
+                ig.lineStyle(2, 0xffd36b, 1).strokeCircle(ix, -rh / 2 + 17 + tIn, 12);
+                const it = txt(this, ix, -rh / 2 + 17 + tIn, '!', 17, '#ffd36b', { fontStyle: 'bold' });
+                const iz = this.add.zone(ix, -rh / 2 + 17 + tIn, 34, 34).setInteractive({ useHandCursor: true });
                 iz.on('pointerup', () => this.panel && this.devInfo(this.panel, t('dev.ricochetInfo')));
                 card.add([ig, it, iz]);
             }
@@ -55987,12 +56015,12 @@ class UIScene extends Phaser.Scene {
                 line = fmtV(level);
             else
                 line = fmtV(level) + '  ←  ' + t(`perm.${id}.fmt`, { v: permValue(id, level + 1) });
-            const val = txt(this, xr, tab === 'extra' ? 8 : 1, line, line.length > 30 ? 12 : 13, tab === 'extra' ? '#b8c2d8' : '#cfe3ff', { wordWrap: { width: W - ib - 170 } }).setOrigin(1, 0.5);
+            const val = txt(this, xr, (tab === 'extra' ? 8 : 1) + tIn * 0.4, line, line.length > 30 ? 12 : 13, tab === 'extra' ? '#b8c2d8' : '#cfe3ff', { wordWrap: { width: W - ib - 170 } }).setOrigin(1, 0.5);
             card.add(val);
             // Level pips (or "owned" for an extra).
             if (tab !== 'extra') {
                 const pw = Math.min(16, Math.floor((W - ib - 170) / max) - 3);
-                const py = rh / 2 - 14;
+                const py = rh / 2 - 14 - tIn;
                 for (let k = 0; k < max; k++) {
                     const px = xr - pw / 2 - k * (pw + 3);
                     const lit = k < level;
