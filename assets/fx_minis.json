@@ -1,0 +1,60 @@
+{
+ "frames": {
+  "fire_ring": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   }
+  },
+  "aura_ring": {
+   "frame": {
+    "x": 260,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   }
+  },
+  "web_floor": {
+   "frame": {
+    "x": 520,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   }
+  },
+  "dizzy_star": {
+   "frame": {
+    "x": 780,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   }
+  },
+  "chain_link": {
+   "frame": {
+    "x": 824,
+    "y": 0,
+    "w": 48,
+    "h": 20
+   }
+  },
+  "splash_burst": {
+   "frame": {
+    "x": 876,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   }
+  }
+ },
+ "meta": {
+  "image": "fx_minis.webp",
+  "size": {
+   "w": 1004,
+   "h": 256
+  },
+  "scale": 1
+ }
+}

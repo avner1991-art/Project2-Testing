@@ -1,0 +1,76 @@
+{
+ "frames": {
+  "shield_bubble": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   }
+  },
+  "shield_pip": {
+   "frame": {
+    "x": 164,
+    "y": 0,
+    "w": 20,
+    "h": 20
+   }
+  },
+  "heal_plus": {
+   "frame": {
+    "x": 188,
+    "y": 0,
+    "w": 32,
+    "h": 32
+   }
+  },
+  "heal_column": {
+   "frame": {
+    "x": 224,
+    "y": 0,
+    "w": 64,
+    "h": 160
+   }
+  },
+  "heal_ring": {
+   "frame": {
+    "x": 292,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   }
+  },
+  "ammo_base": {
+   "frame": {
+    "x": 424,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "ammo_rim": {
+   "frame": {
+    "x": 476,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "ammo_plus": {
+   "frame": {
+    "x": 528,
+    "y": 0,
+    "w": 24,
+    "h": 24
+   }
+  }
+ },
+ "meta": {
+  "image": "fx_player.webp",
+  "size": {
+   "w": 552,
+   "h": 160
+  },
+  "scale": 1
+ }
+}

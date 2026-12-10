@@ -1,0 +1,36 @@
+{
+ "frames": {
+  "bar_frame": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 16
+   }
+  },
+  "bar_fill": {
+   "frame": {
+    "x": 100,
+    "y": 0,
+    "w": 86,
+    "h": 6
+   }
+  },
+  "bar_mini": {
+   "frame": {
+    "x": 190,
+    "y": 0,
+    "w": 176,
+    "h": 30
+   }
+  }
+ },
+ "meta": {
+  "image": "fx_bars.webp",
+  "size": {
+   "w": 366,
+   "h": 30
+  },
+  "scale": 1
+ }
+}

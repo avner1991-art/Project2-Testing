@@ -1,0 +1,52 @@
+{
+ "frames": {
+  "tele_ring": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   }
+  },
+  "tele_fill": {
+   "frame": {
+    "x": 260,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   }
+  },
+  "tele_target": {
+   "frame": {
+    "x": 520,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   }
+  },
+  "tele_strip": {
+   "frame": {
+    "x": 780,
+    "y": 0,
+    "w": 512,
+    "h": 64
+   }
+  },
+  "tele_strip_fill": {
+   "frame": {
+    "x": 1296,
+    "y": 0,
+    "w": 512,
+    "h": 64
+   }
+  }
+ },
+ "meta": {
+  "image": "fx_tele.webp",
+  "size": {
+   "w": 1808,
+   "h": 256
+  },
+  "scale": 1
+ }
+}

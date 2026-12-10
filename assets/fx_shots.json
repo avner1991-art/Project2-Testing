@@ -1,0 +1,148 @@
+{
+ "frames": {
+  "shot_bullet": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 72
+   }
+  },
+  "shot_fireball": {
+   "frame": {
+    "x": 75,
+    "y": 0,
+    "w": 72,
+    "h": 43
+   }
+  },
+  "shot_tear": {
+   "frame": {
+    "x": 151,
+    "y": 0,
+    "w": 71,
+    "h": 72
+   }
+  },
+  "shot_nail": {
+   "frame": {
+    "x": 226,
+    "y": 0,
+    "w": 96,
+    "h": 37
+   }
+  },
+  "shot_ironball": {
+   "frame": {
+    "x": 326,
+    "y": 0,
+    "w": 70,
+    "h": 72
+   }
+  },
+  "shot_slime": {
+   "frame": {
+    "x": 400,
+    "y": 0,
+    "w": 68,
+    "h": 72
+   }
+  },
+  "shot_acid": {
+   "frame": {
+    "x": 472,
+    "y": 0,
+    "w": 71,
+    "h": 72
+   }
+  },
+  "shot_web": {
+   "frame": {
+    "x": 547,
+    "y": 0,
+    "w": 72,
+    "h": 72
+   }
+  },
+  "shot_spore": {
+   "frame": {
+    "x": 623,
+    "y": 0,
+    "w": 72,
+    "h": 72
+   }
+  },
+  "shot_shard": {
+   "frame": {
+    "x": 699,
+    "y": 0,
+    "w": 96,
+    "h": 36
+   }
+  },
+  "shot_spear": {
+   "frame": {
+    "x": 799,
+    "y": 0,
+    "w": 96,
+    "h": 21
+   }
+  },
+  "shot_cannon": {
+   "frame": {
+    "x": 899,
+    "y": 0,
+    "w": 71,
+    "h": 72
+   }
+  },
+  "shot_shell": {
+   "frame": {
+    "x": 974,
+    "y": 0,
+    "w": 96,
+    "h": 46
+   }
+  },
+  "shot_sniper": {
+   "frame": {
+    "x": 1074,
+    "y": 0,
+    "w": 96,
+    "h": 26
+   }
+  },
+  "shot_ticket": {
+   "frame": {
+    "x": 1174,
+    "y": 0,
+    "w": 72,
+    "h": 38
+   }
+  },
+  "shot_bullet2": {
+   "frame": {
+    "x": 1250,
+    "y": 0,
+    "w": 72,
+    "h": 72
+   }
+  },
+  "shot_iceball": {
+   "frame": {
+    "x": 1326,
+    "y": 0,
+    "w": 72,
+    "h": 72
+   }
+  }
+ },
+ "meta": {
+  "image": "fx_shots.webp",
+  "size": {
+   "w": 1398,
+   "h": 72
+  },
+  "scale": 1
+ }
+}
