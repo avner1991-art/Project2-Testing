@@ -1,0 +1,100 @@
+{
+ "frames": {
+  "shelf_long_b": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 346,
+    "h": 130
+   }
+  },
+  "shelf_short_b": {
+   "frame": {
+    "x": 350,
+    "y": 0,
+    "w": 198,
+    "h": 75
+   }
+  },
+  "shelf_round_b": {
+   "frame": {
+    "x": 552,
+    "y": 0,
+    "w": 144,
+    "h": 58
+   }
+  },
+  "shelf_fallen_b": {
+   "frame": {
+    "x": 700,
+    "y": 0,
+    "w": 208,
+    "h": 78
+   }
+  },
+  "ladder_b": {
+   "frame": {
+    "x": 912,
+    "y": 0,
+    "w": 129,
+    "h": 46
+   }
+  },
+  "readtable_b": {
+   "frame": {
+    "x": 1045,
+    "y": 0,
+    "w": 185,
+    "h": 75
+   }
+  },
+  "lib_armchair_b": {
+   "frame": {
+    "x": 1234,
+    "y": 0,
+    "w": 168,
+    "h": 70
+   }
+  },
+  "angel_b": {
+   "frame": {
+    "x": 1406,
+    "y": 0,
+    "w": 139,
+    "h": 54
+   }
+  },
+  "lectern_b": {
+   "frame": {
+    "x": 0,
+    "y": 134,
+    "w": 131,
+    "h": 48
+   }
+  },
+  "candelabra_t_b": {
+   "frame": {
+    "x": 135,
+    "y": 134,
+    "w": 121,
+    "h": 43
+   }
+  },
+  "lamp_on_b": {
+   "frame": {
+    "x": 260,
+    "y": 134,
+    "w": 127,
+    "h": 44
+   }
+  }
+ },
+ "meta": {
+  "image": "horror_lib_broken.webp",
+  "size": {
+   "w": 1545,
+   "h": 182
+  },
+  "scale": 1
+ }
+}
